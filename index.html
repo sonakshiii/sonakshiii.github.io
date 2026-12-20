@@ -6,88 +6,124 @@
 <title>Sonakshi Jamadhiar Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400;500;600;700&family=Caveat:wght@600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261219b">
 </head>
 <body>
 <div class="nav"><div class="wrap">
-  <a class="brand" href="#home"><span>Sonakshi Jamadhiar</span></a>
+  <a class="brand" href="#home" aria-label="Sonakshi Jamadhiar, home"><span>Sonakshi<span class="brand-last"> Jamadhiar</span></span></a>
   <nav aria-label="Main">
-    <button type="button" data-go="work">Work</button>
-    <button type="button" data-go="about" class="hide-s">About</button>
-    <button type="button" data-go="contact">Contact</button>
+    <a href="#work" data-nav="work">Work</a>
+    <a href="#about" data-nav="about">About</a>
+    <a href="#contact" data-nav="contact">Contact</a>
   </nav>
 </div></div>
 
-<!-- ================= HOME ================= -->
-<main class="view" id="v-home">
-  <section class="pond" id="pond" aria-label="Introduction">
-    <canvas id="pond-water" aria-hidden="true"></canvas>
-    <canvas id="pond-life" aria-hidden="true"></canvas>
-    <div class="pond-sun" aria-hidden="true"></div>
-    <div class="pond-intro">
-      <h1>Sonakshi <em>Jamadhiar</em></h1>
-      <p class="pond-tag">I make the complicated feel intuitive. From early concepts to shipped features, I turn ideas into digital products that people can use with confidence.</p>
-      <div class="cta">
-        <button class="btn" type="button" data-go="work">See my work</button>
-        <button class="btn ghost" type="button" data-go="contact">Say hello</button>
-      </div>
-    </div>
-  </section>
+<!-- ================= THE POND =================
+     One pond for the whole site: the full scene on Home and Contact; on Work and About it becomes
+     calm deep water fixed behind the page, with a few koi in the outer margins only.
+     Each .pond-intro is the text for one page; script.js shows the right one. -->
+<section class="pond" id="pond" aria-label="Page introduction">
+  <canvas id="pond-water" aria-hidden="true"></canvas>
+  <canvas id="pond-life" aria-hidden="true"></canvas>
+  <div class="pond-sun" aria-hidden="true"></div>
 
-  <section class="band" id="work"><div class="wrap">
-    <div class="sec-head"><h2>Selected work</h2></div>
-    <div class="work">
-      <a class="proj" href="#geospatial" style="--tint:var(--mint)">
-        <div class="p-txt">
-          <div class="tags"><span class="tag">User research</span><span class="tag">Usability observation</span><span class="tag">UAT</span></div>
-          <h3>UX research and UAT testing for a geospatial platform</h3>
-          <p>I mapped how GIS analysts turn drone surveys into maps, watched where a new platform slowed them down, and built the testing process that caught bugs before release.</p>
-          <div class="stats"><div><b>11</b><span>research sessions</span></div><div><b>350</b><span>UAT test cases</span></div><div><b>7</b><span>workflow stages mapped</span></div></div>
-          <span class="go">Read the case study</span>
-        </div>
-        <div class="p-art"><img class="bare" src="assets/cover-maps.svg" alt="Illustration of contour rings, a dotted route and a map pin"></div>
+  <div class="pond-intro" data-for="home">
+    <h1 tabindex="-1">Sonakshi <em>Jamadhiar</em></h1>
+    <p class="pond-tag">I make the complicated feel intuitive. From early concepts to shipped features, I turn ideas into digital products that people can use with confidence.</p>
+    <div class="cta">
+      <a class="btn" href="#work">See my work</a>
+      <a class="btn ghost" href="#contact">Say hello</a>
+    </div>
+  </div>
+
+
+
+  <div class="pond-intro" data-for="contact" hidden>
+    <h1 tabindex="-1">Enough about me. <em>What are you building?</em></h1>
+    <p class="pond-tag">I'm currently open to Product Design internships and opportunities to collaborate. Have something in mind? I'd be happy to hear from you!</p>
+    <div class="cta">
+      <a class="btn" href="mailto:sonakshi1103@gmail.com">Email me</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/sonakshi-jamadhiar/">LinkedIn</a>
+      <a class="btn ghost" href="Sonakshi_Jamadhiar_Resume.pdf" target="_blank">Resume</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORK =================
+     Project photos: add assets/work-geospatial.jpg and assets/work-neuroimaging.jpg (4:3, at least 1200px wide).
+     Until they exist, the current illustrations are shown instead. -->
+<main class="view" id="v-work">
+  <section class="band"><div class="wrap">
+    <header class="page-head">
+      <h1 tabindex="-1">Selected <em>work</em></h1>
+      <p>Two case studies from my product internships.</p>
+    </header>
+
+    <article class="proj">
+      <a class="p-media" href="#geospatial" tabindex="-1" aria-hidden="true">
+        <img src="assets/work-geospatial.jpg" alt="" onerror="this.onerror=null;this.src='assets/cover-maps.svg';this.parentNode.classList.add('is-art')">
       </a>
-      <a class="proj" href="#neuroimaging" style="--tint:var(--lav)">
-        <div class="p-txt">
-          <div class="tags"><span class="tag">Domain immersion</span><span class="tag">Report design</span><span class="tag">Product requirements</span></div>
-          <h3>Clinical brain-mapping reports and product requirements</h3>
-          <p>At a neuroimaging startup I learned to read brain maps and tractography, designed the reports clinicians receive, and wrote the requirements engineering built from.</p>
-          <div class="stats"><div><b>26+</b><span>screens specified</span></div><div><b>7</b><span>workflows covered</span></div><div><b>3</b><span>imaging outputs learned</span></div></div>
-          <span class="go">Read the case study</span>
-        </div>
-        <div class="p-art"><img class="bare" src="assets/cover-minds.svg" alt="Illustration of a brain shape with connected colored nodes"></div>
+      <div class="p-txt">
+        <p class="p-tags"><span>User research</span><span>Usability observation</span><span>UAT</span></p>
+        <h2><a href="#geospatial">UX research and UAT testing for a geospatial platform</a></h2>
+        <p class="p-desc">I mapped how GIS analysts turn drone surveys into maps, watched where a new platform slowed them down, and built the testing process that caught bugs before release.</p>
+        <dl class="stats"><div><dt>research sessions</dt><dd>11</dd></div><div><dt>UAT test cases</dt><dd>350</dd></div><div><dt>workflow stages mapped</dt><dd>7</dd></div></dl>
+        <a class="go" href="#geospatial">Read the case study<span class="sr-only">: geospatial platform</span></a>
+      </div>
+    </article>
+
+    <article class="proj flip">
+      <a class="p-media" href="#neuroimaging" tabindex="-1" aria-hidden="true">
+        <img src="assets/work-neuroimaging.jpg" alt="" onerror="this.onerror=null;this.src='assets/cover-minds.svg';this.parentNode.classList.add('is-art')">
       </a>
-    </div>
-  </div></section>
-
-  <section class="band" id="about"><div class="wrap">
-    <div class="sec-head"><h2>Hi, I'm Sonakshi!</h2></div>
-    <div class="about">
-      <div>
-        <p class="big">A designer who understands what makes a product work, in every sense of the word.</p>
-        <div class="rest">
-          <p>I'm a Product Designer with a background in Computer Science, currently pursuing my Master's in Human-Computer Interaction at the University of Maryland, College Park. Having worked across machine learning, product management, user research, and design, I bring a broader perspective to product development. I understand the technology behind a product, the business decisions that drive it, and the people it's being built for.</p>
-          <p>What makes my work exciting is how much there is to figure out before we even begin designing. What problem are we solving, how can we best use technology, and what are the broader implications? I'm particularly good at connecting ideas across fields, identifying overlooked opportunities, and translating research into product decisions. To me, design goes well beyond how something looks or functions. It influences what gets built, why it gets built, and ultimately, how successful it becomes.</p>
-          <p>Oh, and most people call me Sona. It means gold in Hindi, so consider me a good investment. ;)</p>
-        </div>
-        <div class="chips">
-          <span style="--c:var(--mint)">Interaction Design</span><span style="--c:var(--sky)">UX Research</span><span style="--c:var(--lav)">Prototyping</span><span style="--c:var(--pink)">Information Architecture</span><span style="--c:var(--pink)">Accessibility</span><span style="--c:var(--mint)">Visual Design</span><span style="--c:var(--sky)">Product Strategy</span><span style="--c:var(--lav)">Machine Learning</span>
-        </div>
+      <div class="p-txt">
+        <p class="p-tags"><span>Domain immersion</span><span>Report design</span><span>Product requirements</span></p>
+        <h2><a href="#neuroimaging">Clinical brain-mapping reports and product requirements</a></h2>
+        <p class="p-desc">At a neuroimaging startup I learned to read brain maps and tractography, designed the reports clinicians receive, and wrote the requirements engineering built from.</p>
+        <dl class="stats"><div><dt>screens specified</dt><dd>26+</dd></div><div><dt>workflows covered</dt><dd>7</dd></div><div><dt>imaging outputs learned</dt><dd>3</dd></div></dl>
+        <a class="go" href="#neuroimaging">Read the case study<span class="sr-only">: clinical brain-mapping reports</span></a>
       </div>
-      
-    </div>
+    </article>
   </div></section>
+  <footer><div class="wrap">Designed, developed, and authored by Sonakshi Jamadhiar.</div></footer>
+</main>
 
-  <section class="band" id="contact"><div class="wrap">
-    <div class="contact">
-      <h2>Enough about me. What are you building?</h2>
-      <p>I'm currently open to Product Design internships and opportunities to collaborate. Have something in mind? I'd be happy to hear from you!</p>
-      <div class="links">
-        <a style="--c:var(--pink)" href="mailto:sonakshi1103@gmail.com">Email</a>
-        <a style="--c:var(--mint)" href="https://www.linkedin.com/in/sonakshi-jamadhiar/">LinkedIn</a>
-        <a style="--c:var(--peach)" href="Sonakshi_Jamadhiar_Resume.pdf" target="_blank">Resume</a>
+<!-- ================= ABOUT =================
+     Portrait: add assets/portrait.jpg (4:5, at least 800px wide). Until it exists the portrait spot is hidden. -->
+<main class="view" id="v-about">
+  <section class="band"><div class="wrap">
+    <header class="about-head">
+      <figure class="portrait"><img src="assets/portrait.jpg" alt="Portrait of Sonakshi Jamadhiar" onerror="this.closest('figure').hidden=true"></figure>
+      <div class="about-intro">
+        <h1 tabindex="-1">Hi, I'm <em>Sonakshi!</em></h1>
+        <p>A designer who understands what makes a product work, in every sense of the word.</p>
       </div>
+    </header>
+
+    <div class="about-body">
+      <div class="bio">
+        <p class="bio-lead">I'm a Product Designer with a background in Computer Science, currently pursuing my Master's in Human-Computer Interaction at the University of Maryland, College Park.</p>
+        <p>Having worked across machine learning, product management, user research, and design, I bring a broader perspective to product development. I understand the technology behind a product, the business decisions that drive it, and the people it's being built for.</p>
+        <p>What makes my work exciting is how much there is to figure out before we even begin designing. What problem are we solving, how can we best use technology, and what are the broader implications? I'm particularly good at connecting ideas across fields, identifying overlooked opportunities, and translating research into product decisions. To me, design goes well beyond how something looks or functions. It influences what gets built, why it gets built, and ultimately, how successful it becomes.</p>
+        <p class="sign">Oh, and most people call me Sona. It means gold in Hindi, so consider me a good investment. ;)</p>
+      </div>
+
+      <aside class="glance" aria-label="At a glance">
+        <section>
+          <h2>Right now</h2>
+          <p class="now-main">Master's in Human-Computer Interaction</p>
+          <p class="now-sub">University of Maryland, College Park</p>
+          <p class="now-open">Open to Product Design internships</p>
+          <a class="go" href="#contact">Say hello</a>
+        </section>
+        <section>
+          <h2>What I work on</h2>
+          <ul class="tags">
+            <li>Interaction Design</li><li>UX Research</li><li>Prototyping</li><li>Information Architecture</li><li>Accessibility</li><li>Visual Design</li><li>Product Strategy</li><li>Machine Learning</li>
+          </ul>
+        </section>
+      </aside>
     </div>
   </div></section>
   <footer><div class="wrap">Designed, developed, and authored by Sonakshi Jamadhiar.</div></footer>
@@ -96,7 +132,7 @@
 <!-- ================= GEOSPATIAL ================= -->
 <main class="view" id="v-geospatial" style="--tint:var(--mint);--tint2:var(--lav)">
   <div class="cs-top"><div class="wrap">
-    <button class="back" type="button" data-home>← All work</button>
+    <a class="back" href="#work">← All work</a>
     <h1>UX research and UAT testing for a geospatial platform</h1>
     <p class="lede">Improving a geospatial platform through workflow research, observation and testing.</p>
     <dl class="meta">
@@ -172,7 +208,7 @@
 <!-- ================= NEUROIMAGING ================= -->
 <main class="view" id="v-neuroimaging" style="--tint:var(--lav);--tint2:var(--mint)">
   <div class="cs-top"><div class="wrap">
-    <button class="back" type="button" data-home>← All work</button>
+    <a class="back" href="#work">← All work</a>
     <h1>Clinical brain-mapping reports and product requirements</h1>
     <p class="lede">Learning a clinical neuroimaging domain, designing brain-mapping reports, and defining product requirements for a clinical neuroimaging platform.</p>
     <dl class="meta">
@@ -217,7 +253,7 @@
   <footer><div class="wrap">Designed, developed, and authored by Sonakshi Jamadhiar. All case-study visuals are recreated for illustration.</div></footer>
 </main>
 
-<script src="script.js"></script>
-<script src="pond.js"></script>
+<script src="script.js?v=20261219b"></script>
+<script src="pond.js?v=20261219b"></script>
 </body>
 </html>

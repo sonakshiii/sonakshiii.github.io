@@ -2,13 +2,17 @@
    one loud moment up top (the koi pond), everything else calm and readable. */
 :root{
   color-scheme: light;
-  --paper:#FAF9FF; --ink:#1E1A2E; --muted:#5A5670; --line:#E4E1F0; --card:#FFFFFF;
-  --violet:#5A46E0; --violet-ink:#3A2AA8;
-  --pink:#FCD9DF; --peach:#FFE6CC; --lav:#E6E0FA; --mint:#D7F2E4; --sky:#E1F1FB;
-  --display:"Bricolage Grotesque","Figtree",system-ui,sans-serif;
+  /* koi pond palette: deep water, sand, jade, lotus, koi */
+  --deep:#0B3436; --deep-2:#124A48; --cream:#FFF6E8; --coral:#FFC9A3; --mist:#D6E7E2;
+  --paper:#F5F1E6; --ink:#12302C; --ink-2:#2B4541; --muted:#4A5D58; --line:#DDD5C3; --card:#FFFDF8;
+  --violet:#2F7A66; --violet-ink:#1D5A4B; --koi:#A8401F;
+  --pink:#F9DDD2; --peach:#F3E4C9; --lav:#F6DEE6; --mint:#D2EBE2; --sky:#D7EBEC;
+  --display:"Instrument Serif",Georgia,"Times New Roman",serif;
   --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --hand:"Caveat","Bradley Hand",cursive;
+  --hand:var(--display);
   --r:22px; --gut:clamp(16px,4vw,48px); --max:1180px;
+  --caustic:url("assets/caustic.png") 0 0/420px 420px;
+  --caustic-dark:radial-gradient(ellipse 80% 70% at 30% 20%,rgba(255,255,255,.55),transparent 70%);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -29,6 +33,7 @@ p{margin:0}
 .nav nav{display:flex;gap:2px;flex-wrap:nowrap}
 .nav button,.nav nav a{font:600 .95rem var(--body);color:var(--ink);background:none;border:0;padding:8px 14px;border-radius:999px;cursor:pointer;text-decoration:none}
 .nav button:hover,.nav nav a:hover{background:var(--lav)}
+.nav nav a[aria-current]{background:var(--lav)}
 
 .lede{font-size:clamp(1.05rem,1.5vw,1.25rem);color:var(--muted);max-width:34em}
 
@@ -42,7 +47,7 @@ p{margin:0}
 .pond-intro h1 em{display:block;font-style:italic;color:#FFC9A3}
 .pond-tag{font-size:clamp(1rem,1.3vw,1.12rem);line-height:1.6;color:#E9F3EF;max-width:30em}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
-.btn{font:700 .98rem var(--body);padding:12px 22px;border-radius:999px;border:2px solid #FFF6E8;background:#FFF6E8;color:#0B3436;cursor:pointer;transition:transform .15s,background .15s}
+.btn{text-decoration:none;display:inline-block;font:700 .98rem var(--body);padding:12px 22px;border-radius:999px;border:2px solid #FFF6E8;background:#FFF6E8;color:#0B3436;cursor:pointer;transition:transform .15s,background .15s}
 .btn.ghost{background:transparent;color:#FFF6E8}
 .btn:hover{transform:translateY(-2px)}.btn.ghost:hover{background:rgba(255,246,232,.12)}
 .pond :focus-visible{outline:3px solid #FFC9A3;outline-offset:3px}
@@ -50,13 +55,16 @@ p{margin:0}
 /* nav floats over the pond while it's on screen */
 .nav{transition:background .25s,border-color .25s}
 body.over-pond .nav{background:linear-gradient(rgba(4,26,24,.9),rgba(4,26,24,.78) 75%,rgba(4,26,24,0)) border-box;border-color:transparent;backdrop-filter:none}
-body.over-pond .brand,body.over-pond .nav button{color:#fff;text-shadow:0 1px 8px rgba(0,20,40,.7)}
-body.over-pond .nav button:hover{background:rgba(255,255,255,.18)}
+body.over-pond .brand,body.over-pond .nav nav a{color:#fff;text-shadow:0 1px 8px rgba(0,20,40,.7)}
+body.over-pond .nav nav a:hover,body.over-pond .nav nav a[aria-current]{background:rgba(255,255,255,.18)}
 
 /* sections */
-section.band{padding:clamp(40px,6vw,84px) 0;scroll-margin-top:64px}
+section.band{padding:clamp(48px,7vw,96px) 0 clamp(40px,6vw,84px)}
+.view:not(#v-home){min-height:calc(100vh - 64px);display:none;flex-direction:column}.view.on:not(#v-home){display:flex}
+.view:not(#v-home)>footer{margin-top:auto}
+h1[tabindex]:focus{outline:none}
 .sec-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,36px)}
-.sec-head h2{font-size:clamp(2rem,4.2vw,3.3rem);font-weight:720}
+.sec-head h1,.sec-head h2{font-size:clamp(2rem,4.2vw,3.3rem);font-weight:720}
 .sec-head p{color:var(--muted)}
 
 /* work cards */
@@ -67,7 +75,7 @@ section.band{padding:clamp(40px,6vw,84px) 0;scroll-margin-top:64px}
 .p-txt{padding:clamp(22px,3.4vw,44px);display:flex;flex-direction:column;gap:14px;justify-content:center}
 .tags{display:flex;gap:8px;flex-wrap:wrap}
 .tag{font:600 .82rem var(--body);background:rgba(255,255,255,.75);padding:5px 12px;border-radius:999px}
-.proj h3{font-size:clamp(1.6rem,3vw,2.5rem);font-weight:720}
+.proj h2,.proj h3{font-size:clamp(1.6rem,3vw,2.5rem);font-weight:720}
 .proj p{color:#3A3650;max-width:30em}
 .stats{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:4px}
 .stats b{display:block;font:750 2rem/1 var(--display);font-variant-numeric:tabular-nums}
@@ -95,7 +103,7 @@ section.band{padding:clamp(40px,6vw,84px) 0;scroll-margin-top:64px}
 /* contact */
 .contact{background:var(--ink);color:#fff;border-radius:calc(var(--r) + 14px);padding:clamp(28px,5vw,64px);display:grid;gap:22px;position:relative;overflow:hidden}
 .contact::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:var(--violet);opacity:.55}
-.contact h2{font-size:clamp(2rem,5vw,4rem);font-weight:740;max-width:12em;position:relative;z-index:1}
+.contact h1,.contact h2{font-size:clamp(2rem,5vw,4rem);font-weight:740;max-width:12em;position:relative;z-index:1}
 .contact p{color:#CFCBE3;max-width:34em;position:relative;z-index:1}
 .links{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
 .links a{font:700 1rem var(--body);text-decoration:none;color:var(--ink);padding:13px 20px;border-radius:999px;background:var(--c);transition:transform .15s}
@@ -105,7 +113,7 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:.9rem}
 
 /* case study */
 .cs-top{background:var(--tint);padding:clamp(28px,5vw,64px) 0 clamp(26px,4vw,48px)}
-.back{font:600 .95rem var(--body);background:rgba(255,255,255,.7);border:0;border-radius:999px;padding:8px 16px;cursor:pointer;color:var(--ink)}
+.back{display:inline-block;text-decoration:none;font:600 .95rem var(--body);background:rgba(255,255,255,.7);border:0;border-radius:999px;padding:8px 16px;cursor:pointer;color:var(--ink)}
 .cs-top h1{font-size:clamp(2.2rem,5.2vw,4.3rem);font-weight:740;margin:22px 0 16px;max-width:15em}
 .cs-top .lede{color:#3A3650}
 .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:28px 0 0;padding:0}
@@ -151,7 +159,166 @@ figure.fig .scroll img{min-width:640px}
   .pond-intro{left:32px;right:32px;width:auto;top:auto;bottom:124px;transform:none}
   .pond-intro h1{margin:0 0 12px}
       .row{grid-template-columns:1fr}
-  .nav .hide-s{display:none}
 }
-@media (max-width:420px){.nav button{padding:8px 10px}.brand{font-size:1.02rem}.pond-intro h1{font-size:2.9rem}.pond-tag{font-size:.95rem}.btn{padding:10px 18px}}
+@media (max-width:420px){.nav button,.nav nav a{padding:8px 10px}.brand-last{display:none}.pond-intro h1{font-size:2.9rem}.pond-tag{font-size:.95rem}.btn{padding:10px 18px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+
+/* ================= KOI POND THEME =================
+   One pond runs through the site. Home + Contact: full-screen pond. Work + About: a pond banner,
+   then sand-coloured reading pages. Case studies: deep-water header. Text pairs are checked for WCAG AA+. */
+h1,h2,h3{font-family:var(--display);font-weight:400!important;letter-spacing:-.01em;line-height:1.02}
+a{color:var(--violet-ink)}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.btn{text-decoration:none}
+
+/* ---- top bar: dark gradient that melts into whatever is below ---- */
+.nav,body.over-pond .nav{background:linear-gradient(rgba(4,26,24,.92),rgba(4,26,24,.8) 72%,rgba(4,26,24,0)) border-box;border-bottom:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+.brand{font:400 1.55rem/1 var(--display);color:var(--cream);letter-spacing:0;text-shadow:0 1px 10px rgba(0,20,20,.6)}
+.nav nav,body.over-pond .nav nav{gap:6px;padding:0;background:none;border:0;backdrop-filter:none}
+.nav nav a,body.over-pond .nav nav a{position:relative;font:600 1.04rem var(--body);letter-spacing:.01em;color:var(--cream);padding:8px 14px;border-radius:10px;text-shadow:0 1px 10px rgba(0,20,20,.7);background:none}
+.nav nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:3px;height:2px;border-radius:2px;background:var(--coral);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.nav nav a:hover,body.over-pond .nav nav a:hover{background:rgba(255,246,232,.1)}
+.nav nav a:hover::after{transform:scaleX(.5)}
+.nav nav a[aria-current],body.over-pond .nav nav a[aria-current]{background:none;color:#fff}
+.nav nav a[aria-current]::after{transform:scaleX(1)}
+.nav a:focus-visible{outline-color:var(--coral)}
+
+/* ---- the pond on each page ---- */
+.pond{margin-top:-64px}
+body[data-page="geospatial"] .pond,body[data-page="neuroimaging"] .pond{display:none}
+body[data-page="home"] .pond,body[data-page="contact"] .pond{touch-action:none}
+.pond.can-grab{cursor:grab}.pond.grabbing{cursor:grabbing}
+.pond-intro[hidden]{display:none}
+.pond-intro[data-for="contact"] h1{font-size:clamp(2.8rem,min(6vw,10vh),5.6rem);line-height:.95}
+.pond-intro .pond-tag{color:#E9F3EF}
+
+/* footer */
+footer{border-top:1px solid var(--line);margin-top:0;color:var(--muted)}
+
+/* case studies: deep-water header under the gradient bar */
+.view.on#v-geospatial,.view.on#v-neuroimaging{margin-top:-64px}
+.cs-top{position:relative;color:var(--cream);padding-top:calc(clamp(28px,5vw,64px) + 64px);
+  background:var(--caustic),radial-gradient(ellipse 70% 130% at 88% -20%,rgba(127,203,184,.30),transparent 62%),radial-gradient(ellipse 60% 90% at 0% 120%,rgba(47,122,102,.40),transparent 70%),var(--deep)}
+.cs-top .lede{color:var(--mist)}
+.cs-top h1{color:var(--cream)}
+.back{background:rgba(255,246,232,.1);color:var(--cream);border:1px solid rgba(255,246,232,.35)}
+.back:hover{background:rgba(255,246,232,.18)}
+.meta div{background:rgba(255,246,232,.07);border:1px solid rgba(255,246,232,.18)}
+.meta dt{color:#D4E7E1}
+.meta dd{color:var(--cream)}
+.cs-top a:focus-visible{outline-color:var(--coral)}
+.cs-sec h2{font-size:clamp(2rem,4vw,3rem)}
+.num{font:400 1.35rem var(--display)}
+.find h4{font:400 1.4rem/1.1 var(--display)}
+.cell b{font:600 .98rem var(--body)}
+.cell em{color:var(--violet-ink)}
+.next strong{font:400 clamp(1.6rem,3.2vw,2.5rem)/1.05 var(--display)}
+.note{border-color:#B9B09A}
+
+@media (max-width:860px){
+  .proj,.about{grid-template-columns:1fr}
+  .proj:nth-child(even) .p-art{order:0}
+  .side{position:static}
+    }
+@media (max-width:420px){.nav nav a{padding:7px 9px;font-size:.98rem}.nav nav a::after{left:9px;right:9px}.brand{font-size:1.3rem}.stats>div{padding-right:14px;margin-right:14px}}
+@media (max-width:340px){.nav nav a{padding:6px 7px;font-size:.92rem}.brand{font-size:1.15rem}}
+.pond-intro[data-for="contact"]{width:min(760px,calc(100% - 72px))}
+.pond-intro[data-for="contact"] .pond-tag{max-width:34em}
+@media (max-width:860px){.pond-intro[data-for="contact"]{width:auto}}
+@media (max-width:860px){}
+
+
+
+/* =================================================================
+   WORK + ABOUT: editorial pages in the same world.
+   Calm deep water fixed behind the page (pond.js), warm ivory type, koi-peach accents.
+   ================================================================= */
+:root{--ivory:#F6EEDF;--ivory-2:#D9E4DF;--peach:#FFC2A0;--hair:rgba(246,238,223,.16)}
+body[data-page="work"] .pond,body[data-page="about"] .pond{position:fixed;inset:0;height:100vh;height:100lvh;min-height:0;margin:0;z-index:0;cursor:default}
+body[data-page="work"],body[data-page="about"]{background:#0A3132}
+#v-work,#v-about{position:relative;z-index:1;color:var(--ivory-2)}
+#v-work section.band,#v-about section.band{padding:clamp(56px,9vh,104px) 0 clamp(72px,10vh,120px)}
+#v-work .wrap,#v-about .wrap{max-width:1120px}
+#v-work a:focus-visible,#v-about a:focus-visible{outline-color:var(--peach)}
+.go{display:inline-flex;align-items:center;gap:8px;color:var(--peach);font:600 1rem var(--body);text-decoration:none;border:0;padding:0;align-self:flex-start}
+.go::after{content:"→";transition:transform .2s}
+.go:hover{text-decoration:underline;text-underline-offset:5px}
+.go:hover::after{transform:translateX(4px)}
+
+/* page heading (smaller, less space beneath) */
+.page-head{margin:0 0 clamp(28px,5vh,48px);max-width:34em}
+.page-head h1{font-size:clamp(2.6rem,5vw,4rem);line-height:1;color:var(--ivory)}
+.page-head h1 em,.about-intro h1 em{font-style:italic;color:var(--peach)}
+.page-head p{margin-top:12px;font-size:1.08rem;color:var(--ivory-2)}
+
+/* projects: borderless, alternating, divided by hairlines */
+.proj{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(36px,6vh,64px) 0;border-top:1px solid var(--hair);background:none;border-radius:0;box-shadow:none;transform:none}
+.proj:hover{transform:none;box-shadow:none}
+.proj.flip .p-media{order:2}
+.p-media{display:block;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#0E3D3D;box-shadow:0 30px 60px -36px rgba(0,0,0,.6)}
+.p-media img{width:100%;height:100%;object-fit:cover;display:block;max-width:none;transition:transform .6s ease}
+.proj:hover .p-media img{transform:scale(1.025)}
+.p-media.is-art{background:#E7EFE9}
+.p-media.is-art img{object-fit:contain;padding:8%}
+.p-txt{display:flex;flex-direction:column;gap:16px;padding:0}
+.p-tags{display:flex;flex-wrap:wrap;gap:4px 0;font:600 .76rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:#CADCD5}
+.p-tags span+span::before{content:"·";margin:0 .7em;color:var(--peach)}
+.proj h2{font-size:clamp(1.9rem,3vw,2.6rem);line-height:1.06}
+.proj h2 a{color:var(--ivory);text-decoration:none}
+.proj h2 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.p-desc{color:var(--ivory-2);font-size:1.04rem;line-height:1.65;max-width:34em}
+.stats{display:flex;gap:0;margin:4px 0 2px}
+.stats>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:0 22px;margin:0;border-left:1px solid var(--hair);border-right:0}
+.stats>div:first-child{padding-left:0;border-left:0}
+.stats dd{margin:0;font:400 2.3rem/1 var(--display);color:var(--ivory)}
+.stats dt{margin-top:6px;font-size:.84rem;color:#CADCD5;max-width:9em;line-height:1.3}
+
+/* about */
+.about-head{display:flex;align-items:center;gap:clamp(28px,5vw,64px);margin-bottom:clamp(40px,7vh,72px)}
+.portrait{margin:0;flex:none;width:clamp(180px,22vw,280px);aspect-ratio:4/5;border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -36px rgba(0,0,0,.7)}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.portrait[hidden]{display:none}
+.about-intro h1{font-size:clamp(2.8rem,5.6vw,4.6rem);line-height:1;color:var(--ivory)}
+.about-intro p{margin-top:16px;font:italic 400 clamp(1.3rem,2vw,1.7rem)/1.35 var(--display);color:var(--ivory-2);max-width:26em}
+.about-body{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(240px,.8fr);gap:clamp(32px,6vw,88px);align-items:start;border-top:1px solid var(--hair);padding-top:clamp(32px,5vh,52px)}
+.bio{max-width:62ch}
+.bio p{color:var(--ivory-2);font-size:1.06rem;line-height:1.75}
+.bio p+p{margin-top:1.1em}
+.bio .bio-lead{font-size:clamp(1.18rem,1.6vw,1.32rem);line-height:1.6;color:var(--ivory)}
+.bio .sign{font:italic 400 1.45rem/1.35 var(--display);color:var(--peach);margin-top:1.4em}
+.glance{display:grid;gap:clamp(28px,4vh,40px)}
+.glance section+section{border-top:1px solid var(--hair);padding-top:clamp(24px,3.5vh,36px)}
+.glance h2{font:700 .76rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:#CADCD5;margin-bottom:14px}
+.now-main{font:400 1.6rem/1.15 var(--display);color:var(--ivory)}
+.now-sub{margin-top:6px;color:var(--ivory-2);font-size:.98rem}
+.now-open{margin-top:14px;color:var(--peach);font-weight:600}
+.glance .go{margin-top:14px}
+.tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tags li{font:500 .86rem var(--body);color:var(--ivory);padding:6px 12px;border:1px solid rgba(246,238,223,.3);border-radius:999px}
+
+/* footers on the calm pages */
+#v-work footer,#v-about footer{color:#CADCD5;background:none;border-top:1px solid var(--hair)}
+
+@media (max-width:860px){
+  .proj{grid-template-columns:1fr;gap:22px}
+  .proj.flip .p-media{order:0}
+  .about-head{flex-direction:column;align-items:flex-start}
+  .portrait{width:min(240px,60vw)}
+  .about-body{grid-template-columns:1fr}
+}
+@media (max-width:420px){.stats>div{padding:0 14px}.stats dd{font-size:2rem}}
+.proj .p-desc{color:var(--ivory-2)}
+.proj .p-tags{color:#CADCD5;max-width:none}
+
+/* headings that receive focus when you change page: keep the focus (for screen readers) but never draw a text cursor */
+h1[tabindex]{caret-color:transparent}
+h1[tabindex]:focus,h1[tabindex]:focus-visible{outline:none}
+
+/* the area revealed when you pull the page down (or bounce at the top) stays the same dark green as the top bar */
+html{background:#05201F}
+html[data-page="geospatial"],html[data-page="neuroimaging"]{background:linear-gradient(#05201F 50%,var(--paper) 50%)}
+body{background:var(--paper)}
+body[data-page="home"],body[data-page="contact"]{background:#05201F}
+/* stop the rubber-band stretch past the top/bottom of the page (it read as "endless" scrolling) */
+html,body{overscroll-behavior-y:none}
