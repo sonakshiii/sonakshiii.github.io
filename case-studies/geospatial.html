@@ -1,0 +1,108 @@
+<!-- CASE STUDY: drone-mapping UX research and UAT (Aereo)
+     Loaded into <main id="v-geospatial"> in index.html. Images: assets/geospatial/
+     Earth theme + layout tweaks: css/case-studies/geospatial.css. Shared case-study blocks: css/case-study.css -->
+  <div class="cs-top"><div class="wrap">
+    <a class="back" href="#work">← All work</a>
+    <h1>UX research and UAT for a drone-mapping platform</h1>
+    <p class="lede">How I turned GIS analysts' real workflows into roadmap features and a release process the team could rely on.</p>
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Product management intern</dd></div>
+      <div><dt>Company</dt><dd>Aereo (drone-mapping SaaS)</dd></div>
+      <div><dt>Timeline</dt><dd>Feb – May 2024</dd></div>
+      <div><dt>Methods</dt><dd>Contextual inquiry, observation, UAT</dd></div>
+    </dl>
+    <h2 class="glance-title">At a glance</h2>
+    <dl class="glance-strip">
+      <div><dd>6</dd><dt>research sessions</dt></div>
+      <div><dd>7</dd><dt>workflow stages mapped</dt></div>
+      <div><dd>4</dd><dt>usability issues added to the roadmap</dt></div>
+      <div><dd>350</dd><dt>UAT test cases</dt></div>
+      <div><dd>1</dd><dt>user manual rewritten</dt></div>
+    </dl>
+    <figure class="cover"><img src="assets/geospatial/cover-maps.svg" alt="Recreated aerial drone map of a site with a pond, a dirt road and three stockpiles outlined in yellow"></figure>
+  </div></div>
+  <div class="wrap"><p class="note"><b>Confidentiality note.</b> This case study focuses on my methods, process and learnings. No proprietary data, internal documents or confidential product information is included. All visuals are recreated for illustration.</p></div>
+
+  <section class="cs-sec"><div class="wrap">
+    <header><span class="num">01</span><h2>Mapping how GIS analysts actually work</h2></header>
+    <div class="row"><h3>The challenge</h3><div><p>GIS analysts were moving from legacy geospatial tools to Aereo's new platform. Their work spans many technical steps, from raw drone imagery to survey-grade maps. Before the team could design around that work, it needed to understand it end to end.</p></div></div>
+    <div class="row"><h3>My approach</h3><div><p>I ran 6 in-person research sessions using a master–apprentice approach. I sat with analysts while they worked and asked to be taught. I opened each session the same way:</p>
+      <blockquote class="pull">“I'm a PM intern, and I want to learn how drones are used to create orthomosaics.”</blockquote>
+      <p>Then I asked clarifying questions wherever I got lost.</p></div></div>
+    <figure class="fig"><div class="scroll"><img src="assets/geospatial/01-interview-questions.svg" alt="The questions I asked, grouped into learning the basics, walking the workflow and finding decision points"></div><figcaption>The questions I asked, grouped into learning the basics, walking the workflow and finding decision points.</figcaption></figure>
+    <div class="row"><h3>What I mapped</h3><div><p>I turned the sessions into a seven-stage workflow map:</p></div></div>
+    <figure class="fig"><ol class="grid7">
+      <li class="cell"><img src="assets/geospatial/geo-01-data-collection.svg" alt="Flight plan drawn as a lawnmower grid over a site, with 80% front and 70% side image overlap"><b><em>1</em> Data collection</b><span>Field operators fly a planned grid and capture overlapping aerial images.</span></li>
+      <li class="cell"><img src="assets/geospatial/geo-02-positioning-reference-data.svg" alt="Raw geotags, PPK-corrected positions and five ground control points marked on the site"><b><em>2</em> Positioning &amp; reference data</b><span>Image geotags are corrected with PPK data, and Ground Control Points anchor the map to surveyed locations.</span></li>
+      <li class="cell"><img src="assets/geospatial/geo-03-photogrammetric-processing.svg" alt="Two overlapping aerial photos with tie points matched between them"><b><em>3</em> Photogrammetric processing</b><span>Tie points are matched across overlapping images to align them.</span></li>
+      <li class="cell"><img src="assets/geospatial/geo-04-point-cloud.svg" alt="Dense 3D point cloud of the terrain, colored from low to high elevation"><b><em>4</em> Point cloud generation</b><span>The aligned imagery becomes a dense 3D point cloud.</span></li>
+      <li class="cell"><img src="assets/geospatial/geo-05-surface-model-dsm.svg" alt="Hillshaded digital surface model colored by elevation, with a legend"><b><em>5</em> Surface modeling</b><span>The point cloud produces a Digital Surface Model (DSM) of surface elevation.</span></li>
+      <li class="cell"><img src="assets/geospatial/geo-06-orthomosaic.svg" alt="Orthorectified aerial mosaic with a scale bar and north arrow"><b><em>6</em> Orthomosaic generation</b><span>Images are orthorectified and stitched into a geographically accurate aerial map.</span></li>
+      <li class="cell"><img src="assets/geospatial/geo-07-gis-analysis-qc.svg" alt="Map with checkpoints showing centimetre errors, a measured area, a distance and a passed quality check"><b><em>7</em> GIS analysis &amp; quality checks</b><span>Analysts verify accuracy against checkpoints, take measurements and prepare deliverables.</span></li>
+    </ol><figcaption>The seven-stage workflow, from raw drone imagery to survey-grade deliverables.</figcaption></figure>
+    <div class="row"><h3>Outcome</h3><div><p>The team got a shared picture of the analysts' workflow, its dependencies, and the points where analysts stop to verify before moving on. That became the foundation for deciding what the new platform needed to support first.</p></div></div>
+  </div></section>
+
+  <section class="cs-sec"><div class="wrap">
+    <header><span class="num">02</span><h2>Watching the platform in real use</h2></header>
+    <div class="row"><h3>The challenge</h3><div><p>Interviews tell you what people say they do. Once analysts started using the new platform, the team needed to see where it actually fit, where it caused friction, and why some analysts kept going back to their old tools.</p></div></div>
+    <div class="row"><h3>My approach</h3><div><p>I observed analysts in the GIS lab during their normal day-to-day work. I focused on:</p>
+      <ul><li>How the platform fit into their existing workflows.</li><li>When and why they switched back to legacy tools.</li><li>Where they hesitated, hit friction or ran into bugs.</li><li>Which features they relied on most.</li></ul>
+      <p>I logged usability issues and bugs in Jira as they came up, with steps to reproduce, so engineering could act on them right away.</p></div></div>
+    <div class="row"><h3>Key findings</h3><div class="find">
+      <article><h4>1. Familiarity drove adoption more than features did.</h4><p>Some analysts stayed with legacy tools even when the new platform could do the same job. Under active project deadlines, learning a new tool felt like a risk.</p></article>
+      <article><h4>2. Simplicity won people over.</h4><p>Analysts who switched praised how simple the platform was, especially the processing interface.</p></article>
+      <article><h4>3. Hybrid workflows were unavoidable.</h4><p>Analysts moved between the platform and older tools for capabilities that were still being built.</p></article>
+      <article><h4>4. Four specific issues slowed analysts down.</h4><p>Each is shown below with what I observed.</p></article>
+    </div></div>
+    <figure class="fig"><ul class="grid4">
+      <li class="cell"><img src="assets/geospatial/issue-1-volume-calculation.svg" alt="A stockpile boundary drawn by hand next to a requested boundary that follows the elevation contours"><b>Volume calculation</b><span>Analysts traced stockpile boundaries by hand. They wanted the area of interest to follow elevation automatically.</span></li>
+      <li class="cell"><img src="assets/geospatial/issue-2-interface-responsiveness.svg" alt="A Run processing button clicked three times over four seconds with no visual feedback before a response"><b>Interface responsiveness</b><span>Clicks gave no immediate feedback, so analysts clicked repeatedly.</span></li>
+      <li class="cell"><img src="assets/geospatial/issue-3-elevation-profile.svg" alt="Elevation profile chart before, with hard-to-tell-apart green lines, and after, with distinct colorblind-safe colors"><b>Elevation profile</b><span>Series colors were too similar to tell apart.</span></li>
+      <li class="cell"><img src="assets/geospatial/issue-4-map-downloads.svg" alt="Export map dialog with format options and a requested scale selector set to 1:500"><b>Map downloads</b><span>Analysts wanted to choose the scale of exported maps.</span></li>
+    </ul><figcaption>Usability issues observed in the sessions, recreated as illustrations.</figcaption></figure>
+    <div class="row"><h3>Outcome</h3><div><ul class="outcomes">
+      <li><strong>All four issues were added to the product roadmap.</strong></li>
+      <li>I rewrote the Aereo Cloud user manual to address the onboarding confusion I kept seeing, clarifying the workflows analysts struggled with.</li>
+      <li>The sessions showed the team that adoption depended on more than features. Familiarity, deadlines and fit with existing workflows all shaped whether analysts made the switch.</li>
+    </ul></div></div>
+  </div></section>
+
+  <section class="cs-sec"><div class="wrap">
+    <header><span class="num">03</span><h2>Building a UAT process before enterprise release</h2></header>
+    <div class="row"><h3>The challenge</h3><div><p>The platform was shipping features fast, and each release brought new bugs and edge cases. With enterprise customers about to get the release, the team needed a consistent way to catch high-priority issues in UAT before they reached production.</p></div></div>
+    <div class="row"><h3>My approach</h3><div><p>I set up a testing process with two parts: a test-case sheet to <em>find</em> issues and a priority matrix to <em>triage</em> them.</p></div></div>
+    <div class="row"><h3>1. Test-case repository</h3><div><p>I wrote 350 UAT test cases that checked feature behavior against user requirements. For each test, the sheet records:</p>
+      <ul><li>The feature and workflow under test.</li><li>Steps, input data and expected behavior.</li><li>The actual result and pass/fail status.</li><li>For failures: the bug, reproduction steps and evidence, logged to Jira.</li><li>Status and retest results.</li></ul></div></div>
+    <figure class="fig"><div class="scroll"><img src="assets/geospatial/uat-1-test-case-sheet.svg" alt="The test-case sheet format with scenario, test number, test case, steps, input data, expected behaviour, result and comments columns"></div><figcaption>The test-case sheet format I created, shown with example content.</figcaption></figure>
+    <div class="row"><h3>2. Prioritization matrix</h3><div><p>I used an urgency–importance matrix to separate critical failures from lower-impact issues, which gave the team a shared language for deciding what to fix first.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Bug priority levels"><table class="cs-table">
+        <caption class="sr-only">Bug priority levels</caption>
+        <thead><tr><th scope="col">Priority</th><th scope="col">Meaning</th><th scope="col">Action</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="pri p0">P0</span> Very high</th><td>Critical failure</td><td>Fix now</td></tr>
+          <tr><th scope="row"><span class="pri p1">P1</span> High</th><td>Workflow disruption</td><td>Plan for next release</td></tr>
+          <tr><th scope="row"><span class="pri p2">P2</span> Medium</th><td>Usability issue</td><td>Schedule by impact</td></tr>
+          <tr><th scope="row"><span class="pri p3">P3</span> Low</th><td>Enhancement</td><td>Backlog</td></tr>
+        </tbody>
+      </table></div></div></div>
+    <figure class="fig"><div class="grid2">
+      <img src="assets/geospatial/uat-2-priority-matrix.svg" alt="Urgency–importance matrix: P0 very high, fix now; P1 high, plan next release; P2 medium, schedule by impact; P3 low, backlog">
+      <img src="assets/geospatial/uat-3-testing-loop.svg" alt="A release loop: test, log bug, prioritize, fix, retest, and release once tests pass">
+    </div><figcaption>How the sheet and the matrix fit into each release: test, log, prioritize, fix, retest, then release once tests pass.</figcaption></figure>
+    <div class="row"><h3>Outcome</h3><div><p>High-priority issues surfaced earlier in the cycle, test coverage became visible to the whole team, and bugs arrived in engineering already documented and easy to reproduce. That meant less last-minute pressure before release.</p></div></div>
+  </div></section>
+
+  <section class="cs-sec learned"><div class="wrap">
+    <header><h2>What I learned</h2></header>
+    <p class="learned-lead">Improving a complex technical product means understanding both <strong>how people work</strong> and <strong>how the software behaves in practice</strong>.</p>
+    <ul class="lessons">
+      <li><b>Contextual inquiry</b> taught me to learn an unfamiliar technical domain quickly by letting experts teach me.</li>
+      <li><b>Observation</b> showed me that habits, deadlines and missing capabilities shape adoption as much as features do.</li>
+      <li><b>UAT</b> taught me to turn issues into documentation engineers can act on.</li>
+    </ul>
+    <p class="learned-close">Together, these taught me to connect user research, product decisions and software quality.</p>
+    <div class="row next-step"><h3>What I'd do next</h3><div><p>Track adoption over time after the roadmap fixes shipped, to measure whether they actually changed how analysts worked.</p></div></div>
+    <a class="next" href="#neuroimaging"><div><small>Next case study</small><strong>Clinical brain-mapping reports and product requirements</strong></div><span aria-hidden="true">→</span></a>
+  </div></section>
+  <footer><div class="wrap">Designed, developed, and authored by Sonakshi Jamadhiar. All case-study visuals are recreated for illustration.</div></footer>

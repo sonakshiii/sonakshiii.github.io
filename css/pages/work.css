@@ -1,0 +1,40 @@
+/* WORK PAGE (pages/work.html) — project list: borderless, alternating sides, divided by hairlines. */
+
+#v-work .page-head{margin:0 0 clamp(28px,5vh,48px);max-width:34em}
+#v-work .page-head h1{font-size:clamp(2.6rem,5vw,4rem);line-height:1;color:var(--ivory)}
+#v-work .page-head p{margin-top:12px;font-size:1.08rem;color:var(--ivory-2)}
+
+#v-work .proj{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(36px,6vh,64px) 0;border-top:1px solid var(--hair);overflow:hidden}
+#v-work .proj.flip .p-media{order:2}
+
+#v-work .p-media{display:block;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#0E3D3D;box-shadow:0 30px 60px -36px rgba(0,0,0,.6)}
+#v-work .p-media img{width:100%;height:100%;object-fit:cover;max-width:none;transition:transform .6s ease}
+#v-work .proj:hover .p-media img{transform:scale(1.025)}
+#v-work .p-media.is-art{background:#E7EFE9}          /* illustration instead of a photo */
+#v-work .p-media.is-art img{object-fit:contain;padding:8%}
+
+#v-work .p-txt{display:flex;flex-direction:column;justify-content:center;gap:16px}
+#v-work .p-tags{display:flex;flex-wrap:wrap;gap:4px 0;font:600 .76rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--label)}
+#v-work .p-tags span+span::before{content:"·";margin:0 .7em;color:var(--peach)}
+#v-work .proj h2{font-size:clamp(1.9rem,3vw,2.6rem);line-height:1.06}
+#v-work .proj h2 a{color:var(--ivory);text-decoration:none}
+#v-work .proj h2 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+#v-work .p-desc{color:var(--ivory-2);font-size:1.04rem;line-height:1.65;max-width:30em}
+#v-work .proj:hover .go::after{transform:translateX(5px)}
+
+/* the three numbers on each card */
+#v-work .stats{display:flex;flex-wrap:wrap;margin:4px 0 2px}
+#v-work .stats>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:0 22px;border-left:1px solid var(--hair)}
+#v-work .stats>div:first-child{padding-left:0;border-left:0}
+#v-work .stats dd{margin:0;font:400 2.3rem/1 var(--display);color:var(--ivory)}
+#v-work .stats dt{margin-top:6px;font-size:.84rem;line-height:1.3;color:var(--label);max-width:9em}
+
+@media (max-width:860px){
+  #v-work .proj{grid-template-columns:1fr;gap:22px}
+  #v-work .proj.flip .p-media{order:0}
+}
+@media (max-width:420px){
+  #v-work .stats>div{padding:0 14px}
+  #v-work .stats>div:first-child{padding-left:0}
+  #v-work .stats dd{font-size:2rem}
+}

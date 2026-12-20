@@ -1,0 +1,46 @@
+/* BASE — colours, fonts and basics shared by every page.
+   Page-specific styles live in their own files; nothing in here should mention a single page. */
+
+:root{
+  color-scheme:light;
+  /* koi pond palette */
+  --deep:#0B3436; --cream:#FFF6E8; --coral:#FFC9A3; --mist:#D6E7E2;
+  --paper:#F5F1E6; --ink:#12302C; --ink-2:#2B4541; --muted:#4A5D58; --line:#DDD5C3; --card:#FFFDF8;
+  --violet:#2F7A66; --violet-ink:#1D5A4B;
+  --lav:#F6DEE6; --mint:#D2EBE2;
+  --night:#05201F;            /* the dark green behind the top bar */
+
+  --display:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+
+  --r:22px; --gut:clamp(16px,4vw,48px); --max:1180px;
+  --caustic:url("../assets/pond/caustic.png") 0 0/420px 420px;
+}
+
+*{box-sizing:border-box}
+/* the area revealed when you pull the page past the top stays dark like the top bar;
+   no rubber-band stretch past the ends of the page */
+html{scroll-behavior:smooth;background:var(--night)}
+html,body{overscroll-behavior-y:none}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--violet-ink)}
+p{margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0;letter-spacing:-.01em;line-height:1.02}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:8px}
+
+/* headings receive focus when you change page (for screen readers) but never show a cursor or outline */
+h1[tabindex]{caret-color:transparent}
+h1[tabindex]:focus,h1[tabindex]:focus-visible{outline:none}
+
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* pages: only the current one is shown (js/router.js adds .on) */
+.view{display:none}
+.view.on{display:flex;flex-direction:column;min-height:calc(100vh - 64px)}
+.view>footer{margin-top:auto}
+footer{padding:26px 0 40px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+.load-error{padding:140px var(--gut) 80px;color:var(--muted)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

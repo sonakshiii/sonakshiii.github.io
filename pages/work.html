@@ -1,0 +1,36 @@
+<!-- WORK PAGE  ·  loaded into <main id="v-work"> in index.html
+     To add a project: copy one <article class="proj"> block. Add class="flip" to every second one
+     so the image alternates sides. Styles: css/pages/work.css -->
+  <section class="band"><div class="wrap">
+    <header class="page-head">
+      <h1 tabindex="-1">Selected <em>work</em></h1>
+      <p>Two case studies from my product internships.</p>
+    </header>
+
+    <article class="proj">
+      <a class="p-media" href="#geospatial" tabindex="-1" aria-hidden="true">
+        <img src="assets/geospatial/cover-maps.svg" alt="">
+      </a>
+      <div class="p-txt">
+        <p class="p-tags"><span>Contextual inquiry</span><span>Observation</span><span>UAT</span></p>
+        <h2><a href="#geospatial">UX research and UAT for a drone-mapping platform</a></h2>
+        <p class="p-desc">I learned how GIS analysts turn drone surveys into maps, watched where a new platform slowed them down, turned what I saw into roadmap features, and built the testing process that caught bugs before an enterprise release.</p>
+        <dl class="stats"><div><dt>research sessions</dt><dd>6</dd></div><div><dt>issues added to the roadmap</dt><dd>4</dd></div><div><dt>UAT test cases</dt><dd>350</dd></div></dl>
+        <a class="go" href="#geospatial">Read the case study<span class="sr-only">: drone-mapping platform</span></a>
+      </div>
+    </article>
+
+    <article class="proj flip">
+      <a class="p-media" href="#neuroimaging" tabindex="-1" aria-hidden="true">
+        <img src="assets/work-neuroimaging.jpg" alt="" onerror="this.onerror=null;this.src='assets/neuroimaging/cover-minds.svg';this.parentNode.classList.add('is-art')">
+      </a>
+      <div class="p-txt">
+        <p class="p-tags"><span>Domain immersion</span><span>Report design</span><span>Product requirements</span></p>
+        <h2><a href="#neuroimaging">Clinical brain-mapping reports and product requirements</a></h2>
+        <p class="p-desc">At a neuroimaging startup I learned to read brain maps and tractography, designed the reports clinicians receive, and wrote the requirements engineering built from.</p>
+        <dl class="stats"><div><dt>screens specified</dt><dd>26+</dd></div><div><dt>workflows covered</dt><dd>7</dd></div><div><dt>imaging outputs learned</dt><dd>3</dd></div></dl>
+        <a class="go" href="#neuroimaging">Read the case study<span class="sr-only">: clinical brain-mapping reports</span></a>
+      </div>
+    </article>
+  </div></section>
+  <footer><div class="wrap">Designed, developed, and authored by Sonakshi Jamadhiar.</div></footer>

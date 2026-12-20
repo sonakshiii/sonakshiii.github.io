@@ -1,0 +1,43 @@
+/* CASE STUDY THEME: drone-mapping UX research & UAT (case-studies/geospatial.html)
+   Earth theme: soil-brown header with contour lines, sand page, clay / ochre / sage accents.
+   Everything in this file must start with #v-geospatial or [data-page="geospatial"],
+   so it can't affect any other page. */
+
+/* top bar, and what shows when the page is pulled past either end */
+html[data-page="geospatial"]{background:linear-gradient(#24170F 50%,#F2E8D9 50%)}
+body[data-page="geospatial"]{background:#F2E8D9}
+body[data-page="geospatial"] .nav{background:linear-gradient(rgba(30,19,12,.94),rgba(30,19,12,.82) 72%,rgba(30,19,12,0)) border-box}
+
+#v-geospatial{
+  /* page colours */
+  --paper:#F2E8D9; --card:#FBF6EE; --line:#E0D1BC; --ink:#2B1D14; --muted:#5C4838;
+  --tint:#E9CFAA;          /* section number badges: ochre clay */
+  --tint2:#DCE4CC;         /* "Next case study" card: sage */
+  --accent:#9A4A22;        /* terracotta */
+  --quote-line:#B4602F;
+  --dot:#62803F;
+  --note-line:#BFA88A;
+  --cell:#F4EADC;
+  /* header */
+  --cs-head-bg:
+    url("../../assets/geospatial/topo.png") 0 0/560px,
+    radial-gradient(ellipse 70% 120% at 90% -10%,rgba(196,116,62,.38),transparent 62%),
+    radial-gradient(ellipse 60% 90% at 0% 115%,rgba(120,132,78,.34),transparent 70%),
+    linear-gradient(#2A1B12,#33221A);
+  --cs-head-text:#F8ECDD;
+  --cs-head-soft:#E9D8C4;
+  --cs-head-label:#E6D0B6;
+  --cs-head-glass:248,236,221;
+  --cs-head-number:#F3BE78;
+  --cs-head-focus:#F3BE78;
+}
+
+#v-geospatial .num{color:#4A2A15}
+#v-geospatial .learned-lead strong{color:#8E431D}
+#v-geospatial .next small{color:#4C5A3A}
+
+/* layout tweaks for this case study's content */
+#v-geospatial .grid7{grid-template-columns:repeat(4,minmax(0,1fr))}   /* 7 workflow steps as 4 + 3 */
+#v-geospatial .find{grid-template-columns:repeat(2,minmax(0,1fr))}    /* 4 findings as 2 × 2 */
+@media (max-width:860px){#v-geospatial .grid7{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){#v-geospatial .find{grid-template-columns:1fr}}

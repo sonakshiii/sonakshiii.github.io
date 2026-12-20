@@ -1,0 +1,18 @@
+/* WORK + ABOUT — shared look for the two "editorial" pages: calm deep water behind (js/pond.js),
+   warm ivory type, koi-peach accents. Everything is scoped to #v-work / #v-about. */
+
+#v-work,#v-about{
+  --ivory:#F6EEDF; --ivory-2:#D9E4DF; --peach:#FFC2A0; --label:#CADCD5; --hair:rgba(246,238,223,.16);
+  position:relative;z-index:1;color:var(--ivory-2)}
+#v-work section.band,#v-about section.band{padding:clamp(56px,9vh,104px) 0 clamp(72px,10vh,120px)}
+#v-work .wrap,#v-about .wrap{max-width:1120px}
+#v-work a:focus-visible,#v-about a:focus-visible{outline-color:var(--peach)}
+#v-work h1 em,#v-about h1 em{font-style:italic;color:var(--peach)}
+
+/* "Read the case study →" / "Say hello →" links */
+#v-work .go,#v-about .go{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:6px;color:var(--peach);font:600 1rem var(--body);text-decoration:none}
+#v-work .go::after,#v-about .go::after{content:"→";transition:transform .2s}
+#v-work .go:hover,#v-about .go:hover{text-decoration:underline;text-underline-offset:5px}
+#v-work .go:hover::after,#v-about .go:hover::after{transform:translateX(4px)}
+
+#v-work footer,#v-about footer{color:var(--label);border-top-color:var(--hair)}

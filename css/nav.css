@@ -1,0 +1,29 @@
+/* TOP BAR — dark gradient that melts into whatever is below. A case study can recolour it
+   from its own file (see css/case-studies/geospatial.css). */
+
+.nav{position:sticky;top:0;z-index:20;transition:background .25s;
+  background:linear-gradient(rgba(4,26,24,.92),rgba(4,26,24,.8) 72%,rgba(4,26,24,0)) border-box}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 1.55rem/1 var(--display);color:var(--cream);text-shadow:0 1px 10px rgba(0,20,20,.6)}
+.brand span{white-space:nowrap}
+body.over-pond .brand{color:#fff;text-shadow:0 1px 8px rgba(0,20,40,.7)}
+
+.nav nav{display:flex;gap:6px;flex-wrap:nowrap}
+.nav nav a{position:relative;padding:8px 14px;border-radius:10px;text-decoration:none;cursor:pointer;
+  font:600 1.04rem var(--body);letter-spacing:.01em;color:var(--cream);text-shadow:0 1px 10px rgba(0,20,20,.7)}
+.nav nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:3px;height:2px;border-radius:2px;background:var(--coral);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.nav nav a:hover{background:rgba(255,246,232,.1)}
+.nav nav a:hover::after{transform:scaleX(.5)}
+.nav nav a[aria-current]{color:#fff}
+.nav nav a[aria-current]::after{transform:scaleX(1)}
+.nav a:focus-visible{outline-color:var(--coral)}
+
+@media (max-width:420px){
+  .brand{font-size:1.3rem}
+  .brand-last{display:none}
+}
+@media (max-width:340px){
+  .brand{font-size:1.15rem}
+  .nav nav a{padding:6px 7px;font-size:.92rem}
+}

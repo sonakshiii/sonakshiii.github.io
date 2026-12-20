@@ -3,32 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sonakshi Jamadhiar Portfolio</title>
+<title>Sonakshi Jamadhiar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261219b">
+
+<!-- After changing any CSS or JS file, bump v=... on its line so browsers fetch the new copy. -->
+<!-- Shared by every page -->
+<link rel="stylesheet" href="css/base.css?v=1">
+<link rel="stylesheet" href="css/nav.css?v=1">
+<link rel="stylesheet" href="css/pond.css?v=1">
+<!-- Work + About -->
+<link rel="stylesheet" href="css/editorial.css?v=1">
+<link rel="stylesheet" href="css/pages/work.css?v=1">
+<link rel="stylesheet" href="css/pages/about.css?v=1">
+<!-- Case studies: shared building blocks, then one theme file per case study -->
+<link rel="stylesheet" href="css/case-study.css?v=1">
+<link rel="stylesheet" href="css/case-studies/geospatial.css?v=1">
+<link rel="stylesheet" href="css/case-studies/neuroimaging.css?v=1">
 </head>
 <body>
-<div class="nav"><div class="wrap">
+
+<!-- ================= TOP BAR ================= -->
+<header class="nav"><div class="wrap">
   <a class="brand" href="#home" aria-label="Sonakshi Jamadhiar, home"><span>Sonakshi<span class="brand-last"> Jamadhiar</span></span></a>
   <nav aria-label="Main">
     <a href="#work" data-nav="work">Work</a>
     <a href="#about" data-nav="about">About</a>
     <a href="#contact" data-nav="contact">Contact</a>
   </nav>
-</div></div>
+</div></header>
 
 <!-- ================= THE POND =================
-     One pond for the whole site: the full scene on Home and Contact; on Work and About it becomes
-     calm deep water fixed behind the page, with a few koi in the outer margins only.
-     Each .pond-intro is the text for one page; script.js shows the right one. -->
+     One pond for the whole site (js/pond.js, css/pond.css): the full scene on Home and Contact;
+     calm deep water behind Work and About; hidden on case studies.
+     Home and Contact are just text on the pond, so they live here rather than in their own files. -->
 <section class="pond" id="pond" aria-label="Page introduction">
   <canvas id="pond-water" aria-hidden="true"></canvas>
   <canvas id="pond-life" aria-hidden="true"></canvas>
   <div class="pond-sun" aria-hidden="true"></div>
 
-  <div class="pond-intro" data-for="home">
+  <!-- HOME -->
+  <div class="pond-intro" data-for="home" data-title="Sonakshi Jamadhiar">
     <h1 tabindex="-1">Sonakshi <em>Jamadhiar</em></h1>
     <p class="pond-tag">I make the complicated feel intuitive. From early concepts to shipped features, I turn ideas into digital products that people can use with confidence.</p>
     <div class="cta">
@@ -37,9 +53,8 @@
     </div>
   </div>
 
-
-
-  <div class="pond-intro" data-for="contact" hidden>
+  <!-- CONTACT -->
+  <div class="pond-intro" data-for="contact" data-title="Contact · Sonakshi Jamadhiar" hidden>
     <h1 tabindex="-1">Enough about me. <em>What are you building?</em></h1>
     <p class="pond-tag">I'm currently open to Product Design internships and opportunities to collaborate. Have something in mind? I'd be happy to hear from you!</p>
     <div class="cta">
@@ -50,210 +65,18 @@
   </div>
 </section>
 
-<!-- ================= WORK =================
-     Project photos: add assets/work-geospatial.jpg and assets/work-neuroimaging.jpg (4:3, at least 1200px wide).
-     Until they exist, the current illustrations are shown instead. -->
-<main class="view" id="v-work">
-  <section class="band"><div class="wrap">
-    <header class="page-head">
-      <h1 tabindex="-1">Selected <em>work</em></h1>
-      <p>Two case studies from my product internships.</p>
-    </header>
+<!-- ================= PAGES =================
+     Each <main> is filled from its own file (data-src) the first time it's opened.
+     The id becomes the address: id="v-work" is #work.
+     data-section="work" keeps "Work" underlined in the top bar while a case study is open. -->
+<main class="view" id="v-work" data-src="pages/work.html" data-title="Work · Sonakshi Jamadhiar"></main>
+<main class="view" id="v-about" data-src="pages/about.html" data-title="About · Sonakshi Jamadhiar"></main>
 
-    <article class="proj">
-      <a class="p-media" href="#geospatial" tabindex="-1" aria-hidden="true">
-        <img src="assets/work-geospatial.jpg" alt="" onerror="this.onerror=null;this.src='assets/cover-maps.svg';this.parentNode.classList.add('is-art')">
-      </a>
-      <div class="p-txt">
-        <p class="p-tags"><span>User research</span><span>Usability observation</span><span>UAT</span></p>
-        <h2><a href="#geospatial">UX research and UAT testing for a geospatial platform</a></h2>
-        <p class="p-desc">I mapped how GIS analysts turn drone surveys into maps, watched where a new platform slowed them down, and built the testing process that caught bugs before release.</p>
-        <dl class="stats"><div><dt>research sessions</dt><dd>11</dd></div><div><dt>UAT test cases</dt><dd>350</dd></div><div><dt>workflow stages mapped</dt><dd>7</dd></div></dl>
-        <a class="go" href="#geospatial">Read the case study<span class="sr-only">: geospatial platform</span></a>
-      </div>
-    </article>
+<!-- Case studies (also add a card for each one in pages/work.html) -->
+<main class="view case-study" id="v-geospatial" data-section="work" data-src="case-studies/geospatial.html" data-title="Drone-mapping UX research and UAT · Sonakshi Jamadhiar"></main>
+<main class="view case-study" id="v-neuroimaging" data-section="work" data-src="case-studies/neuroimaging.html" data-title="Clinical brain-mapping reports · Sonakshi Jamadhiar"></main>
 
-    <article class="proj flip">
-      <a class="p-media" href="#neuroimaging" tabindex="-1" aria-hidden="true">
-        <img src="assets/work-neuroimaging.jpg" alt="" onerror="this.onerror=null;this.src='assets/cover-minds.svg';this.parentNode.classList.add('is-art')">
-      </a>
-      <div class="p-txt">
-        <p class="p-tags"><span>Domain immersion</span><span>Report design</span><span>Product requirements</span></p>
-        <h2><a href="#neuroimaging">Clinical brain-mapping reports and product requirements</a></h2>
-        <p class="p-desc">At a neuroimaging startup I learned to read brain maps and tractography, designed the reports clinicians receive, and wrote the requirements engineering built from.</p>
-        <dl class="stats"><div><dt>screens specified</dt><dd>26+</dd></div><div><dt>workflows covered</dt><dd>7</dd></div><div><dt>imaging outputs learned</dt><dd>3</dd></div></dl>
-        <a class="go" href="#neuroimaging">Read the case study<span class="sr-only">: clinical brain-mapping reports</span></a>
-      </div>
-    </article>
-  </div></section>
-  <footer><div class="wrap">Designed, developed, and authored by Sonakshi Jamadhiar.</div></footer>
-</main>
-
-<!-- ================= ABOUT =================
-     Portrait: add assets/portrait.jpg (4:5, at least 800px wide). Until it exists the portrait spot is hidden. -->
-<main class="view" id="v-about">
-  <section class="band"><div class="wrap">
-    <header class="about-head">
-      <figure class="portrait"><img src="assets/portrait.jpg" alt="Portrait of Sonakshi Jamadhiar" onerror="this.closest('figure').hidden=true"></figure>
-      <div class="about-intro">
-        <h1 tabindex="-1">Hi, I'm <em>Sonakshi!</em></h1>
-        <p>A designer who understands what makes a product work, in every sense of the word.</p>
-      </div>
-    </header>
-
-    <div class="about-body">
-      <div class="bio">
-        <p class="bio-lead">I'm a Product Designer with a background in Computer Science, currently pursuing my Master's in Human-Computer Interaction at the University of Maryland, College Park.</p>
-        <p>Having worked across machine learning, product management, user research, and design, I bring a broader perspective to product development. I understand the technology behind a product, the business decisions that drive it, and the people it's being built for.</p>
-        <p>What makes my work exciting is how much there is to figure out before we even begin designing. What problem are we solving, how can we best use technology, and what are the broader implications? I'm particularly good at connecting ideas across fields, identifying overlooked opportunities, and translating research into product decisions. To me, design goes well beyond how something looks or functions. It influences what gets built, why it gets built, and ultimately, how successful it becomes.</p>
-        <p class="sign">Oh, and most people call me Sona. It means gold in Hindi, so consider me a good investment. ;)</p>
-      </div>
-
-      <aside class="glance" aria-label="At a glance">
-        <section>
-          <h2>Right now</h2>
-          <p class="now-main">Master's in Human-Computer Interaction</p>
-          <p class="now-sub">University of Maryland, College Park</p>
-          <p class="now-open">Open to Product Design internships</p>
-          <a class="go" href="#contact">Say hello</a>
-        </section>
-        <section>
-          <h2>What I work on</h2>
-          <ul class="tags">
-            <li>Interaction Design</li><li>UX Research</li><li>Prototyping</li><li>Information Architecture</li><li>Accessibility</li><li>Visual Design</li><li>Product Strategy</li><li>Machine Learning</li>
-          </ul>
-        </section>
-      </aside>
-    </div>
-  </div></section>
-  <footer><div class="wrap">Designed, developed, and authored by Sonakshi Jamadhiar.</div></footer>
-</main>
-
-<!-- ================= GEOSPATIAL ================= -->
-<main class="view" id="v-geospatial" style="--tint:var(--mint);--tint2:var(--lav)">
-  <div class="cs-top"><div class="wrap">
-    <a class="back" href="#work">← All work</a>
-    <h1>UX research and UAT testing for a geospatial platform</h1>
-    <p class="lede">Improving a geospatial platform through workflow research, observation and testing.</p>
-    <dl class="meta">
-      <div><dt>Role</dt><dd>Product management intern</dd></div>
-      <div><dt>Users</dt><dd>GIS analysts</dd></div>
-      <div><dt>Methods</dt><dd>Interviews, observation, UAT</dd></div>
-      <div><dt>Scale</dt><dd>11 research sessions, 350 test cases</dd></div>
-    </dl>
-  </div></div>
-  <div class="wrap"><p class="note"><b>Confidentiality note.</b> To respect company confidentiality, this case study focuses on my research methods, processes and learnings. No proprietary company data, internal documents or confidential product information has been included. Any visuals or examples are recreated for illustrative purposes.</p></div>
-
-  <section class="cs-sec"><div class="wrap">
-    <header><span class="num">01</span><h2>Mapping the GIS analyst workflow</h2></header>
-    <div class="row"><h3>The challenge</h3><div><p>GIS analysts were moving from legacy geospatial tools to the company's new platform. Their work involved complex, multi-step processes, so the product team needed a clearer picture of the end-to-end workflow.</p></div></div>
-    <div class="row"><h3>Goal</h3><div><p>Understand the analysts' end-to-end workflow and the role each tool and output played within it.</p></div></div>
-    <div class="row"><h3>My approach</h3><div><p>I ran user research sessions using a master–apprentice approach, observing analysts as they worked and asking questions in context. I introduced myself as a PM intern who wanted to learn how drones are used to create orthomosaics. The analysts walked me through the process, and I asked clarifying questions wherever I got stuck.</p></div></div>
-    <figure class="fig"><div class="scroll"><img src="assets/01-interview-questions.svg" alt="The questions I asked, grouped into learning the basics, walking the workflow and finding decision points"></div><figcaption>Questions I asked during the sessions.</figcaption></figure>
-    <div class="row"><h3>Outcome</h3><div><p>The research produced a clearer picture of the analysts' workflow, dependencies and decision points. It gave the product team a stronger foundation for designing the new platform around real user processes.</p></div></div>
-    <div class="row"><h3>The workflow</h3><div><p>I mapped the workflow from drone data collection through photogrammetric processing, point cloud generation, DSMs, orthomosaics and GIS analysis.</p></div></div>
-    <figure class="fig"><div class="grid7">
-      <div class="cell"><img src="assets/geo-01-data-collection.svg" alt="Drone flying survey lines over terrain"><b><em>1</em> Data collection</b><span>Field operators fly drones over a survey area and capture overlapping aerial images.</span></div>
-      <div class="cell"><img src="assets/geo-02-positioning-reference-data.svg" alt="Ground control points on terrain"><b><em>2</em> Positioning &amp; reference data</b><span>Image geotags are refined using PPK data, while Ground Control Points provide surveyed reference locations.</span></div>
-      <div class="cell"><img src="assets/geo-03-photogrammetric-processing.svg" alt="Two overlapping photos with matched points"><b><em>3</em> Photogrammetric processing</b><span>Overlapping images are aligned using feature matching and reference data.</span></div>
-      <div class="cell"><img src="assets/geo-04-point-cloud.svg" alt="Point cloud colored by elevation"><b><em>4</em> Point cloud generation</b><span>The imagery becomes a dense 3D point cloud of terrain and visible objects.</span></div>
-      <div class="cell"><img src="assets/geo-05-surface-model-dsm.svg" alt="Surface model colored by elevation"><b><em>5</em> Surface modeling</b><span>The point cloud generates outputs such as a Digital Surface Model (DSM).</span></div>
-      <div class="cell"><img src="assets/geo-06-orthomosaic.svg" alt="Aerial map with scale bar and north arrow"><b><em>6</em> Orthomosaic generation</b><span>Images are orthorectified and combined into a geographically accurate aerial map.</span></div>
-      <div class="cell"><img src="assets/geo-07-gis-analysis-qc.svg" alt="Map with measurements and verified checkpoints"><b><em>7</em> GIS analysis &amp; quality checks</b><span>Analysts review outputs, verify accuracy, take measurements and prepare deliverables.</span></div>
-    </div><figcaption>The seven stages of the GIS analyst workflow.</figcaption></figure>
-  </div></section>
-
-  <section class="cs-sec"><div class="wrap">
-    <header><span class="num">02</span><h2>Observing real-world product usage</h2></header>
-    <div class="row"><h3>The challenge</h3><div><p>As GIS analysts began using the new platform, the product team needed to understand how it fit into existing workflows, what encouraged adoption, and where the experience created friction during real tasks.</p></div></div>
-    <div class="row"><h3>Goal</h3><div><p>Observe analysts using the platform to identify usability issues, workarounds and points of confusion.</p></div></div>
-    <div class="row"><h3>My approach</h3><div><p>I conducted multiple observation sessions in the GIS lab while analysts completed their day-to-day work. I focused on understanding:</p>
-      <ul><li>How analysts incorporated the new platform into their existing workflows.</li><li>When and why they switched back to legacy tools.</li><li>Where they hesitated, experienced friction or encountered bugs.</li><li>Which platform features they relied on most.</li></ul>
-      <p>I documented usability issues and bugs as they surfaced and communicated technical problems directly to the engineering team.</p></div></div>
-    <div class="row"><h3>Key findings</h3><div class="find">
-      <article><h4>1. Familiarity influenced adoption</h4><p>Some analysts were hesitant to move because they were comfortable with their existing tools, even when the new platform offered similar capabilities. With active project deadlines, they had not had time to try it.</p></article>
-      <article><h4>2. Simplicity was a strength</h4><p>Analysts who had adopted the platform were happy with its simplicity, especially the processing interface.</p></article>
-      <article><h4>3. Hybrid workflows remained necessary</h4><p>Analysts switched between the new platform and older tools, relying on legacy tools for capabilities that were still in development.</p></article>
-      <article><h4>4. Specific issues affected efficiency</h4><p>The sessions surfaced bottlenecks, including bugs I documented and reported to engineering immediately, and the four opportunities shown here.</p></article>
-    </div></div>
-    <figure class="fig"><div class="grid4">
-      <div class="cell"><img src="assets/issue-1-volume-calculation.svg" alt="A hand-drawn area outline next to one that follows the hill's elevation"><b>Volume calculation</b><span>Users wanted the area of interest to be selected automatically based on elevation levels.</span></div>
-      <div class="cell"><img src="assets/issue-2-interface-responsiveness.svg" alt="A button being clicked repeatedly with no response"><b>Interface responsiveness</b><span>Slow response to clicks interrupted interactions.</span></div>
-      <div class="cell"><img src="assets/issue-3-elevation-profile.svg" alt="Two charts, one with similar line colors and one with distinct colors"><b>Elevation profile</b><span>Graph colors were too similar. Users wanted more vibrant colors to tell data series apart.</span></div>
-      <div class="cell"><img src="assets/issue-4-map-downloads.svg" alt="An export dialog with a requested scale selector"><b>Map downloads</b><span>Users wanted to choose the zoom scale of exported maps.</span></div>
-    </div><figcaption>Usability issues observed, recreated as illustrations.</figcaption></figure>
-    <div class="row"><h3>Outcome</h3><div><p>The sessions showed that platform adoption depended on more than feature availability. Familiarity, project deadlines, usability and workflow compatibility also shaped analysts' willingness to transition.</p><p>I documented the issues identified and communicated bugs to engineering, helping the team understand where users experienced friction during real work.</p></div></div>
-  </div></section>
-
-  <section class="cs-sec"><div class="wrap">
-    <header><span class="num">03</span><h2>Strengthening quality through UAT testing</h2></header>
-    <div class="row"><h3>The challenge</h3><div><p>The analytics platform was being developed rapidly, which meant new features frequently introduced bugs and edge cases. These needed to be caught in the UAT environment before changes were pushed to production.</p><p>The team needed a more consistent way to validate functionality before release and to avoid high-priority issues surfacing late in the release cycle.</p></div></div>
-    <div class="row"><h3>Goal</h3><div><p>Create a structured UAT process to systematically test core workflows, document issues, and help the team prioritize bugs based on their impact on users and day-to-day work.</p></div></div>
-    <div class="row"><h3>My approach</h3><div><p>I helped establish a systematic testing process built around two components: a test-case sheet for finding issues, and a priority matrix for triaging them.</p></div></div>
-    <div class="row"><h3>1. Test-case repository</h3><div><p>I created and maintained a structured test-case sheet to document:</p>
-      <ul><li>Features and workflows being tested.</li><li>Test steps and expected behavior.</li><li>Actual results and pass/fail status.</li><li>Bugs, reproduction steps and supporting evidence.</li><li>Issue status and follow-up testing.</li></ul>
-      <p>This gave the product and engineering teams a consistent way to validate functionality, track test coverage and follow issues across releases.</p></div></div>
-    <figure class="fig"><div class="scroll"><img src="assets/uat-1-test-case-sheet.svg" alt="The test-case sheet format with scenario, test number, test case, steps, input data, expected behaviour, result and comments columns"></div><figcaption>The test-case sheet format I created, shown with example content.</figcaption></figure>
-    <div class="row"><h3>2. Prioritization matrix</h3><div><p>I used an urgency–importance matrix to separate critical failures from lower-impact usability issues and enhancements. It gave the team a simple framework for discussing which issues needed immediate attention and which could be addressed later.</p></div></div>
-    <div class="grid2">
-      <figure class="fig"><img src="assets/uat-2-priority-matrix.svg" alt="Priority matrix: P0 very high, fix now; P1 high, plan next release; P2 medium, schedule by impact; P3 low, backlog"><figcaption>The bug prioritization matrix.</figcaption></figure>
-      <figure class="fig"><img src="assets/uat-3-testing-loop.svg" alt="A loop: test, log bug, prioritize, fix, retest, then release when tests pass"><figcaption>How the sheet and the matrix fit into each release.</figcaption></figure>
-    </div>
-    <div class="row"><h3>Outcome</h3><div><p>The structured UAT process helped catch high-priority issues earlier, improved visibility into test coverage, and gave the team a clearer, more consistent way to triage bugs.</p><p>It also reduced last-minute pressure on engineering before release by making issues easier to document, reproduce and address.</p></div></div>
-    <a class="next" href="#neuroimaging"><div><small>Next case study</small><strong>Clinical brain-mapping reports and product requirements</strong></div><span>→</span></a>
-  </div></section>
-  <footer><div class="wrap">Designed, developed, and authored by Sonakshi Jamadhiar. All case-study visuals are recreated for illustration.</div></footer>
-</main>
-
-<!-- ================= NEUROIMAGING ================= -->
-<main class="view" id="v-neuroimaging" style="--tint:var(--lav);--tint2:var(--mint)">
-  <div class="cs-top"><div class="wrap">
-    <a class="back" href="#work">← All work</a>
-    <h1>Clinical brain-mapping reports and product requirements</h1>
-    <p class="lede">Learning a clinical neuroimaging domain, designing brain-mapping reports, and defining product requirements for a clinical neuroimaging platform.</p>
-    <dl class="meta">
-      <div><dt>Role</dt><dd>Product design intern</dd></div>
-      <div><dt>Users</dt><dd>Radiologists and hospital teams</dd></div>
-      <div><dt>Tools</dt><dd>MRIcroGL, MRView, Adobe InDesign</dd></div>
-      <div><dt>Scale</dt><dd>26+ screens specified</dd></div>
-    </dl>
-    <figure class="cover"><img src="assets/neuro-0-cover.svg" alt="A clinical report layout beside a brain viewer showing tractography and network activity"></figure>
-  </div></div>
-  <div class="wrap"><p class="note"><b>Confidentiality note.</b> To respect company confidentiality, this case study focuses on my methods, processes and learnings. No proprietary company data, internal documents or confidential product information has been included. Any visuals or examples are recreated for illustrative purposes.</p></div>
-
-  <section class="cs-sec"><div class="wrap">
-    <header><span class="num">01</span><h2>Building neuroimaging domain understanding</h2></header>
-    <div class="row"><h3>The challenge</h3><div><p>I was designing for a highly specialized clinical neuroimaging product. Before making design decisions, I needed to understand what the brain maps, tractography and other outputs actually represented.</p></div></div>
-    <div class="row"><h3>Goal</h3><div><p>Build enough understanding of the neuroimaging workflow and its outputs to design for clinical users, without treating the data as generic interface content.</p></div></div>
-    <div class="row"><h3>My approach</h3><div><p>I worked directly with fMRI-based neuroimaging data, using MRIcroGL and MRView to inspect brain maps and tractography. Through this hands-on work, I learned how different neuroimaging outputs are represented and interpreted.</p></div></div>
-    <figure class="fig"><div class="scroll"><img src="assets/neuro-1-domain-understanding.svg" alt="Three panels: structural MRI, functional network maps, and tractography colored by direction"></div><figcaption>The three kinds of output I learned to read.</figcaption></figure>
-    <div class="row"><h3>Outcome</h3><div><p>This understanding informed my later product and report-design decisions. It let me make choices about grouping, labeling and hierarchy based on how clinicians read the outputs.</p></div></div>
-  </div></section>
-
-  <section class="cs-sec"><div class="wrap">
-    <header><span class="num">02</span><h2>Designing clinical brain-mapping reports</h2></header>
-    <div class="row"><h3>The challenge</h3><div><p>Brain-mapping reports contained highly technical information: tract visualizations, network maps, statistical measures, radiologist interpretation and explanatory material. All of it needed to be presented coherently to clinical users.</p></div></div>
-    <div class="row"><h3>Goal</h3><div><p>Design report layouts that made complex neuroimaging information easier to navigate and interpret.</p></div></div>
-    <div class="row"><h3>My approach</h3><div><p>I designed clinical brain-mapping reports in Adobe InDesign. I established the information hierarchy and layouts for tract visualizations, network maps, z-scores, radiologist impression fields and contextual explainers.</p></div></div>
-    <figure class="fig"><div class="scroll"><img src="assets/neuro-2-report-design.svg" alt="The report layout with seven numbered design decisions"></div><figcaption>The report layout, recreated, with the reasoning behind its order and grouping.</figcaption></figure>
-    <figure class="fig"><div class="scroll"><img src="assets/neuro-2b-tractography-module.svg" alt="Close-up of the tractography module: tract selector, two brain views, left and right measures, and the radiologist's impression field"></div><figcaption>A closer look at one module: tractography.</figcaption></figure>
-  </div></section>
-
-  <section class="cs-sec"><div class="wrap">
-    <header><span class="num">03</span><h2>Defining product requirements</h2></header>
-    <div class="row"><h3>The challenge</h3><div><p>The platform had a large number of interconnected workflows across different user roles. These included hospital administration, member management, studies, onboarding, patient uploads and neuroimaging outputs.</p></div></div>
-    <div class="row"><h3>Goal</h3><div><p>Create clear product requirements that translated the interface designs into expected behavior for engineering.</p></div></div>
-    <div class="row"><h3>My approach</h3><div><p>I defined user stories and acceptance criteria across 26+ screens. For each screen, I documented what it should display, how users should move through the flow, what actions should be available, and how the system should respond.</p>
-      <p>The requirements covered hospital administration, inviting and managing members, study setup, onboarding, DICOM upload, patient case management, and output selection for network maps and tractography.</p></div></div>
-    <figure class="fig"><div class="scroll"><img src="assets/neuro-3-requirements.svg" alt="26 screens across six flows, with one recreated screen and its six acceptance criteria"></div><figcaption>One screen with its acceptance criteria, recreated with placeholder content.</figcaption></figure>
-    <div class="row"><h3>Outcome</h3><div><p>I created a shared requirements reference that gave engineering clearer implementation expectations across a complex set of screens and user flows.</p></div></div>
-    <div class="row"><h3>How it connects</h3><div><p>The work followed one line: understand the neuroimaging domain, design the clinical reports, then define the product requirements. Knowing what the outputs meant shaped how the reports were organized, and designing the reports and screens made it possible to specify how the product should behave.</p></div></div>
-    <a class="next" href="#geospatial"><div><small>Next case study</small><strong>UX research and UAT testing for a geospatial platform</strong></div><span>→</span></a>
-  </div></section>
-  <footer><div class="wrap">Designed, developed, and authored by Sonakshi Jamadhiar. All case-study visuals are recreated for illustration.</div></footer>
-</main>
-
-<script src="script.js?v=20261219b"></script>
-<script src="pond.js?v=20261219b"></script>
+<script src="js/router.js?v=1"></script>
+<script src="js/pond.js?v=1"></script>
 </body>
 </html>

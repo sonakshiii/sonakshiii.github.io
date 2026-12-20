@@ -1,0 +1,46 @@
+/* THE POND — the koi pond canvas (js/pond.js) and the Home / Contact text that sits on it.
+   Home + Contact: full-screen pond. Work + About: calm water fixed behind the page. Case studies: hidden. */
+
+.pond{position:relative;height:100vh;height:100svh;min-height:600px;margin-top:-64px;overflow:hidden;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  background:radial-gradient(ellipse at 50% 50%,#7fcbb8 0%,#2f8a80 55%,#2f5a2e 100%)}
+.pond canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#pond-water{z-index:0}
+#pond-life{z-index:1;pointer-events:none}
+.pond-sun{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:soft-light;
+  background:radial-gradient(ellipse 60% 55% at 85% 0%,rgba(255,236,180,.32),transparent 70%),linear-gradient(180deg,rgba(255,250,230,.06),transparent 40%)}
+.pond.can-grab{cursor:grab}
+.pond.grabbing{cursor:grabbing}
+.pond :focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+
+/* how the pond sits on each page */
+body[data-page="home"],body[data-page="contact"]{background:var(--night)}
+body[data-page="home"] .pond,body[data-page="contact"] .pond{touch-action:none}
+body[data-page="work"],body[data-page="about"]{background:#0A3132}
+body[data-page="work"] .pond,body[data-page="about"] .pond{position:fixed;inset:0;height:100vh;height:100lvh;min-height:0;margin:0;z-index:0;cursor:default}
+body[data-kind="case-study"] .pond{display:none}      /* any <main class="view case-study"> */
+
+/* Home / Contact text */
+.pond-intro{position:absolute;z-index:3;left:clamp(40px,10vw,160px);top:calc(50% + 10px);transform:translateY(-50%);width:min(520px,calc(100% - 72px));color:var(--cream);cursor:default}
+.pond-intro[hidden]{display:none}
+.pond-intro h1{font:400 clamp(3rem,min(7vw,11vh),6.4rem)/.9 var(--display);letter-spacing:-.015em;margin:0 0 18px;text-shadow:0 2px 24px rgba(0,20,20,.35)}
+.pond-intro h1 em{display:block;font-style:italic;color:var(--coral)}
+.pond-tag{font-size:clamp(1rem,1.3vw,1.12rem);line-height:1.6;color:#E9F3EF;max-width:30em}
+.pond-intro[data-for="contact"]{width:min(760px,calc(100% - 72px))}
+.pond-intro[data-for="contact"] h1{font-size:clamp(2.8rem,min(6vw,10vh),5.6rem);line-height:.95}
+.pond-intro[data-for="contact"] .pond-tag{max-width:34em}
+
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-block;text-decoration:none;font:700 .98rem var(--body);padding:12px 22px;border-radius:999px;border:2px solid var(--cream);background:var(--cream);color:var(--deep);cursor:pointer;transition:transform .15s,background .15s}
+.btn.ghost{background:transparent;color:var(--cream)}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost:hover{background:rgba(255,246,232,.12)}
+
+@media (max-width:860px){
+  .pond-intro,.pond-intro[data-for="contact"]{left:32px;right:32px;width:auto;top:auto;bottom:124px;transform:none}
+  .pond-intro h1{margin:0 0 12px}
+}
+@media (max-width:420px){
+  .pond-intro h1{font-size:2.9rem}
+  .pond-tag{font-size:.95rem}
+  .btn{padding:10px 18px}
+}

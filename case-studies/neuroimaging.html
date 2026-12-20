@@ -1,0 +1,47 @@
+<!-- CASE STUDY: clinical brain-mapping reports and product requirements
+     Loaded into <main id="v-neuroimaging"> in index.html. Images: assets/neuroimaging/
+     Theme: css/case-studies/neuroimaging.css. Shared case-study blocks: css/case-study.css -->
+  <div class="cs-top"><div class="wrap">
+    <a class="back" href="#work">← All work</a>
+    <h1>Clinical brain-mapping reports and product requirements</h1>
+    <p class="lede">Learning a clinical neuroimaging domain, designing brain-mapping reports, and defining product requirements for a clinical neuroimaging platform.</p>
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Product design intern</dd></div>
+      <div><dt>Users</dt><dd>Radiologists and hospital teams</dd></div>
+      <div><dt>Tools</dt><dd>MRIcroGL, MRView, Adobe InDesign</dd></div>
+      <div><dt>Scale</dt><dd>26+ screens specified</dd></div>
+    </dl>
+    <figure class="cover"><img src="assets/neuroimaging/neuro-0-cover.svg" alt="A clinical report layout beside a brain viewer showing tractography and network activity"></figure>
+  </div></div>
+  <div class="wrap"><p class="note"><b>Confidentiality note.</b> To respect company confidentiality, this case study focuses on my methods, processes and learnings. No proprietary company data, internal documents or confidential product information has been included. Any visuals or examples are recreated for illustrative purposes.</p></div>
+
+  <section class="cs-sec"><div class="wrap">
+    <header><span class="num">01</span><h2>Building neuroimaging domain understanding</h2></header>
+    <div class="row"><h3>The challenge</h3><div><p>I was designing for a highly specialized clinical neuroimaging product. Before making design decisions, I needed to understand what the brain maps, tractography and other outputs actually represented.</p></div></div>
+    <div class="row"><h3>Goal</h3><div><p>Build enough understanding of the neuroimaging workflow and its outputs to design for clinical users, without treating the data as generic interface content.</p></div></div>
+    <div class="row"><h3>My approach</h3><div><p>I worked directly with fMRI-based neuroimaging data, using MRIcroGL and MRView to inspect brain maps and tractography. Through this hands-on work, I learned how different neuroimaging outputs are represented and interpreted.</p></div></div>
+    <figure class="fig"><div class="scroll"><img src="assets/neuroimaging/neuro-1-domain-understanding.svg" alt="Three panels: structural MRI, functional network maps, and tractography colored by direction"></div><figcaption>The three kinds of output I learned to read.</figcaption></figure>
+    <div class="row"><h3>Outcome</h3><div><p>This understanding informed my later product and report-design decisions. It let me make choices about grouping, labeling and hierarchy based on how clinicians read the outputs.</p></div></div>
+  </div></section>
+
+  <section class="cs-sec"><div class="wrap">
+    <header><span class="num">02</span><h2>Designing clinical brain-mapping reports</h2></header>
+    <div class="row"><h3>The challenge</h3><div><p>Brain-mapping reports contained highly technical information: tract visualizations, network maps, statistical measures, radiologist interpretation and explanatory material. All of it needed to be presented coherently to clinical users.</p></div></div>
+    <div class="row"><h3>Goal</h3><div><p>Design report layouts that made complex neuroimaging information easier to navigate and interpret.</p></div></div>
+    <div class="row"><h3>My approach</h3><div><p>I designed clinical brain-mapping reports in Adobe InDesign. I established the information hierarchy and layouts for tract visualizations, network maps, z-scores, radiologist impression fields and contextual explainers.</p></div></div>
+    <figure class="fig"><div class="scroll"><img src="assets/neuroimaging/neuro-2-report-design.svg" alt="The report layout with seven numbered design decisions"></div><figcaption>The report layout, recreated, with the reasoning behind its order and grouping.</figcaption></figure>
+    <figure class="fig"><div class="scroll"><img src="assets/neuroimaging/neuro-2b-tractography-module.svg" alt="Close-up of the tractography module: tract selector, two brain views, left and right measures, and the radiologist's impression field"></div><figcaption>A closer look at one module: tractography.</figcaption></figure>
+  </div></section>
+
+  <section class="cs-sec"><div class="wrap">
+    <header><span class="num">03</span><h2>Defining product requirements</h2></header>
+    <div class="row"><h3>The challenge</h3><div><p>The platform had a large number of interconnected workflows across different user roles. These included hospital administration, member management, studies, onboarding, patient uploads and neuroimaging outputs.</p></div></div>
+    <div class="row"><h3>Goal</h3><div><p>Create clear product requirements that translated the interface designs into expected behavior for engineering.</p></div></div>
+    <div class="row"><h3>My approach</h3><div><p>I defined user stories and acceptance criteria across 26+ screens. For each screen, I documented what it should display, how users should move through the flow, what actions should be available, and how the system should respond.</p>
+      <p>The requirements covered hospital administration, inviting and managing members, study setup, onboarding, DICOM upload, patient case management, and output selection for network maps and tractography.</p></div></div>
+    <figure class="fig"><div class="scroll"><img src="assets/neuroimaging/neuro-3-requirements.svg" alt="26 screens across six flows, with one recreated screen and its six acceptance criteria"></div><figcaption>One screen with its acceptance criteria, recreated with placeholder content.</figcaption></figure>
+    <div class="row"><h3>Outcome</h3><div><p>I created a shared requirements reference that gave engineering clearer implementation expectations across a complex set of screens and user flows.</p></div></div>
+    <div class="row"><h3>How it connects</h3><div><p>The work followed one line: understand the neuroimaging domain, design the clinical reports, then define the product requirements. Knowing what the outputs meant shaped how the reports were organized, and designing the reports and screens made it possible to specify how the product should behave.</p></div></div>
+    <a class="next" href="#geospatial"><div><small>Next case study</small><strong>UX research and UAT for a drone-mapping platform</strong></div><span aria-hidden="true">→</span></a>
+  </div></section>
+  <footer><div class="wrap">Designed, developed, and authored by Sonakshi Jamadhiar. All case-study visuals are recreated for illustration.</div></footer>

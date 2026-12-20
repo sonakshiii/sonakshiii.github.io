@@ -1,0 +1,11 @@
+/* CASE STUDY THEME: clinical brain-mapping (case-studies/neuroimaging.html)
+   Uses the default koi-pond case-study look from css/case-study.css.
+   To restyle this case study, override the variables here (see geospatial.css for an example).
+   Everything in this file must start with #v-neuroimaging or [data-page="neuroimaging"]. */
+
+html[data-page="neuroimaging"]{background:linear-gradient(var(--night) 50%,var(--paper) 50%)}  /* dark when pulled down, paper at the bottom */
+
+#v-neuroimaging{
+  --tint:var(--lav);
+  --tint2:var(--mint);
+}

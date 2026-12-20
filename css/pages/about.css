@@ -1,0 +1,32 @@
+/* ABOUT PAGE (pages/about.html) — portrait + intro, then the bio beside an "at a glance" column. */
+
+#v-about .about-head{display:flex;align-items:center;gap:clamp(28px,5vw,64px);margin-bottom:clamp(40px,7vh,72px)}
+#v-about .portrait{margin:0;flex:none;width:clamp(180px,22vw,280px);aspect-ratio:4/5;border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -36px rgba(0,0,0,.7)}
+#v-about .portrait img{width:100%;height:100%;object-fit:cover}
+#v-about .portrait[hidden]{display:none}
+#v-about .about-intro h1{font-size:clamp(2.8rem,5.6vw,4.6rem);line-height:1;color:var(--ivory)}
+#v-about .about-intro p{margin-top:16px;font:italic 400 clamp(1.3rem,2vw,1.7rem)/1.35 var(--display);color:var(--ivory-2);max-width:26em}
+
+#v-about .about-body{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(240px,.8fr);gap:clamp(32px,6vw,88px);align-items:start;border-top:1px solid var(--hair);padding-top:clamp(32px,5vh,52px)}
+#v-about .bio{max-width:62ch}
+#v-about .bio p{color:var(--ivory-2);font-size:1.06rem;line-height:1.75}
+#v-about .bio p+p{margin-top:1.1em}
+#v-about .bio .bio-lead{font-size:clamp(1.18rem,1.6vw,1.32rem);line-height:1.6;color:var(--ivory)}
+#v-about .bio .sign{font:italic 400 1.45rem/1.35 var(--display);color:var(--peach);margin-top:1.4em}
+
+/* right column */
+#v-about .glance{display:grid;gap:clamp(28px,4vh,40px)}
+#v-about .glance section+section{border-top:1px solid var(--hair);padding-top:clamp(24px,3.5vh,36px)}
+#v-about .glance h2{font:400 .76rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--label);margin-bottom:14px}
+#v-about .now-main{font:400 1.6rem/1.15 var(--display);color:var(--ivory)}
+#v-about .now-sub{margin-top:6px;color:var(--ivory-2);font-size:.98rem}
+#v-about .now-open{margin-top:14px;color:var(--peach);font-weight:600}
+#v-about .glance .go{margin-top:14px}
+#v-about .tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+#v-about .tags li{font:500 .86rem var(--body);color:var(--ivory);padding:6px 12px;border:1px solid rgba(246,238,223,.3);border-radius:999px}
+
+@media (max-width:860px){
+  #v-about .about-head{flex-direction:column;align-items:flex-start}
+  #v-about .portrait{width:min(240px,60vw)}
+  #v-about .about-body{grid-template-columns:1fr}
+}
