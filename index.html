@@ -6,12 +6,12 @@
 <title>Sonakshi Jamadhiar Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400;500;600;700&family=Caveat:wght@600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div class="nav"><div class="wrap">
-  <a class="brand" href="#home"><i></i><span>Sonakshi Jamadhiar</span></a>
+  <a class="brand" href="#home"><span>Sonakshi Jamadhiar</span></a>
   <nav aria-label="Main">
     <button type="button" data-go="work">Work</button>
     <button type="button" data-go="about" class="hide-s">About</button>
@@ -21,28 +21,22 @@
 
 <!-- ================= HOME ================= -->
 <main class="view" id="v-home">
-  <section class="hero"><div class="wrap">
-    <div>
-      <span class="eyebrow">Product Designer</span>
-      <h1>I make the <span class="mark m-pink">complicated</span> feel <span class="mark m-lav">intuitive</span>.</h1>
-      <p class="lede">From early concepts to shipped features, I turn ideas into digital products that people can use with confidence.</p>
+  <section class="pond" id="pond" aria-label="Introduction">
+    <canvas id="pond-water" aria-hidden="true"></canvas>
+    <canvas id="pond-life" aria-hidden="true"></canvas>
+    <div class="pond-sun" aria-hidden="true"></div>
+    <div class="pond-intro">
+      <h1>Sonakshi <em>Jamadhiar</em></h1>
+      <p class="pond-tag">I make the complicated feel intuitive. From early concepts to shipped features, I turn ideas into digital products that people can use with confidence.</p>
       <div class="cta">
         <button class="btn" type="button" data-go="work">See my work</button>
         <button class="btn ghost" type="button" data-go="contact">Say hello</button>
       </div>
     </div>
-    <div class="board" id="board" aria-hidden="true">
-      <span class="hint">psst, drag these</span>
-      <figure class="stk s1"><img src="assets/sticker-pen.svg" alt=""><figcaption>pixel pushing</figcaption></figure>
-      <figure class="stk s2"><img src="assets/sticker-chat.svg" alt=""><figcaption>humans + AI</figcaption></figure>
-      <figure class="stk s3"><img src="assets/sticker-controls.svg" alt=""><figcaption>tiny details</figcaption></figure>
-      <figure class="stk s4"><img src="assets/sticker-notes.svg" alt=""><figcaption>so many notes</figcaption></figure>
-      <figure class="stk s5"><img src="assets/sticker-hello.svg" alt=""><figcaption>hi!</figcaption></figure>
-    </div>
-  </div></section>
+  </section>
 
   <section class="band" id="work"><div class="wrap">
-    <div class="sec-head"><h2>Selected work</h2><p>Two case studies from specialist products.</p></div>
+    <div class="sec-head"><h2>Selected work</h2></div>
     <div class="work">
       <a class="proj" href="#geospatial" style="--tint:var(--mint)">
         <div class="p-txt">
@@ -74,8 +68,7 @@
         <p class="big">A designer who understands what makes a product work, in every sense of the word.</p>
         <div class="rest">
           <p>I'm a Product Designer with a background in Computer Science, currently pursuing my Master's in Human-Computer Interaction at the University of Maryland, College Park. Having worked across machine learning, product management, user research, and design, I bring a broader perspective to product development. I understand the technology behind a product, the business decisions that drive it, and the people it's being built for.</p>
-          <p>What makes my work exciting is how much there is to figure out before we even begin designing. What problem are we solving, how can we best use technology, and what are the broader implications? I'm particularly good at connecting ideas across fields, identifying overlooked opportunities, and translating research into product decisions.</p>
-          <p>To me, design goes well beyond how something looks or functions. It influences what gets built, why it gets built, and ultimately, how successful it becomes.</p>
+          <p>What makes my work exciting is how much there is to figure out before we even begin designing. What problem are we solving, how can we best use technology, and what are the broader implications? I'm particularly good at connecting ideas across fields, identifying overlooked opportunities, and translating research into product decisions. To me, design goes well beyond how something looks or functions. It influences what gets built, why it gets built, and ultimately, how successful it becomes.</p>
           <p>Oh, and most people call me Sona. It means gold in Hindi, so consider me a good investment. ;)</p>
         </div>
         <div class="chips">
@@ -97,7 +90,7 @@
       </div>
     </div>
   </div></section>
-  <footer><div class="wrap">Designed by Sonakshi Jamadhiar.</div></footer>
+  <footer><div class="wrap">Designed, developed, and authored by Sonakshi Jamadhiar.</div></footer>
 </main>
 
 <!-- ================= GEOSPATIAL ================= -->
@@ -173,7 +166,7 @@
     <div class="row"><h3>Outcome</h3><div><p>The structured UAT process helped catch high-priority issues earlier, improved visibility into test coverage, and gave the team a clearer, more consistent way to triage bugs.</p><p>It also reduced last-minute pressure on engineering before release by making issues easier to document, reproduce and address.</p></div></div>
     <a class="next" href="#neuroimaging"><div><small>Next case study</small><strong>Clinical brain-mapping reports and product requirements</strong></div><span>→</span></a>
   </div></section>
-  <footer><div class="wrap">Designed by Sonakshi Jamadhiar. All case-study visuals are recreated for illustration.</div></footer>
+  <footer><div class="wrap">Designed, developed, and authored by Sonakshi Jamadhiar. All case-study visuals are recreated for illustration.</div></footer>
 </main>
 
 <!-- ================= NEUROIMAGING ================= -->
@@ -221,9 +214,10 @@
     <div class="row"><h3>How it connects</h3><div><p>The work followed one line: understand the neuroimaging domain, design the clinical reports, then define the product requirements. Knowing what the outputs meant shaped how the reports were organized, and designing the reports and screens made it possible to specify how the product should behave.</p></div></div>
     <a class="next" href="#geospatial"><div><small>Next case study</small><strong>UX research and UAT testing for a geospatial platform</strong></div><span>→</span></a>
   </div></section>
-  <footer><div class="wrap">Designed by Sonakshi Jamadhiar. All case-study visuals are recreated for illustration.</div></footer>
+  <footer><div class="wrap">Designed, developed, and authored by Sonakshi Jamadhiar. All case-study visuals are recreated for illustration.</div></footer>
 </main>
 
 <script src="script.js"></script>
+<script src="pond.js"></script>
 </body>
 </html>
