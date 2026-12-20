@@ -5,7 +5,10 @@
 #v-about .portrait img{width:100%;height:100%;object-fit:cover}
 #v-about .portrait[hidden]{display:none}
 #v-about .about-intro h1{font-size:clamp(2.8rem,5.6vw,4.6rem);line-height:1;color:var(--ivory)}
-#v-about .about-intro p{margin-top:16px;font:italic 400 clamp(1.3rem,2vw,1.7rem)/1.35 var(--display);color:var(--ivory-2);max-width:26em}
+#v-about .about-intro{flex:1 1 0;min-width:0;container-type:inline-size}
+/* the tagline stays on one line, shrinking a little if the row is narrow (e.g. beside the portrait) */
+#v-about .about-intro p{margin-top:16px;font:italic 400 min(1.7rem,calc(100cqi / 34))/1.35 var(--display);color:var(--ivory-2);white-space:nowrap}
+@container (max-width:580px){#v-about .about-intro p{white-space:normal;font-size:1.3rem}}   /* phones: too narrow for one line, so it wraps */
 
 #v-about .about-body{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(240px,.8fr);gap:clamp(32px,6vw,88px);align-items:start;border-top:1px solid var(--hair);padding-top:clamp(32px,5vh,52px)}
 #v-about .bio{max-width:62ch}
@@ -27,6 +30,7 @@
 
 @media (max-width:860px){
   #v-about .about-head{flex-direction:column;align-items:flex-start}
+  #v-about .about-intro{flex:none;width:100%}
   #v-about .portrait{width:min(240px,60vw)}
   #v-about .about-body{grid-template-columns:1fr}
 }
