@@ -22,15 +22,16 @@ body[data-kind="case-study"] .pond{display:none}      /* any <main class="view c
 /* Home / Contact text */
 .pond-intro{position:absolute;z-index:3;left:clamp(40px,10vw,160px);top:calc(50% + 10px);transform:translateY(-50%);width:min(520px,calc(100% - 72px));color:var(--cream);cursor:default}
 .pond-intro[hidden]{display:none}
-.pond-intro h1{font:400 clamp(3rem,min(7vw,11vh),6.4rem)/.9 var(--display);letter-spacing:-.015em;margin:0 0 18px;text-shadow:0 2px 24px rgba(0,20,20,.35)}
+.pond-intro h1{font:400 var(--fs-hero)/.92 var(--display);letter-spacing:-.015em;margin:0 0 18px;text-shadow:0 2px 24px rgba(0,20,20,.35)}
 .pond-intro h1 em{display:block;font-style:italic;color:var(--coral)}
-.pond-tag{font-size:clamp(1rem,1.3vw,1.12rem);line-height:1.6;color:#E9F3EF;max-width:30em}
-.pond-intro[data-for="contact"]{width:min(760px,calc(100% - 72px))}
-.pond-intro[data-for="contact"] h1{font-size:clamp(2.8rem,min(6vw,10vh),5.6rem);line-height:.95}
-.pond-intro[data-for="contact"] .pond-tag{max-width:34em}
+.pond-role{margin:10px 0 20px;font:400 var(--fs-h3)/1.15 var(--display);letter-spacing:0;color:#E9F3EF;text-shadow:0 2px 18px rgba(0,20,20,.35)}   /* "Product Designer": same serif as the name, one step down */
+.pond-tag{font-size:var(--fs-lead);line-height:1.6;color:#E9F3EF;max-width:30em;text-wrap:pretty}
+.pond-intro[data-for="contact"]{width:min(600px,calc(100% - 72px))}   /* same footprint as Home, so the pond stays just as open */
+.pond-intro[data-for="contact"] h1{line-height:.95}
+.pond-intro[data-for="contact"] .pond-tag{max-width:30em}
 
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
-.btn{display:inline-block;text-decoration:none;font:700 .98rem var(--body);padding:12px 22px;border-radius:999px;border:2px solid var(--cream);background:var(--cream);color:var(--deep);cursor:pointer;transition:transform .15s,background .15s}
+.btn{display:inline-block;text-decoration:none;font:600 var(--fs-small) var(--body);padding:12px 22px;border-radius:999px;border:2px solid var(--cream);background:var(--cream);color:var(--deep);cursor:pointer;transition:transform .15s,background .15s}
 .btn.ghost{background:transparent;color:var(--cream)}
 .btn:hover{transform:translateY(-2px)}
 .btn.ghost:hover{background:rgba(255,246,232,.12)}
@@ -40,7 +41,6 @@ body[data-kind="case-study"] .pond{display:none}      /* any <main class="view c
   .pond-intro h1{margin:0 0 12px}
 }
 @media (max-width:420px){
-  .pond-intro h1{font-size:2.9rem}
-  .pond-tag{font-size:.95rem}
+  .pond-role{margin-bottom:14px}
   .btn{padding:10px 18px}
 }

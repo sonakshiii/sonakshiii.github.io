@@ -13,6 +13,19 @@
   --display:"Instrument Serif",Georgia,"Times New Roman",serif;
   --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
 
+  /* TYPE SCALE: every font size on the site comes from here */
+  --fs-hero:clamp(3rem,min(5.6vw,9.4vh),5rem);       /* Home + Contact headings   (80px desktop) */
+  --fs-title:clamp(2.5rem,4.8vw,4.25rem);            /* page + case-study titles  (68px) */
+  --fs-h2:clamp(1.9rem,3.1vw,2.75rem);               /* section + project titles  (44px) */
+  --fs-h3:clamp(1.45rem,2.1vw,1.875rem);             /* sub-headings, taglines    (30px) */
+  --fs-h4:clamp(1.25rem,1.7vw,1.5rem);               /* quotes, findings, cards   (24px) */
+  --fs-stat:clamp(2rem,2.8vw,2.5rem);                /* big numbers               (40px) */
+  --fs-lead:clamp(1.06rem,1.35vw,1.2rem);            /* intro paragraphs          (19px) */
+  --fs-body:1.0625rem;                               /* paragraphs                (17px) */
+  --fs-small:.9375rem;                               /* notes, buttons, table text (15px) */
+  --fs-caption:.875rem;                              /* captions, tags, card detail (14px) */
+  --fs-label:.75rem;                                 /* small uppercase labels    (12px) */
+  --label-track:.1em;
   --r:22px; --gut:clamp(16px,4vw,48px); --max:1180px;
   --caustic:url("../assets/pond/caustic.png") 0 0/420px 420px;
 }
@@ -22,7 +35,7 @@
    no rubber-band stretch past the ends of the page */
 html{scroll-behavior:smooth;background:var(--night)}
 html,body{overscroll-behavior-y:none}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--fs-body)/1.6 var(--body);-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:var(--violet-ink)}
 p{margin:0}
@@ -40,7 +53,7 @@ h1[tabindex]:focus,h1[tabindex]:focus-visible{outline:none}
 .view{display:none}
 .view.on{display:flex;flex-direction:column;min-height:calc(100vh - 64px)}
 .view>footer{margin-top:auto}
-footer{padding:26px 0 40px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+footer{padding:26px 0 40px;color:var(--muted);font-size:var(--fs-caption);border-top:1px solid var(--line)}
 .load-error{padding:140px var(--gut) 80px;color:var(--muted)}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

@@ -90,7 +90,7 @@ intro=section.querySelector(".pond-intro:not([hidden])");if(!intro){Z={x0:0,y0:0
     "  t=clamp(t,0.,1.);zm=1.-t*t*t*(t*(t*6.-15.)+10.);}",
     " vec3 dc=mix(vec3(.03,.19,.20),vec3(.05,.25,.25),uv.y)*mix(.85,1.15,fl.r)+vec3(.5,.85,.8)*cs*.13+vec3(.7,1.,1.)*ring*.05;",
     " col=mix(col,dc,zm*.93);",
-    " if(C>.5){float k=C>1.5?1.:0.;vec3 a=mix(vec3(.05,.24,.25),vec3(.035,.18,.19),k),b=mix(vec3(.03,.17,.18),vec3(.02,.12,.13),k);",
+    " if(C>.5){float k=0.;vec3 a=mix(vec3(.05,.24,.25),vec3(.035,.18,.19),k),b=mix(vec3(.03,.17,.18),vec3(.02,.12,.13),k);",
     "  vec3 cw=mix(a,b,uv.y);vec2 sl=uv-vec2(.85,-.05);sl.x*=R.x/R.y;cw+=vec3(.25,.45,.42)*exp(-dot(sl,sl)*3.)*mix(.10,.05,k);",
     "  cw+=vec3(.75,.95,.9)*cs*mix(.075,.045,k)+vec3(.8,1.,1.)*ring*.05;col=cw;}",
     " gl_FragColor=vec4(clamp(col,0.,1.),1.);}"
@@ -122,7 +122,7 @@ intro=section.querySelector(".pond-intro:not([hidden])");if(!intro){Z={x0:0,y0:0
   var SKINS=[
     {base:"#fffaf3",fin:FIN_W,spots:["#ec5a28"],n:[2,4]},                // kohaku
     {base:"#f37a2e",fin:FIN_O,spots:["#fff4e6"],n:[1,2],long:true},     // orange butterfly
-    {base:"#fffaf3",fin:FIN_W,spots:["#ec5a28","#ec5a28","#24262b"],n:[3,5]}, // sanke
+    {base:"#fffaf3",fin:FIN_W,spots:["#ec5a28","#e8452a"],n:[3,5]},          // red & white (no black patch)
     {base:"#f5f0e6",fin:FIN_W,spots:[],n:[0,0],long:true},              // platinum
     {base:"#fffaf3",fin:FIN_W,spots:["#ec5a28"],n:[2,3]},                // kohaku
     {base:"#f4a531",fin:"rgba(255,220,150,.5)",spots:[],n:[0,0]},       // yamabuki
@@ -547,8 +547,7 @@ intro=section.querySelector(".pond-intro:not([hidden])");if(!intro){Z={x0:0,y0:0
     c.save();c.fillStyle=g;if(small)c.fillRect(0,H-total,W,total);else c.fillRect(0,0,total,H);c.restore()}
   function drawSwirl(c){if(!PAIR)return;var r=PAIR.r;c.save();c.translate(PAIR.cx,PAIR.cy);c.scale(1,.86);
     var g=c.createRadialGradient(0,0,r*.4,0,0,r*1.7);g.addColorStop(0,"rgba(255,244,220,0)");g.addColorStop(.55,"rgba(255,244,220,.16)");g.addColorStop(1,"rgba(255,244,220,0)");
-    c.fillStyle=g;c.beginPath();c.arc(0,0,r*1.7,0,TAU);c.fill();
-    c.rotate(now*PAIR.w*.5);c.strokeStyle="rgba(255,250,235,.22)";c.lineWidth=1.5;c.setLineDash([2,10]);c.beginPath();c.arc(0,0,r*1.25,0,TAU);c.stroke();c.restore()}
+    c.fillStyle=g;c.beginPath();c.arc(0,0,r*1.7,0,TAU);c.fill();c.restore()}
   function frame(ts){if(!running)return;var dt=Math.min(.05,(ts-lastTs)/1000||0);lastTs=ts;now+=dt;update(dt);render();requestAnimationFrame(frame)}
   function setRun(){var go=!paused&&inView&&tabOn&&W>0;if(go&&!running){running=true;lastTs=performance.now();requestAnimationFrame(frame)}else if(!go)running=false}
 

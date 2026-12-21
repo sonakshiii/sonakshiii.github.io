@@ -10,7 +10,7 @@
 #v-work h1 em,#v-about h1 em{font-style:italic;color:var(--peach)}
 
 /* "Read the case study →" / "Say hello →" links */
-#v-work .go,#v-about .go{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:6px;color:var(--peach);font:600 1rem var(--body);text-decoration:none}
+#v-work .go,#v-about .go{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:6px;color:var(--peach);font:600 var(--fs-small) var(--body);text-decoration:none}
 #v-work .go::after,#v-about .go::after{content:"→";transition:transform .2s}
 #v-work .go:hover,#v-about .go:hover{text-decoration:underline;text-underline-offset:5px}
 #v-work .go:hover::after,#v-about .go:hover::after{transform:translateX(4px)}
