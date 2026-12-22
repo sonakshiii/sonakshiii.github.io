@@ -486,7 +486,8 @@ intro=section.querySelector(".pond-intro:not([hidden])");if(!intro){Z={x0:0,y0:0
                    :[{pads:[1.05,.75,.45],flowers:2,buds:1},{pads:[.85,.5],flowers:1,buds:1}];
     var tone=Math.floor(rand(0,3));
     spots.forEach(function(sp,ci){var plan=plans[ci],inward=Math.atan2(PC.y-sp.y,PC.x-sp.x),side=Math.random()<.5?1:-1,made=[];
-      plan.pads.forEach(function(f,pi){var r=R*f*rand(.92,1.08),x,y;
+      plan.pads.forEach(function(f,pi){if(pi>0&&!made.length)return;   // first pad found no room: skip the rest of this group
+        var r=R*f*rand(.92,1.08),x,y;
         for(var tries=0;tries<30;tries++){
           if(pi===0){x=sp.x;y=sp.y}
           else{var prev=made[made.length-1]||made[0],a=inward+side*(Math.PI/2)*rand(.6,1.1)+(pi>1?rand(-.9,.4)*side:0),d=(prev.r+r)*rand(.72,.88);  // along the rim, a little inward
