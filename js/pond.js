@@ -29,8 +29,9 @@
     var mx=small?14:clamp(W*.04,36,70),top=small?60:66,bot=small?40:46;
     var ext=bg?Math.max(500,H*.6):0;PC.x=W/2;PC.y=(top+H-bot+ext)/2;PC.a=W/2-mx;PC.b=(H-bot+ext-top)/2;
   }
-  function calmLevel(){var pg=document.body.getAttribute("data-page");return pg==="work"?1:pg==="about"?2:0}
-  function isBg(){var pg=document.body.getAttribute("data-page");return pg==="work"||pg==="about"}
+  function isCase(){var pg=document.body.getAttribute("data-page");return pg==="geospatial"||pg==="neuroimaging"}   // case studies: calm water, no koi
+  function calmLevel(){var pg=document.body.getAttribute("data-page");return pg==="work"||isCase()?1:pg==="about"?2:0}
+  function isBg(){var pg=document.body.getAttribute("data-page");return pg==="work"||pg==="about"||isCase()}
   function setZone(){
     if(bg){var sr=section.getBoundingClientRect(),x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;   // deep water follows the text as you scroll
       document.querySelectorAll(".view.on [data-deep]").forEach(function(el){var r=el.getBoundingClientRect();if(r.bottom<-80||r.top>sr.height+80||!r.width)return;
@@ -421,7 +422,8 @@ intro=section.querySelector(".pond-intro:not([hidden])");if(!intro){Z={x0:0,y0:0
     lanes={x0:x0,x1:x1,lw:x0,rw:W-x1};
   }
   function buildCalmKoi(){
-    calmKoi=[];setLanes();if(!lanes||Math.min(lanes.lw,lanes.rw)<110)return;   // no room in the margins: no koi
+    calmKoi=[];setLanes();if(isCase())return;   // case study: water only, no koi beside the reading
+    if(!lanes||Math.min(lanes.lw,lanes.rw)<110)return;   // no room in the margins: no koi
     var per=1,skins=calm===2?GOLD:[SKINS[0],SKINS[3],SKINS[1],SKINS[5]],i=0;   // About gets golden koi
     [[0,lanes.lw],[lanes.x1,W]].forEach(function(L,side){for(var k=0;k<per;k++){
       var len=Math.min(62,(L[1]-L[0])*.48);

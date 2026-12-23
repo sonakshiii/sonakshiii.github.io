@@ -1,110 +1,141 @@
 <!-- CASE STUDY: Improving a geospatial analytics platform (anonymized)
      Loaded into <main id="v-geospatial"> in index.html. Images: assets/geospatial/
-     Theme + layout (all gs-* classes): css/case-studies/geospatial.css -->
+     Theme + layout (all gs-* classes): css/case-studies/geospatial.css
+     Layout pieces: gs-split = heading left, text right · gs-cols = three columns · gs-full = full-width paragraph -->
 <div class="gs">
   <section class="gs-sec gs-hero"><div class="wrap">
     <a class="back" href="#work">← All work</a>
-    <p class="gs-label">GIS &nbsp;/&nbsp; Product management &nbsp;/&nbsp; UX research</p>
-    <h1>Improving a geospatial<br><em>analytics platform</em></h1>
-    <p class="gs-meta">Product Management Intern &nbsp;/&nbsp; Platforms team &nbsp;/&nbsp; February – May 2024</p>
-    <p class="gs-lede">I studied why GIS analysts kept using familiar tools alongside a new drone mapping platform. I worked with product and engineering to define improvements and wrote 350 test cases to check the platform before release.</p>
-    <img class="gs-cover" src="assets/geospatial/cover-maps.svg" alt="Recreated survey map of an open-pit mine showing stockpile volumes and a pit boundary.">
+    <div class="gs-open">
+      <div>
+        <p class="gs-tags"><span>GIS</span> <span>Product management</span> <span>UX research</span></p>
+        <h1>Improving a geospatial<br><em>analytics platform</em></h1>
+        <p class="gs-lede">I worked with GIS analysts to understand their workflows and uncover barriers to adopting a new drone mapping platform. I translated research findings into product requirements and collaborated with engineering to validate functionality and address usability issues across two-week development sprints.</p>
+      </div>
+      <dl class="gs-facts">
+        <div><dt>Role</dt><dd>Product Management Intern</dd></div>
+        <div><dt>Duration</dt><dd>February – May 2024</dd></div>
+        <div><dt>Team</dt><dd>Platforms</dd></div>
+      </dl>
+    </div>
   </div></section>
 
   <section class="gs-sec"><div class="wrap">
-    <p class="gs-label">01 &nbsp;/&nbsp; Product context</p>
-    <h2>One survey, several teams</h2>
-    <p>The cloud platform turns drone imagery into maps and 3D models for mining, construction and urban development projects. A planner can compare the latest survey with a proposed design, a site supervisor can monitor conditions on the ground, and leadership can track progress across sites.</p>
-    <p>My research focused on the geographic information systems (GIS) analysts who process the imagery, check its accuracy and prepare the maps and measurements those teams rely on.</p>
+    <div class="gs-split">
+      <header><p class="gs-label">01 &nbsp;/&nbsp; Product context</p><h2>From drone imagery to geospatial insights</h2></header>
+      <div class="gs-text">
+        <p>The company’s cloud-based software turns drone imagery into maps and 3D models for mining, construction, and urban development projects. It was offered as two platforms: one for processing imagery and one for analyzing the results, which the team was working to merge. Planners can analyze changes in terrain over time, field teams can monitor ongoing operations, and leadership can track progress across multiple sites.</p>
+        <p>My research focused on geographic information systems (GIS) analysts, who process and validate geospatial data and prepare the maps and measurements that inform these decisions.</p>
+      </div>
+    </div>
   </div></section>
 
   <section class="gs-sec"><div class="wrap">
-    <p class="gs-label">02 &nbsp;/&nbsp; The challenge</p>
-    <h2>What would make switching worthwhile?</h2>
-    <p>Analysts moved between applications to process images, take measurements and check their work. A new platform had to fit into that routine while analysts were still meeting project deadlines.</p>
-    <p>To understand where the platform could help, I first mapped how analysts completed a survey project. Then I observed where they used the new tools, where they returned to familiar ones and why. I also tested the analytics features before release.</p>
+    <div class="gs-split">
+      <header><p class="gs-label">02 &nbsp;/&nbsp; The challenge</p><h2>Introducing a new platform into established workflows</h2></header>
+      <div class="gs-text">
+        <p>GIS analysts relied on a combination of specialized tools to carry out their day-to-day work. As the new platform was introduced, they continued to rely on familiar applications, particularly under project deadlines and while some capabilities were still under development.</p>
+        <p>As domain experts, their input was essential to understanding what would encourage adoption, identifying gaps in functionality, and guiding product improvements.</p>
+      </div>
+    </div>
   </div></section>
 
   <section class="gs-sec"><div class="wrap">
-    <p class="gs-label">03 &nbsp;/&nbsp; Workflow research</p>
-    <h2>Learning from GIS analysts</h2>
-    <p>I conducted six in-person research sessions with GIS analysts. I used a master–apprentice approach to contextual inquiry, asking analysts to walk me through their work and explain the technical decisions they made along the way.</p>
-    <div class="gs-row"><h3>After a survey</h3><p>What happens once the drone survey is complete?</p></div>
-    <div class="gs-row"><h3>Accuracy</h3><p>How do image geotags and ground control points affect the accuracy of the final map?</p></div>
-    <div class="gs-row"><h3>Tools</h3><p>Which tools do you use at each stage, and when do you need to switch between them?</p></div>
-    <h3 class="gs-sub">From drone imagery to a finished map</h3>
-    <p>I mapped the steps analysts described, including the inputs and accuracy checks each stage depended on. The illustrations follow a mine survey.</p>
-    <ol class="gs-stages">
-      <li><img src="assets/geospatial/geo-01-data-collection.svg" alt="Drone flight plan over a mine site: a back-and-forth flight path across the survey area, overlapping photo footprints and a flight plan panel"><h3>1 &nbsp;/&nbsp; Collect aerial imagery</h3><p>The survey team captures overlapping photos so the same features appear from several angles.</p></li>
-      <li><img src="assets/geospatial/geo-02-positioning-reference-data.svg" alt="Ground control point tagging: image thumbnails beside a zoomed aerial photo with a black-and-white target marked by a crosshair"><h3>2 &nbsp;/&nbsp; Establish reference points</h3><p>Analysts use post-processed positioning data and surveyed ground control points to locate the imagery accurately.</p></li>
-      <li><img src="assets/geospatial/geo-03-photogrammetric-processing.svg" alt="Two overlapping aerial photos of the mine with matching tie points joined by lines, and an alignment progress bar"><h3>3 &nbsp;/&nbsp; Align the photographs</h3><p>Photogrammetry software matches features across images to reconstruct the site in 3D.</p></li>
-      <li><img src="assets/geospatial/geo-04-point-cloud.svg" alt="3D point cloud of the open-pit mine coloured by elevation, from blue on the pit floor to red on the rim and stockpiles"><h3>4 &nbsp;/&nbsp; Generate a point cloud</h3><p>The resulting 3D points describe the shape of the pit, roads and stockpiles.</p></li>
-      <li><img src="assets/geospatial/geo-05-surface-model-dsm.svg" alt="Digital surface model coloured by elevation from blue (low) to red (high), with a layers panel showing an elevation histogram"><h3>5 &nbsp;/&nbsp; Model the surface</h3><p>A digital surface model records elevation across the site. Analysts use it to measure slopes and volumes.</p></li>
-      <li><img src="assets/geospatial/geo-06-orthomosaic.svg" alt="Stitched orthomosaic of the mine site on a gridded background, with a scale bar and north arrow"><h3>6 &nbsp;/&nbsp; Create an orthomosaic</h3><p>The software corrects and combines the photos into a single map that analysts can use to measure distances.</p></li>
-      <li><img src="assets/geospatial/geo-07-gis-analysis-qc.svg" alt="Analysis view of the mine with a measured area, a distance line, checkpoint errors and an accuracy report showing the quality check passed"><h3>7 &nbsp;/&nbsp; Check the results</h3><p>Analysts verify accuracy, take measurements and prepare maps and other deliverables for the project team.</p></li>
+    <div class="gs-split">
+      <header><p class="gs-label">03 &nbsp;/&nbsp; Workflow research</p><h2>Learning directly from domain experts</h2></header>
+      <div class="gs-text">
+        <p>I conducted six in-person research sessions with GIS analysts to understand the processes, technical decisions, and dependencies involved in geospatial workflows. Using a master–apprentice approach to contextual inquiry, I let analysts guide me through their work while asking exploratory and clarifying questions. A few examples are shown below.</p>
+      </div>
+    </div>
+    <div class="gs-cols gs-asks">
+      <div><h3>Workflow</h3><p>What happens after drone imagery is collected?</p></div>
+      <div><h3>Accuracy</h3><p>How do image geotags and ground control points affect the accuracy of the final map?</p></div>
+      <div><h3>Tool usage</h3><p>Which tools do you use at each stage, and when do you need to switch between them?</p></div>
+    </div>
+    <div class="gs-split gs-second"><header><h3 class="gs-sub">From drone imagery to a finished map</h3></header><div class="gs-text"><p>I mapped the steps analysts described, including the inputs and accuracy checks each stage depended on. The illustrations follow a mine survey.</p></div></div>
+    <ol class="gs-stages" role="list">
+      <li><span class="gs-n">1</span><img loading="lazy" width="776" height="536" src="assets/geospatial/geo-01-data-collection.svg" alt="Drone flight plan over a mine site: a back-and-forth flight path across the survey area, overlapping photo footprints and a flight plan panel"><div><h3>Collect aerial imagery</h3><p>Drone operators capture overlapping aerial images of the site from multiple angles.</p></div></li>
+      <li><span class="gs-n">2</span><img loading="lazy" width="776" height="536" src="assets/geospatial/geo-02-positioning-reference-data.svg" alt="Ground control point tagging: image thumbnails beside a zoomed aerial photo with a black-and-white target marked by a crosshair"><div><h3>Establish geographic references</h3><p>Analysts use post-processed kinematic (PPK) data and ground control points (GCPs) to align aerial imagery with accurate geographic coordinates.</p></div></li>
+      <li><span class="gs-n">3</span><img loading="lazy" width="776" height="536" src="assets/geospatial/geo-03-photogrammetric-processing.svg" alt="Two overlapping aerial photos of the mine with matching tie points joined by lines, and an alignment progress bar"><div><h3>Align the images</h3><p>Photogrammetry software identifies matching features across overlapping images to determine camera positions and orientations.</p></div></li>
+      <li><span class="gs-n">4</span><img loading="lazy" width="776" height="536" src="assets/geospatial/geo-04-point-cloud.svg" alt="3D point cloud of the open-pit mine coloured by elevation, from blue on the pit floor to red on the rim and stockpiles"><div><h3>Generate a point cloud</h3><p>The software generates a collection of 3D points representing the terrain, including the pit, roads, and stockpiles.</p></div></li>
+      <li><span class="gs-n">5</span><img loading="lazy" width="776" height="536" src="assets/geospatial/geo-05-surface-model-dsm.svg" alt="Digital surface model coloured by elevation from blue (low) to red (high), with a layers panel showing an elevation histogram"><div><h3>Model the surface</h3><p>A digital surface model (DSM) records elevation across the site, enabling analysts to calculate slopes and volumes.</p></div></li>
+      <li><span class="gs-n">6</span><img loading="lazy" width="776" height="536" src="assets/geospatial/geo-06-orthomosaic.svg" alt="Stitched orthomosaic of the mine site on a gridded background, with a scale bar and north arrow"><div><h3>Create an orthomosaic</h3><p>The software corrects and combines overlapping images into a geographically accurate map that supports distance and area measurements.</p></div></li>
+      <li><span class="gs-n">7</span><img loading="lazy" width="776" height="536" src="assets/geospatial/geo-07-gis-analysis-qc.svg" alt="Analysis view of the mine with a measured area, a distance line, checkpoint errors and an accuracy report showing the quality check passed"><div><h3>Validate and analyze</h3><p>Analysts verify accuracy, perform measurements, and prepare maps and other deliverables for project teams.</p></div></li>
     </ol>
   </div></section>
 
   <section class="gs-sec"><div class="wrap">
-    <p class="gs-label">04 &nbsp;/&nbsp; Observation in the GIS lab</p>
-    <h2>Why analysts kept using familiar tools</h2>
-    <p>I watched analysts work on active projects in the GIS lab. When they opened another application, I paid attention to the task they were trying to finish. I also noted where they hesitated, encountered delays or ran into the same issue more than once.</p>
-    <div class="gs-row"><h3>A simpler way to process imagery</h3><p>Analysts who had made the switch liked how straightforward it was to process drone images on the new platform.</p></div>
-    <div class="gs-row"><h3>Little time to learn</h3><p>Even when both tools offered a feature, some analysts chose the one they knew. With a deadline approaching, they had little time to learn a different process.</p></div>
-    <div class="gs-row"><h3>Gaps in the workflow</h3><p>Some features were still in development. Analysts could complete part of a project on the new platform and still need another application to finish it.</p></div>
+    <div class="gs-split">
+      <header><p class="gs-label">04 &nbsp;/&nbsp; Observation and research findings</p><h2>Turning user research into product improvements</h2></header>
+      <div class="gs-text">
+        <p>Building on my understanding of geospatial workflows, I observed analysts completing their day-to-day tasks in the GIS lab. Analysts particularly appreciated the platform’s simplicity when processing drone imagery, though familiarity with established tools and gaps in functionality influenced their continued use of other applications.</p>
+      </div>
+    </div>
+    <div class="gs-text gs-full"><p>These sessions also revealed opportunities to improve both the processing and analytics platforms. I documented and prioritized findings in Jira, distinguishing feature requests, usability improvements, and bugs. I communicated these findings to the product and engineering teams, with many issues addressed in subsequent development sprints.</p></div>
+    <div class="gs-finds">
+      <article class="gs-find"><img loading="lazy" width="776" height="536" src="assets/geospatial/issue-2-interface-responsiveness.svg" alt="A Run processing button clicked three times over four seconds with no visual feedback before a response"><div><h3>Delayed responses</h3><p class="gs-kind">Processing · Bug</p><p>Delayed responses to user interactions interrupted the workflow.</p><p class="gs-tag">Opportunity</p><p>Improve interface responsiveness and provide clear visual feedback when operations take longer to complete.</p></div></article>
+      <article class="gs-find"><img loading="lazy" width="776" height="536" src="assets/geospatial/issue-4-map-downloads.svg" alt="Export map dialog with format options and a requested zoom level selector highlighted"><div><h3>Exporting a map</h3><p class="gs-kind">Processing · Feature request</p><p>Analysts wanted greater control over the level of detail in exported maps.</p><p class="gs-tag">Opportunity</p><p>Enable zoom level selection before exporting a map.</p></div></article>
+      <article class="gs-find"><img loading="lazy" width="776" height="536" src="assets/geospatial/issue-1-volume-calculation.svg" alt="Stockpile volume tool comparing a boundary traced by hand with a requested boundary that follows the elevation contours"><div><h3>Selecting a stockpile</h3><p class="gs-kind">Analytics · Feature request</p><p>Volume calculation required manual selection of the stockpile boundary.</p><p class="gs-tag">Opportunity</p><p>Automate area selection based on elevation data.</p></div></article>
+      <article class="gs-find"><img loading="lazy" width="776" height="536" src="assets/geospatial/issue-3-elevation-profile.svg" alt="Two line charts of the same elevation profile for three surveys: before, in three similar greens; requested, in distinct blue, orange and purple"><div><h3>Reading elevation profiles</h3><p class="gs-kind">Analytics · Usability improvement</p><p>Similar graph colors made it difficult to distinguish between elevation profiles.</p><p class="gs-tag">Opportunity</p><p>Use distinct colors to improve visual differentiation between data series.</p></div></article>
+    </div>
+    <div class="gs-split gs-last"><h3>Checking slope calculations</h3><div><p class="gs-kind">Analytics · Bug</p><p>Slope measurements returned inconsistent values when measured along the same line in opposite directions.</p><p class="gs-tag">Opportunity</p><p>Investigate calculation consistency when the measurement direction is reversed.</p></div></div>
   </div></section>
 
   <section class="gs-sec"><div class="wrap">
-    <p class="gs-label">05 &nbsp;/&nbsp; Research findings</p>
-    <h2>Where the analytics tools fell short</h2>
-    <p>I logged and prioritized usability issues in Jira and reported bugs directly to engineering. When I shared findings with the product team, I separated requests for new capabilities from problems with existing features.</p>
-    <article class="gs-find"><img src="assets/geospatial/issue-1-volume-calculation.svg" alt="Stockpile volume tool comparing a boundary traced by hand with a requested boundary that follows the elevation contours"><div><h3>Selecting a stockpile</h3><p>Analysts wanted the elevation of the terrain to guide the boundary they drew around a stockpile before calculating its volume.</p><p class="gs-tag">Feature request</p><p>Use changes in elevation to select the measurement area automatically.</p></div></article>
-    <article class="gs-find"><img src="assets/geospatial/issue-2-interface-responsiveness.svg" alt="A Run processing button clicked three times over four seconds with no visual feedback before a response"><div><h3>Delayed responses</h3><p>A delay between a click and the visible response interrupted analysts as they worked.</p><p class="gs-tag">Performance issue</p><p>Investigate the lag and shorten the time it takes for the interface to respond.</p></div></article>
-    <article class="gs-find"><img src="assets/geospatial/issue-3-elevation-profile.svg" alt="Two line charts of the same elevation profile for three surveys: before, in three similar greens; requested, in distinct blue, orange and purple"><div><h3>Reading elevation profiles</h3><p>Similar colors made it difficult to follow individual lines when analysts compared elevation profiles.</p><p class="gs-tag">Usability improvement</p><p>Give each data series a distinct color so analysts can follow it through intersections.</p></div></article>
-    <article class="gs-find"><img src="assets/geospatial/issue-4-map-downloads.svg" alt="Export map dialog with format options and a requested zoom level selector highlighted"><div><h3>Exporting a map</h3><p>Analysts wanted to control how much detail appeared in the maps they shared with project teams.</p><p class="gs-tag">Feature request</p><p>Let analysts choose the zoom level when downloading a map.</p></div></article>
-    <div class="gs-row"><h3>Checking slope calculations</h3><p>The reported slope varied with the starting point. I flagged the difference for engineering to investigate whether the calculation was behaving as intended.</p></div>
+    <div class="gs-split gs-even">
+      <div><p class="gs-label">05 &nbsp;/&nbsp; Product requirements</p><h2>Connecting user needs with product development</h2><p>As the team worked to merge the processing and analytics platforms, I helped write user stories and define acceptance criteria. My role was to describe the task from the analyst’s perspective and specify the behavior engineers could verify.</p><p>The map download request illustrates the difference. A download could succeed and still leave an analyst with a map that showed too little detail for the project team.</p></div>
+      <div>
+        <div class="gs-story">
+          <p class="gs-tag">User story</p>
+          <p class="gs-story-text">As a GIS analyst, I want to choose the zoom level before downloading a map, so that the exported map shows the detail my project team needs.</p>
+          <p class="gs-tag">Acceptance criteria</p>
+          <ul>
+            <li>The export window lets the analyst choose a zoom level before the download starts.</li>
+            <li>Changing the zoom level updates the resolution shown in the window.</li>
+            <li>The downloaded map matches the selected zoom level and covers the area in view.</li>
+            <li>If the export fails, a message explains why and the analyst’s selections stay in place.</li>
+          </ul>
+        </div>
+        <p class="gs-cap">Example recreated for illustration.</p>
+      </div>
+    </div>
   </div></section>
 
   <section class="gs-sec"><div class="wrap">
-    <p class="gs-label">06 &nbsp;/&nbsp; Product requirements</p>
-    <h2>Defining what the software should do</h2>
-    <p>As the team worked to integrate image processing and analytics, I helped write user stories and define acceptance criteria. My role was to describe the task from the analyst’s perspective and specify the behavior engineers could verify.</p>
-    <p>The map download request illustrates the difference. A download could succeed and still leave an analyst with a map that showed too little detail for the project team.</p>
+    <div class="gs-split">
+      <header><p class="gs-label">06 &nbsp;/&nbsp; Testing and documentation</p><h2>Strengthening release readiness</h2></header>
+      <div class="gs-text">
+        <p>With frequent version releases, each update was tested in the development environment, followed by validation in the UAT environment before deployment to production. This required a consistent testing process to verify new functionality and ensure existing workflows continued to work as expected.</p>
+      </div>
+    </div>
+    <div class="gs-text gs-full"><p>I designed the structure of a shared test sheet and authored 350 test cases for user acceptance testing (UAT), covering core workflows, feature functionality, and edge cases. The sheet documented test scenarios, steps, input data, expected behavior, actual results, and issue status, enabling a consistent approach to testing and tracking defects.</p></div>
+    <div class="gs-uat gs-u1" tabindex="0" role="region" aria-label="Sample test sheet, scrollable"><img loading="lazy" width="1438" height="588" src="assets/geospatial/uat-1-test-case-sheet.svg" alt="Sample test sheet with 13 cases for creating, viewing and searching for projects and uploading files. Most pass. Three fail, including a P0 upload that stalls with no error shown. One is verified after a fix, and one is blocked until the upload is fixed."></div>
+    <p class="gs-cap">Test sheet recreated for illustration, with sample results.</p>
+    <div class="gs-split gs-even gs-second">
+      <div><h3 class="gs-sub">Helping teams prioritize bugs</h3><p>I executed test cases in the UAT environment, documented discrepancies between expected and actual behavior, and shared steps to reproduce bugs with engineering. Once fixes were implemented, I retested the affected functionality to verify their resolution.</p><p>To support consistent bug reporting across the engineering team, I created an urgency–importance matrix to help engineers assign priority levels when logging bugs, based on their impact on user workflows and the urgency of resolution.</p></div>
+      <div class="gs-uat gs-u2" tabindex="0" role="region" aria-label="Priority matrix, scrollable"><img loading="lazy" width="754" height="414" src="assets/geospatial/uat-2-priority-matrix.svg" alt="Priority matrix by urgency and importance. P0 requires an immediate fix, P1 goes into the next release, P2 is scheduled by impact and P3 goes to the backlog."></div>
+    </div>
+    <div class="gs-split gs-second"><header><h3 class="gs-sub">Keeping documentation aligned with the product</h3></header><div class="gs-text"><p>As new versions of the platform were released, I updated the user manual to reflect changes in functionality and the introduction of new features. I also incorporated insights from my observations in the GIS lab to clarify workflows and make the documentation easier to follow.</p></div></div>
   </div></section>
 
   <section class="gs-sec"><div class="wrap">
-    <p class="gs-label">07 &nbsp;/&nbsp; User acceptance testing</p>
-    <h2>Catching issues before release</h2>
-    <p>The analytics platform changed frequently. With each update, the team needed a consistent way to check existing workflows and identify new issues before they reached users.</p>
-    <p>I wrote 350 test cases for user acceptance testing (UAT) and maintained them in a shared test sheet. For each scenario, I recorded the steps, expected behavior, actual result and issue status.</p>
-    <div class="gs-uat gs-u1" tabindex="0" role="region" aria-label="Sample test sheet, scrollable"><img src="assets/geospatial/uat-1-test-case-sheet.svg" alt="Sample test sheet with 13 cases for creating, viewing and searching for projects and uploading files."></div>
-    <h3 class="gs-sub">Deciding what needed attention first</h3>
-    <p>I ran the cases in the UAT environment and documented any gaps between expected and actual behavior. I used urgency and importance to distinguish failures that blocked a task from improvements that could wait.</p>
-    <p>I shared the steps to reproduce each defect with engineering, then repeated the test after a fix to verify the result.</p>
-    <div class="gs-uat gs-u2" tabindex="0" role="region" aria-label="Priority matrix, scrollable"><img src="assets/geospatial/uat-2-priority-matrix.svg" alt="Priority matrix by urgency and importance. P0 requires an immediate fix, P1 goes into the next release, P2 is scheduled by impact and P3 goes to the backlog."></div>
+    <header class="gs-head"><p class="gs-label">07 &nbsp;/&nbsp; Outcomes</p><h2>From research to product impact</h2></header>
+    <div class="gs-cols">
+      <div><h3>Research findings translated into product changes</h3><p>Fixes for delayed interface responses and the elevation profile colors shipped within two sprints of my research sessions. Other findings, including automated stockpile selection, were added to the sprint board for further planning.</p></div>
+      <div><h3>Earlier identification of bugs</h3><p>Before each release, I ran cases from the shared test sheet in the UAT environment, catching issues earlier in the release cycle and verifying fixes before they reached production.</p></div>
+      <div><h3>Consistent bug prioritization across engineering</h3><p>The priority matrix became the engineering team’s default for assigning priority when logging bugs, giving everyone the same criteria based on urgency and impact on user workflows.</p></div>
+    </div>
   </div></section>
 
   <section class="gs-sec"><div class="wrap">
-    <p class="gs-label">08 &nbsp;/&nbsp; Onboarding</p>
-    <h2>Making the manual easier to follow</h2>
-    <p>I used the moments of confusion I observed in the lab to guide my revisions to the user manual. I clarified what each feature did and how to use it within a larger task, so someone learning the platform could follow the workflow from one step to the next.</p>
-  </div></section>
-
-  <section class="gs-sec"><div class="wrap">
-    <p class="gs-label">09 &nbsp;/&nbsp; Outcomes</p>
-    <h2>What changed for the team</h2>
-    <div class="gs-row"><h3>Product planning</h3><p>The workflow map and research findings showed where analysts needed a missing capability, where an existing feature was hard to use and where deadlines left little time to learn a new tool.</p></div>
-    <div class="gs-row"><h3>Release readiness</h3><p>The shared test sheet made it easier to see what the team had tested and which fixes still needed verification. We could flag critical issues earlier and use the same criteria to decide which defects needed attention first.</p></div>
-  </div></section>
-
-  <section class="gs-sec"><div class="wrap">
-    <p class="gs-label">10 &nbsp;/&nbsp; Reflection</p>
-    <h2>Understanding a product beyond its interface</h2>
-    <p>Working on a drone mapping platform taught me that improving a product requires understanding the environment in which it is used.</p>
-    <p>Coming from a computer science background, I wanted to understand how software turned drone images into maps and 3D models. Working alongside GIS analysts showed me how much their decisions also depended on accuracy checks, project deadlines and the other tools they used.</p>
-    <p>This experience shaped my approach to product design. I learned to look beyond the interface, consider the larger workflow, and connect user needs with technical requirements and product decisions.</p>
+    <div class="gs-split">
+      <header><p class="gs-label">08 &nbsp;/&nbsp; Reflection</p><h2>Understanding a product beyond its interface</h2></header>
+      <div class="gs-text">
+        <p>As a computer science student, I was particularly drawn to the technology behind drone mapping and how raw aerial imagery could be transformed into maps and 3D models. Working alongside GIS analysts gave me a deeper appreciation of how these technical capabilities translated into real-world value, shaped by accuracy requirements, established workflows, and operational constraints.</p>
+        <p>What stayed with me was how much I needed to understand about the users’ work before I could identify meaningful opportunities for improvement. This has become an important part of my approach to product design. I enjoy learning about unfamiliar domains, understanding how people work, and exploring how technology can better support them.</p>
+      </div>
+    </div>
     <p class="gs-note">Confidentiality note: This case study focuses on my contributions, research methods, and learnings. Illustrative visuals and examples are used in place of confidential company materials.</p>
     <a class="next" href="#neuroimaging"><div><small>Next case study</small><strong>Clinical brain-mapping reports and product requirements</strong></div><span aria-hidden="true">→</span></a>
   </div></section>
 </div>
-<footer><div class="wrap">Designed, developed, and authored by Sonakshi Jamadhiar. All case-study visuals are recreated for illustration.</div></footer>
+<footer><div class="wrap">Designed, developed, and authored by Sonakshi Jamadhiar.</div></footer>
