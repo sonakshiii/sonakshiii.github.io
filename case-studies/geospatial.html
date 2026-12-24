@@ -9,7 +9,7 @@
       <div>
         <p class="gs-tags"><span>GIS</span> <span>Product management</span> <span>UX research</span></p>
         <h1>Improving a geospatial<br><em>analytics platform</em></h1>
-        <p class="gs-lede">I worked with GIS analysts to understand their workflows and uncover barriers to adopting a new drone mapping platform. I translated research findings into product requirements and collaborated with engineering to validate functionality and address usability issues. Fixes for two of my findings shipped within two sprints.</p>
+        <p class="gs-lede">I worked with GIS analysts to understand their workflows and uncover barriers to adopting a new drone mapping platform. I translated research findings into product requirements and collaborated with engineering to validate functionality and address usability issues. Fixes for three of my findings shipped, two of them within two sprints.</p>
       </div>
       <dl class="gs-facts">
         <div><dt>Role</dt><dd>Product Management Intern</dd></div>
@@ -65,7 +65,7 @@
     <div class="gs-cols">
       <div><h3>A closer look</h3><p>They left to inspect the final image up close and see how it had turned out.</p></div>
       <div><h3>Missing features</h3><p>They needed surveying features that the platform didn’t offer yet.</p></div>
-      <div><h3>Familiar tools</h3><p>They digitized map features in QGIS, even though the platform had its own digitizing tools. QGIS was more precise, and its keyboard shortcuts made the work faster. Offering the feature wasn’t enough.</p></div>
+      <div><h3>Familiar tools</h3><p>They digitized map features in QGIS, even though the platform could do it too. QGIS was more precise, and its keyboard shortcuts made the work faster.</p></div>
     </div>
   </div></section>
 
@@ -79,7 +79,7 @@
     <div class="gs-text gs-full"><p>These contextual inquiry sessions also revealed opportunities to improve both the processing and analytics platforms. Each finding below came from watching an analyst work through a real task. I documented and prioritized findings in Jira, distinguishing feature requests, usability improvements, and bugs. I communicated these findings to the product and engineering teams, with many issues addressed in subsequent development sprints.</p></div>
     <div class="gs-finds">
       <article class="gs-find"><img loading="lazy" width="776" height="536" src="assets/geospatial/issue-2-interface-responsiveness.svg" alt="A Run processing button clicked three times over four seconds with no visual feedback before a response"><div><h3>Delayed responses</h3><p class="gs-kind">Processing · Bug <span class="gs-status">Shipped</span></p><p>Delayed responses to user interactions interrupted the workflow. With no visible feedback, it was hard to tell whether a click had registered.</p><p class="gs-tag">Opportunity</p><p>Improve interface responsiveness and provide clear visual feedback when operations take longer to complete.</p></div></article>
-      <article class="gs-find"><img loading="lazy" width="776" height="536" src="assets/geospatial/issue-5-slope-direction.svg" alt="The same line across a mine measured twice: 18.4 degrees from A to B, and 21.7 degrees from B to A"><div><h3>Trusting slope measurements</h3><p class="gs-kind">Analytics · Bug <span class="gs-status gs-planned">Planned</span></p><p>Slope measurements returned inconsistent values when measured along the same line in opposite directions. Analysts’ maps inform decisions on site, so a measurement that changes with direction puts trust in the whole tool at risk.</p><p class="gs-tag">Opportunity</p><p>Investigate calculation consistency when the measurement direction is reversed.</p></div></article>
+      <article class="gs-find"><img loading="lazy" width="776" height="536" src="assets/geospatial/issue-5-slope-direction.svg" alt="The same line across a mine measured twice: 18.4 degrees from A to B, and 21.7 degrees from B to A"><div><h3>Trusting slope measurements</h3><p class="gs-kind">Analytics · Bug <span class="gs-status">Shipped</span></p><p>Slope measurements returned inconsistent values when measured along the same line in opposite directions. Analysts’ maps inform decisions on site, so a measurement that changes with direction puts trust in the whole tool at risk.</p><p class="gs-tag">Opportunity</p><p>Investigate calculation consistency when the measurement direction is reversed.</p></div></article>
       <article class="gs-find"><img loading="lazy" width="776" height="536" src="assets/geospatial/issue-4-map-downloads.svg" alt="Export map dialog with format options and a requested zoom level selector highlighted"><div><h3>Exporting a map</h3><p class="gs-kind">Processing · Feature request <span class="gs-status gs-planned">Planned</span></p><p>One analyst wanted greater control over the level of detail in exported maps. Without it, an export could succeed and still show too little detail to be useful.</p><p class="gs-tag">Opportunity</p><p>Enable zoom level selection before exporting a map.</p></div></article>
       <article class="gs-find"><img loading="lazy" width="776" height="536" src="assets/geospatial/issue-1-volume-calculation.svg" alt="Stockpile volume tool comparing a boundary traced by hand with a requested boundary that follows the elevation contours"><div><h3>Selecting a stockpile</h3><p class="gs-kind">Analytics · Feature request <span class="gs-status gs-planned">Planned</span></p><p>Volume calculation required manual selection of the stockpile boundary, so the result depended on how closely the edge was traced.</p><p class="gs-tag">Opportunity</p><p>Automate area selection based on elevation data.</p></div></article>
       <article class="gs-find"><img loading="lazy" width="776" height="536" src="assets/geospatial/issue-3-elevation-profile.svg" alt="Two line charts of the same elevation profile for three surveys: before, in three similar greens; requested, in distinct blue, orange and purple"><div><h3>Reading elevation profiles</h3><p class="gs-kind">Analytics · Usability improvement <span class="gs-status">Shipped</span></p><p>Similar graph colors made it difficult to distinguish between elevation profiles, which slowed down comparing one survey with another.</p><p class="gs-tag">Opportunity</p><p>Use distinct colors to improve visual differentiation between data series.</p></div></article>
@@ -126,7 +126,7 @@
   <section class="gs-sec"><div class="wrap">
     <header class="gs-head"><p class="gs-label">07 &nbsp;/&nbsp; Outcomes</p><h2>From research to product impact</h2></header>
     <div class="gs-cols">
-      <div><h3>Research findings translated into product changes</h3><p>Fixes for delayed interface responses and the elevation profile colors shipped within two sprints of my research sessions. Other findings, including automated stockpile selection, were added to the sprint board for further planning.</p></div>
+      <div><h3>Research findings translated into product changes</h3><p>Fixes for delayed interface responses and the elevation profile colors shipped within two sprints of my research sessions, and the slope calculation fix shipped too. Other findings, including automated stockpile selection, were added to the sprint board for further planning.</p></div>
       <div><h3>Earlier identification of bugs</h3><p>Before each release, I ran cases from the shared test sheet in the UAT environment, catching issues earlier in the release cycle and verifying fixes before they reached production.</p></div>
       <div><h3>Consistent bug prioritization across engineering</h3><p>The priority matrix became the engineering team’s default for assigning priority when logging bugs, giving everyone the same criteria based on urgency and impact on user workflows.</p></div>
     </div>
@@ -134,10 +134,10 @@
 
   <section class="gs-sec"><div class="wrap">
     <div class="gs-split">
-      <header><p class="gs-label">08 &nbsp;/&nbsp; Reflection</p><h2>Understanding a product beyond its interface</h2></header>
+      <header><p class="gs-label">08 &nbsp;/&nbsp; Reflection</p><h2>Good products fit the way people work</h2></header>
       <div class="gs-text">
         <p>As a computer science student, I was particularly drawn to the technology behind drone mapping and how raw aerial imagery could be transformed into maps and 3D models. Working alongside GIS analysts gave me a deeper appreciation of how these technical capabilities translated into real-world value, shaped by accuracy requirements, established workflows, and operational constraints.</p>
-        <p>What stayed with me was how much I needed to understand about the users’ work before I could identify meaningful opportunities for improvement. This has become an important part of my approach to product design. I enjoy learning about unfamiliar domains, understanding how people work, and exploring how technology can better support them.</p>
+        <p>Small details decide whether people rely on a product, and my research led to fixes for several: slow responses, hard-to-read elevation profiles, and slope measurements that changed with direction.</p><p>Following problems from the GIS lab through to release taught me that finding an issue is only the start. It has to be described clearly, prioritized, and tested before it helps anyone.</p>
       </div>
     </div>
     <p class="gs-note">Confidentiality note: This case study focuses on my contributions, research methods, and learnings. Illustrative visuals and examples are used in place of confidential company materials.</p>
