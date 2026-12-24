@@ -222,6 +222,10 @@ body[data-page="neuroimaging"] .pond::after{content:"";position:absolute;inset:0
 
 /* two columns instead of three (Goal + My approach) */
 #v-neuroimaging .gs-cols.gs-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* a picture under the text in a column: pictures line up along the bottom, whatever the text length */
+#v-neuroimaging .gs-two>div{display:flex;flex-direction:column}
+#v-neuroimaging .gs .gs-two p:last-of-type{margin-bottom:24px}
+#v-neuroimaging .gs-two img{margin-top:auto}
 /* wide figures: full width, scroll sideways on small screens so labels stay readable */
 #v-neuroimaging .gs-fig{overflow-x:auto;margin-top:var(--gap-block);border-radius:var(--radius)}
 #v-neuroimaging .gs-fig img{min-width:760px;border-radius:var(--radius)}

@@ -1,82 +1,116 @@
-<!-- CASE STUDY: clinical brain-mapping reports and product requirements
+<!-- CASE STUDY: Making brain imaging easier to understand (anonymized)
      Loaded into <main id="v-neuroimaging"> in index.html. Images: assets/neuroimaging/
      Theme + layout (all gs-* classes, same as the geospatial case study): css/case-studies/neuroimaging.css
-     Layout pieces: gs-split = heading left, text right · gs-cols = three columns (gs-two = two) · gs-fig = wide figure -->
+     Layout pieces: gs-split = heading left, text right · gs-cols = three columns (gs-two = two) · gs-fig = wide figure
+     Brain images are drawn on the public ICBM 152 template (McConnell Brain Imaging Centre, McGill University), not on patient scans. -->
 <div class="gs">
   <section class="gs-sec gs-hero"><div class="wrap">
     <a class="back" href="#work">← All work</a>
     <div class="gs-open">
       <div>
-        <p class="gs-tags"><span>Neuroimaging</span> <span>Product design</span> <span>Product requirements</span></p>
-        <h1>Clinical brain&#8209;mapping reports<br><em>and product requirements</em></h1>
-        <p class="gs-lede">Learning a clinical neuroimaging domain, designing brain-mapping reports, and defining product requirements for a clinical neuroimaging platform.</p>
+        <p class="gs-tags"><span>Neurotech</span> <span>Data visualization</span> <span>Product design</span></p>
+        <h1>Making brain imaging<br><em>easier to understand</em></h1>
+        <p class="gs-lede">I created visualizations of brain networks and white matter pathways for clinical reports. I also reviewed the platform behind them, recommended usability improvements, and documented acceptance criteria for its screens.</p>
       </div>
       <dl class="gs-facts">
-        <div><dt>Role</dt><dd>Product design intern</dd></div>
-        <div><dt>Users</dt><dd>Radiologists and hospital teams</dd></div>
-        <div><dt>Tools</dt><dd>MRIcroGL, MRView, Adobe InDesign</dd></div>
-        <div><dt>Scale</dt><dd>26+ screens specified</dd></div>
+        <div><dt>Role</dt><dd>Product Design Intern</dd></div>
+        <div><dt>Duration</dt><dd>March – May 2023</dd></div>
+        <div><dt>Team</dt><dd>Design</dd></div>
       </dl>
     </div>
   </div></section>
 
   <section class="gs-sec"><div class="wrap">
     <div class="gs-split">
-      <header><p class="gs-label">01 &nbsp;/&nbsp; Domain understanding</p><h2>Building neuroimaging domain understanding</h2></header>
+      <header><p class="gs-label">01 &nbsp;/&nbsp; Product context</p><h2>From MRI scans to personalized brain maps</h2></header>
       <div class="gs-text">
-        <p>I was designing for a highly specialized clinical neuroimaging product. Before making design decisions, I needed to understand what the brain maps, tractography and other outputs actually represented.</p>
+        <p>The company’s cloud-based platform uses artificial intelligence and connectomics, the study of connections within the brain, to turn MRI scans into personalized 3D brain maps.</p>
+        <p>Neurosurgeons can use these maps when planning surgery to identify regions and pathways linked to language, movement, and vision.</p>
       </div>
     </div>
+    <div class="gs-fig" tabindex="0" role="region" aria-label="Three kinds of brain image, scrollable"><img loading="lazy" width="1200" height="500" src="assets/neuroimaging/three-kinds-of-output.svg" alt="The same brain slice shown three ways: structural MRI, functional networks in color, and white matter pathways colored by direction"></div>
+    <p class="gs-cap">Recreated for illustration using a public brain template (ICBM 152, McConnell Brain Imaging Centre, McGill University). Networks and pathways are simulated.</p>
+  </div></section>
+
+  <section class="gs-sec"><div class="wrap">
+    <div class="gs-split">
+      <header><p class="gs-label">02 &nbsp;/&nbsp; Domain immersion</p><h2>Learning to read brain maps</h2></header>
+      <div class="gs-text">
+        <p>Neuroimaging was entirely new to me, so I learned by working directly with imaging files in two specialized tools.</p>
+      </div>
+    </div>
+    <div class="gs-cols gs-two">
+      <div><h3>Functional networks</h3><p class="gs-kind">MRIcroGL</p><p>I overlaid network maps on structural MRI scans to see regions with coordinated activity, such as the language, visual, and sensorimotor networks.</p><img loading="lazy" width="680" height="470" src="assets/neuroimaging/functional-network-viewer.svg" alt="Viewer showing six color-coded functional networks on axial, coronal, and sagittal views of the brain"></div>
+      <div><h3>White matter tracts</h3><p class="gs-kind">MRView</p><p>I explored the estimated pathways connecting regions of the brain, using color to read the direction of the fibers.</p><img loading="lazy" width="680" height="470" src="assets/neuroimaging/tractography-viewer.svg" alt="Viewer showing white matter tracts on three views of the brain, colored red for left to right, green for front to back, and blue for top to bottom"></div>
+    </div>
+    <p class="gs-cap">Simplified recreations of the views I worked with.</p>
+  </div></section>
+
+  <section class="gs-sec"><div class="wrap">
+    <div class="gs-split">
+      <header><p class="gs-label">03 &nbsp;/&nbsp; Clinical visualization</p><h2>Bringing brain maps into clinical reports</h2></header>
+      <div class="gs-text">
+        <p>I recorded video visualizations of individual networks and tracts, then assembled them into an existing report template in Adobe InDesign. Each section paired a visualization with measurements, explanatory information, and space for the radiologist’s impression.</p>
+      </div>
+    </div>
+    <div class="gs-fig" tabindex="0" role="region" aria-label="Report pages, scrollable"><img loading="lazy" width="1200" height="660" src="assets/neuroimaging/clinical-report-pages.svg" alt="Two report pages, one for the language network and one for the arcuate fasciculus. Each has brain images, a short explanation, left and right measures, and space for the radiologist’s impression"></div>
+    <p class="gs-cap">Report pages recreated for illustration, with sample measures.</p>
+  </div></section>
+
+  <section class="gs-sec"><div class="wrap">
+    <div class="gs-split">
+      <header><p class="gs-label">04 &nbsp;/&nbsp; Product review</p><h2>Seeing the platform with fresh eyes</h2></header>
+      <div class="gs-text">
+        <p>My manager asked me to use the platform and suggest improvements. Being new to the field helped me notice where it relied on specialist knowledge.</p>
+      </div>
+    </div>
+    <div class="gs-split gs-last"><div><h3>Choosing an output</h3><p class="gs-kind">Upload · Usability improvement</p></div><div><p>The selection screen didn’t show sample outputs at the point where users had to choose.</p><p class="gs-tag">Opportunity</p><p>Describe each option and show a sample of what the user will receive.</p></div></div>
+    <div class="gs-fig" tabindex="0" role="region" aria-label="Output selection before and suggested, scrollable"><img loading="lazy" width="1200" height="700" src="assets/neuroimaging/output-selection-before-after.svg" alt="Output selection screen. Before: three options listing only the scans they use. Suggested: each option also has a sample image, a plain-language description, and a file format"></div>
+    <div class="gs-finds">
+      <article class="gs-find"><img loading="lazy" width="680" height="470" src="assets/neuroimaging/scan-terms-explained.svg" alt="Plain-language explanations beside the terms rs-fMRI, DTI, and sMRI"><div><h3>Unfamiliar terminology</h3><p class="gs-kind">Product page · Content</p><p>Scan types such as rs-fMRI and DTI appeared without an explanation beside them.</p><p class="gs-tag">Opportunity</p><p>Add short, plain-language summaries.</p></div></article>
+      <article class="gs-find"><img loading="lazy" width="680" height="470" src="assets/neuroimaging/quality-check-explained.svg" alt="Quality-check matrix with a panel beside it explaining what it shows and what to look for"><div><h3>Reading quality-check images</h3><p class="gs-kind">Results · Usability improvement</p><p>Images appeared without an explanation beside them.</p><p class="gs-tag">Opportunity</p><p>Explain what each image shows and what can be inferred from it.</p></div></article>
+    </div>
+    <p class="gs-cap">Screens recreated for illustration. The tumor outline and quality-check data are simulated.</p>
+  </div></section>
+
+  <section class="gs-sec"><div class="wrap">
+    <div class="gs-split gs-even">
+      <div><p class="gs-label">05 &nbsp;/&nbsp; Product requirements</p><h2>Defining what each screen should do</h2><p>Working from interface designs, I wrote acceptance criteria for 26 screens and states across hospital administration, onboarding, study management, and patient uploads.</p><p>Preparing reports helped me understand the outputs users were requesting during upload.</p></div>
+      <div>
+        <div class="gs-story">
+          <p class="gs-tag">User story</p>
+          <p class="gs-story-text">As a clinician, I want to choose the outputs I need for a patient case, so that I know which MRI scans to provide.</p>
+          <p class="gs-tag">Acceptance criteria</p>
+          <ul>
+            <li>A checklist shows network maps, tractography, and glioma segmentation.</li>
+            <li>Each option lists the MRI scan types it requires.</li>
+            <li>An example output is displayed.</li>
+            <li>The user can proceed to the next step or close the window.</li>
+          </ul>
+        </div>
+        <p class="gs-cap">Example recreated for illustration.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="gs-sec"><div class="wrap">
+    <header class="gs-head"><p class="gs-label">06 &nbsp;/&nbsp; Outcomes</p><h2>What I contributed</h2></header>
     <div class="gs-cols">
-      <div><h3>Goal</h3><p>Build enough understanding of the neuroimaging workflow and its outputs to design for clinical users, without treating the data as generic interface content.</p></div>
-      <div><h3>My approach</h3><p>I worked directly with fMRI-based neuroimaging data, using MRIcroGL and MRView to inspect brain maps and tractography. Through this hands-on work, I learned how different neuroimaging outputs are represented and interpreted.</p></div>
-      <div><h3>Outcome</h3><p>This understanding informed my later product and report-design decisions. It let me make choices about grouping, labeling and hierarchy based on how clinicians read the outputs.</p></div>
+      <div><h3>30+ clinical reports</h3><p>Produced with functional network and tractography visualizations.</p></div>
+      <div><h3>26 screens and states</h3><p>Documented with acceptance criteria across the platform’s main workflows.</p></div>
+      <div><h3>A product review</h3><p>Recommended clearer content and guidance, from the product page to results.</p></div>
     </div>
-    <div class="gs-fig" tabindex="0" role="region" aria-label="Neuroimaging outputs, scrollable"><img loading="lazy" src="assets/neuroimaging/neuro-1-domain-understanding.svg" alt="Three panels: structural MRI, functional network maps, and tractography colored by direction"></div>
-    <p class="gs-cap">The three kinds of output I learned to read.</p>
   </div></section>
 
   <section class="gs-sec"><div class="wrap">
     <div class="gs-split">
-      <header><p class="gs-label">02 &nbsp;/&nbsp; Report design</p><h2>Designing clinical brain-mapping reports</h2></header>
+      <header><p class="gs-label">07 &nbsp;/&nbsp; Reflection</p><h2>Understanding before communicating</h2></header>
       <div class="gs-text">
-        <p>Brain-mapping reports contained highly technical information: tract visualizations, network maps, statistical measures, radiologist interpretation and explanatory material. All of it needed to be presented coherently to clinical users.</p>
+        <p>This was my first internship, and it taught me that communicating complex information begins with understanding it.</p>
+        <p>What fascinated me most was how much meaning a single visualization could carry, and the responsibility that comes with presenting it to people making consequential decisions.</p>
       </div>
     </div>
-    <div class="gs-cols gs-two">
-      <div><h3>Goal</h3><p>Design report layouts that made complex neuroimaging information easier to navigate and interpret.</p></div>
-      <div><h3>My approach</h3><p>I designed clinical brain-mapping reports in Adobe InDesign. I established the information hierarchy and layouts for tract visualizations, network maps, z-scores, radiologist impression fields and contextual explainers.</p></div>
-    </div>
-    <div class="gs-fig" tabindex="0" role="region" aria-label="Report layout, scrollable"><img loading="lazy" src="assets/neuroimaging/neuro-2-report-design.svg" alt="The report layout with seven numbered design decisions"></div>
-    <p class="gs-cap">The report layout, recreated, with the reasoning behind its order and grouping.</p>
-    <div class="gs-fig" tabindex="0" role="region" aria-label="Tractography module, scrollable"><img loading="lazy" src="assets/neuroimaging/neuro-2b-tractography-module.svg" alt="Close-up of the tractography module: tract selector, two brain views, left and right measures, and the radiologist's impression field"></div>
-    <p class="gs-cap">A closer look at one module: tractography.</p>
-  </div></section>
-
-  <section class="gs-sec"><div class="wrap">
-    <div class="gs-split">
-      <header><p class="gs-label">03 &nbsp;/&nbsp; Product requirements</p><h2>Defining product requirements</h2></header>
-      <div class="gs-text">
-        <p>The platform had a large number of interconnected workflows across different user roles. These included hospital administration, member management, studies, onboarding, patient uploads and neuroimaging outputs.</p>
-      </div>
-    </div>
-    <div class="gs-cols gs-two">
-      <div><h3>Goal</h3><p>Create clear product requirements that translated the interface designs into expected behavior for engineering.</p></div>
-      <div><h3>My approach</h3><p>I defined user stories and acceptance criteria across 26+ screens. For each screen, I documented what it should display, how users should move through the flow, what actions should be available, and how the system should respond.</p><p>The requirements covered hospital administration, inviting and managing members, study setup, onboarding, DICOM upload, patient case management, and output selection for network maps and tractography.</p></div>
-    </div>
-    <div class="gs-fig" tabindex="0" role="region" aria-label="Requirements, scrollable"><img loading="lazy" src="assets/neuroimaging/neuro-3-requirements.svg" alt="26 screens across six flows, with one recreated screen and its six acceptance criteria"></div>
-    <p class="gs-cap">One screen with its acceptance criteria, recreated with placeholder content.</p>
-  </div></section>
-
-  <section class="gs-sec"><div class="wrap">
-    <div class="gs-split">
-      <header><p class="gs-label">04 &nbsp;/&nbsp; Outcomes</p><h2>From domain knowledge to product behavior</h2></header>
-      <div class="gs-text">
-        <p>I created a shared requirements reference that gave engineering clearer implementation expectations across a complex set of screens and user flows.</p>
-        <p>The work followed one line: understand the neuroimaging domain, design the clinical reports, then define the product requirements. Knowing what the outputs meant shaped how the reports were organized, and designing the reports and screens made it possible to specify how the product should behave.</p>
-      </div>
-    </div>
-    <p class="gs-note">Confidentiality note: To respect company confidentiality, this case study focuses on my methods, processes and learnings. No proprietary company data, internal documents or confidential product information has been included. Any visuals or examples are recreated for illustrative purposes.</p>
+    <p class="gs-note">Confidentiality note: This case study focuses on my contributions, process, and learnings. All visuals and interface examples are recreated for illustration. No patient data or confidential company materials are included.</p>
     <a class="next" href="#geospatial"><div><small>Next case study</small><strong>Improving a geospatial analytics platform</strong></div><span aria-hidden="true">→</span></a>
   </div></section>
 </div>
