@@ -17,6 +17,8 @@ body[data-page="home"],body[data-page="contact"]{background:var(--night)}
 body[data-page="home"] .pond,body[data-page="contact"] .pond{touch-action:none}
 body[data-page="work"],body[data-page="about"]{background:#0A3132}
 body[data-page="work"] .pond,body[data-page="about"] .pond{position:fixed;inset:0;height:100vh;height:100lvh;min-height:0;margin:0;z-index:0;cursor:default}
+/* still water shown when a browser can't draw the animated pond: dark, so the light text stays readable */
+body[data-page="work"] .pond,body[data-page="about"] .pond,body[data-kind="case-study"] .pond{background:radial-gradient(ellipse at 70% 0%,#1C5450 0%,#0F4042 45%,#0A3132 100%)}
 body[data-kind="case-study"] .pond{display:none}      /* any <main class="view case-study"> */
 
 /* Home / Contact text */
@@ -27,7 +29,8 @@ body[data-kind="case-study"] .pond{display:none}      /* any <main class="view c
 .pond-role{margin:10px 0 20px;font:400 var(--fs-h3)/1.15 var(--display);letter-spacing:0;color:#E9F3EF;text-shadow:0 2px 18px rgba(0,20,20,.35)}   /* "Product Designer": same serif as the name, one step down */
 .pond-tag{font-size:var(--fs-lead);line-height:1.6;color:#E9F3EF;max-width:30em;text-wrap:pretty}
 .pond-intro[data-for="contact"]{width:min(600px,calc(100% - 72px))}   /* same footprint as Home, so the pond stays just as open */
-.pond-intro[data-for="contact"] h1{line-height:.95}
+.pond-intro[data-for="contact"] h1{line-height:.95;font-size:min(var(--fs-hero),calc((100vw - 64px) / 8.4))}   /* shrinks on phones so the second line fits */
+.pond-intro[data-for="contact"] h1 em{white-space:nowrap}   /* "What are you building?" always on one line */
 .pond-intro[data-for="contact"] .pond-tag{max-width:30em}
 
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
