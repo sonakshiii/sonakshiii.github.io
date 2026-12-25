@@ -3,7 +3,7 @@
    Setup: put your GoatCounter code between the quotes below.
    If your dashboard is https://sona.goatcounter.com, the code is "sona".
    While it's empty, nothing is counted. */
-var GOATCOUNTER_CODE = "sona";
+var GOATCOUNTER_CODE = "sona11";
 
 (function(){
   if(!GOATCOUNTER_CODE)return;
