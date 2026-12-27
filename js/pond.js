@@ -116,7 +116,8 @@ intro=section.querySelector(".pond-intro:not([hidden])");if(!intro){Z={x0:0,y0:0
     gl.uniform2f(uR,glc.width,glc.height);gl.uniform1f(uT,now);gl.uniform1f(uD,GDPR);gl.uniform4fv(uP,rbuf);gl.uniform4f(uG,PC.x,PC.y,PC.a,PC.b);gl.uniform4f(uZ,Z.x0,Z.y0,Z.x1,Z.y1);gl.uniform2f(uF,bg?230.:fadeLen(),bg?2:(small?1:0));gl.uniform1f(uC,calm);
     gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
   }
-  function ripple(x,y,s){ripples.push({x:x,y:y,t:now,s:s});if(ripples.length>MAXR)ripples.shift()}
+  function ripple(x,y,s){ripples.push({x:x,y:y,t:now,s:s});
+    if(ripples.length>MAXR){var w=0,m=1e9;for(var i=0;i<ripples.length-1;i++){var q=ripples[i],v=q.s*Math.exp((q.t-now)*1.15);if(v<m){m=v;w=i}}ripples.splice(w,1)}}   // drop the faintest, so a big splash isn't wiped by small ones
 
   /* ---------- koi ---------- */
   var FIN_W="rgba(255,250,244,.5)",FIN_O="rgba(255,196,150,.5)";
@@ -148,7 +149,7 @@ intro=section.querySelector(".pond-intro:not([hidden])");if(!intro){Z={x0:0,y0:0
   }
   Koi.prototype.update=function(dt){
     var steer=0,urg=0,boost=1,best=null,bd=1e9;
-    for(var i=0;i<foods.length;i++){var f=foods[i],d=Math.hypot(f.x-this.x,f.y-this.y);if(d<bd){bd=d;best=f}}
+    for(var i=0;i<foods.length;i++){var f=foods[i];if(f.who.indexOf(this)<0)continue;var d=Math.hypot(f.x-this.x,f.y-this.y);if(d<bd){bd=d;best=f}}
     if(best&&bd<Math.max(W,H)*.75){   // food anywhere in the pond (even by the text) draws them over
       steer=angDiff(Math.atan2(best.y-this.y,best.x-this.x),this.a);urg=1;if(bd<this.len*.13)eat(best)}
     else if(this.pair){ // the Pisces pair glide around their circle (no chasing a point, which made them double back)
@@ -223,8 +224,15 @@ intro=section.querySelector(".pond-intro:not([hidden])");if(!intro){Z={x0:0,y0:0
   };
 
   /* ---------- food ---------- */
-  function drop(x,y){ripple(x,y,1);for(var i=0;i<3;i++)foods.push({x:x+rand(-14,14),y:y+rand(-14,14),born:now,r:rand(2.4,3.3)});if(foods.length>30)foods.splice(0,foods.length-30)}
-  function eat(f){var i=foods.indexOf(f);if(i>-1){foods.splice(i,1);ripple(f.x,f.y,.35)}}
+  // only the two nearest koi go for a handful of food; the rest carry on swimming. With lots of clicks, at most HUNGRY koi are ever feeding.
+  var HUNGRY=3;
+  function diners(x,y){
+    function far(k){return Math.hypot(k.x-x,k.y-y)+(k.pair?160:0)}   // the circling Pisces pair are a little less tempted
+    var busy=koi.filter(function(k){return foods.some(function(f){return f.who.indexOf(k)>-1})}),all=koi.slice().sort(function(a,b){return far(a)-far(b)}),out=[];
+    all.forEach(function(k){if(out.length>1)return;var b=busy.indexOf(k)>-1;if(b||busy.length<HUNGRY){out.push(k);if(!b)busy.push(k)}});
+    return out}
+  function drop(x,y){ripple(x,y,1);var who=diners(x,y);for(var i=0;i<3;i++)foods.push({x:x+rand(-14,14),y:y+rand(-14,14),born:now,r:rand(2.4,3.3),who:who});if(foods.length>30)foods.splice(0,foods.length-30)}
+  function eat(f){var i=foods.indexOf(f);if(i>-1){foods.splice(i,1);if(isHome())splash(f.x,f.y,.16);else ripple(f.x,f.y,.35)}}
   function drawFood(c){
     for(var i=0;i<foods.length;i++){var f=foods[i];c.globalAlpha=clamp((18-(now-f.born))/2,0,1);
       c.fillStyle="rgba(10,40,36,.3)";c.beginPath();c.arc(f.x+3,f.y+4,f.r,0,TAU);c.fill();
@@ -232,6 +240,63 @@ intro=section.querySelector(".pond-intro:not([hidden])");if(!intro){Z={x0:0,y0:0
       c.fillStyle="rgba(255,236,200,.85)";c.beginPath();c.arc(f.x-f.r*.35,f.y-f.r*.35,f.r*.35,0,TAU);c.fill()}
     c.globalAlpha=1;
   }
+
+  /* ---------- splashes (Home only) ----------
+     splash(x,y,s): s = size, about .2 (a nibble) to .6 (a tap). Droplets fly up, fall back and leave tiny rings. */
+  var spray=[],rings=[],later=[],press=null,nextFlick=6;
+  function isHome(){return !reduce&&document.body.getAttribute("data-page")==="home"}
+  function splash(x,y,s,dir){
+    if(!isHome())return;
+    var n=Math.round(6+20*s);
+    for(var i=0;i<n;i++){var a=dir==null?i/n*TAU+rand(-.25,.25):dir+rand(-.8,.8),v=rand(26,120)*(.45+s*.6),k=rand(.75,1);
+      spray.push({x:x+Math.cos(a)*6*s,y:y+Math.sin(a)*5*s,z:0,vx:Math.cos(a)*v,vy:Math.sin(a)*v*.8,vz:rand(120,300)*(.5+s*.5),r:rand(1.1,3.4)*(.65+s*.4)*k*Math.max(.8,U)})}
+    if(spray.length>240)spray.splice(0,spray.length-240);
+    ring(x,y,34+58*s,.9+.4*s,2.2);later.push({t:now+.14,f:function(){ring(x,y,22+42*s,.9+.4*s,1.6)}});
+    ripple(x,y,.5+s*.9);if(s>.6)later.push({t:now+.32,f:function(){ripple(x,y,s*.7)}});
+  }
+  // drag through open water: a smooth V-shaped wake opens behind the pointer, with fine droplets off both sides when it moves fast
+  var wake=[],WAKE=1.5;
+  function updateWake(dt){
+    wake=wake.filter(function(q){return now-q.b<WAKE});
+    if(!press)return;var P=press,k=1-Math.exp(-dt*15),ox=P.x,oy=P.y;
+    P.x+=(P.tx-P.x)*k;P.y+=(P.ty-P.y)*k;   // the wake eases after the pointer, which rounds off shaky hands
+    var dx=P.x-ox,dy=P.y-oy,d=Math.hypot(dx,dy);P.v+=(clamp(d/Math.max(dt,.001)/900,0,1)-P.v)*Math.min(1,dt*9);
+    if(d<.05)return;var ux=dx/d,uy=dy/d;
+    for(P.left-=d;P.left<=0;P.left+=6){var f=clamp(1+P.left/d,0,1),x=ox+dx*f,y=oy+dy*f;
+      if(edgeGap(x,y)<4){P.cut=true;continue}
+      wake.push({x:x,y:y,nx:-uy,ny:ux,v:.35+P.v*.65,b:now-dt*(1-f),cut:P.cut});P.cut=false;
+      if(++P.n%9===0)ripple(x,y,.12+P.v*.3);
+      if(Math.random()<P.v*1.1-.12){var e=Math.random()<.5?-1:1,o=rand(35,115)*(.5+P.v),fw=rand(20,90)*P.v;
+        spray.push({x:x-uy*e*5,y:y+ux*e*5,z:0,vx:-uy*e*o+ux*fw,vy:ux*e*o+uy*fw,vz:rand(80,210)*(.55+P.v*.6),r:rand(.8,2.5)*Math.max(.8,U)})}}
+    if(wake.length>420)wake.splice(0,wake.length-420);if(spray.length>240)spray.splice(0,spray.length-240);
+  }
+  function drawWake(c){if(wake.length<3)return;var runs=[],cur=null;c.save();
+    wake.forEach(function(q){if(q.cut||!cur)runs.push(cur=[]);cur.push(q)});
+    function band(run,near,wide,style){   // one filled shape tapering at both ends, so there are no joins or beads along it
+      c.fillStyle=style;for(var e=-1;e<=1;e+=2){var A=[],B=[];
+        run.forEach(function(q){var t=clamp((now-q.b)/WAKE,0,1),o=(2+(1-Math.pow(1-t,1.8))*46*q.v)*near*e,w=wide*q.v*Math.min(1,t*9)*Math.pow(1-t,1.3)*e;
+          A.push([q.x+q.nx*(o+w),q.y+q.ny*(o+w)]);B.push([q.x+q.nx*(o-w),q.y+q.ny*(o-w)])});
+        B.reverse();c.beginPath();A.concat(B).forEach(function(z,i){i?c.lineTo(z[0],z[1]):c.moveTo(z[0],z[1])});c.closePath();c.fill()}}
+    runs.forEach(function(run){if(run.length<3)return;
+      band(run,.8,8,"rgba(6,58,58,.09)");        // soft trough
+      [11,8,5.5,3.5].forEach(function(w){band(run,1,w,"rgba(215,252,245,.045)")})});   // crest: stacked soft layers, no hard line
+    c.restore()}
+  function ring(x,y,max,life,w){rings.push({x:x,y:y,b:now,max:max,life:life,w:w});if(rings.length>70)rings.shift()}
+  function updateSplash(dt){
+    if(!isHome()){spray=[];rings=[];later=[];wake=[];press=null;return}
+    updateWake(dt);
+    for(var q=later.length-1;q>=0;q--)if(later[q].t<=now)later.splice(q,1)[0].f();
+    for(var i=spray.length-1;i>=0;i--){var d=spray[i];d.vz-=640*dt;d.z+=d.vz*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;
+      if(d.z<=0){spray.splice(i,1);if(d.r>1.5&&Math.random()<.6&&edgeGap(d.x,d.y)>4)ring(d.x,d.y,5+d.r*3.4,.6,1.1)}}
+    rings=rings.filter(function(o){return now-o.b<o.life});
+    nextFlick-=dt;if(nextFlick<=0){nextFlick=rand(7,13);   // now and then one flicks its tail at the surface
+      var free=koi.filter(function(k){var t=k.p[k.n-2];return zoneGap(t.x,t.y)>90&&edgeGap(t.x,t.y)>50});if(free.length){var f=free[Math.floor(Math.random()*free.length)],e=f.p[f.n-2];splash(e.x,e.y,.3)}}
+  }
+  function drawRings(c){if(!rings.length)return;c.save();
+    rings.forEach(function(o){var t=clamp((now-o.b)/o.life,0,1),e=1-Math.pow(1-t,2.2),a=Math.pow(1-t,1.4);c.lineWidth=o.w*(1-t*.5);c.strokeStyle="rgba(240,255,250,"+(a*.62).toFixed(3)+")";c.beginPath();c.ellipse(o.x,o.y,Math.max(.5,o.max*e),Math.max(.5,o.max*e*.9),0,0,TAU);c.stroke()});c.restore()}
+  function drawSpray(c){if(!spray.length)return;c.save();
+    c.fillStyle="rgba(8,50,48,.2)";spray.forEach(function(d){c.beginPath();c.arc(d.x+d.z*.12,d.y+d.z*.1,d.r*.8,0,TAU);c.fill()});
+    spray.forEach(function(d){var s=1+Math.min(d.z,90)/160,r=d.r*s,y=d.y-d.z*.62;c.fillStyle="rgba(222,250,245,.88)";c.beginPath();c.arc(d.x,y,r,0,TAU);c.fill();c.fillStyle="#fff";c.beginPath();c.arc(d.x-r*.3,y-r*.3,r*.42,0,TAU);c.fill()});c.restore()}
 
   /* ---------- lotus leaves ---------- */
   function Leaf(x,y,r){ // the original bright pads
@@ -520,6 +585,7 @@ intro=section.querySelector(".pond-intro:not([hidden])");if(!intro){Z={x0:0,y0:0
     if(calm){updateCalmKoi(dt);return}
     koi.forEach(function(k){k.update(dt)});leaves.forEach(function(l){l.update(dt)});separateLeaves(dt);blooms.forEach(function(b){b.update()});petals.forEach(function(p){p.update(dt)});
     foods=foods.filter(function(f){return now-f.born<18});
+    updateSplash(dt);
   }
   function render(){
     if(bg&&!calm)setZone();
@@ -527,9 +593,10 @@ intro=section.querySelector(".pond-intro:not([hidden])");if(!intro){Z={x0:0,y0:0
     var c=ctx;c.setTransform(DPR,0,0,DPR,0,0);c.clearRect(0,0,W,H);
     if(calm){renderCalm(c);return}
     drawSwirl(c);koi.forEach(function(k){k.shadow(c)});koi.forEach(function(k){k.draw(c)});
-    drawFood(c);
+    drawWake(c);drawRings(c);drawFood(c);
     leaves.forEach(function(l){l.shadow(c)});petals.forEach(function(p){p.draw(c)});
     leaves.forEach(function(l){l.draw(c)});blooms.forEach(function(b){b.draw(c)});
+    drawSpray(c);
     if(flora)c.drawImage(flora,0,0,W,H);
     drawWillow(c);
     deepShade(c); // last, so anything under the text (koi, leaves, stones, willow) is dimmed and the text keeps its contrast
@@ -566,7 +633,9 @@ intro=section.querySelector(".pond-intro:not([hidden])");if(!intro){Z={x0:0,y0:0
     if(L){held={L:L,ox:L.x-p.x,oy:L.y-p.y,hist:[[p.x,p.y,performance.now()]]};L.held=true;
       leaves.splice(leaves.indexOf(L),1);leaves.push(L); // lift it on top
       try{section.setPointerCapture(e.pointerId)}catch(_){}section.classList.add("grabbing");ripple(L.x,L.y,.3);return}
-    drop(p.x,p.y);if(!running)render();
+    if(isHome()){press={x:p.x,y:p.y,tx:p.x,ty:p.y,v:0,left:6,n:0,cut:true};try{section.setPointerCapture(e.pointerId)}catch(_){}
+      splash(p.x,p.y,.62)}
+    drop(p.x,p.y);section.classList.add("fed");if(!running)render();   // "fed" hides the "feed the koi" note
   });
   var lastMove=0;
   section.addEventListener("pointermove",function(e){
@@ -575,12 +644,14 @@ intro=section.querySelector(".pond-intro:not([hidden])");if(!intro){Z={x0:0,y0:0
       if(edgeGap(L.x,L.y)<L.r*.3){var a=Math.atan2(L.y-PC.y,L.x-PC.x),r=Math.min(edgeR(a)-L.r*.3,Math.hypot(L.x-PC.x,L.y-PC.y));L.x=PC.x+Math.cos(a)*r;L.y=PC.y+Math.sin(a)*r}
       held.hist.push([p.x,p.y,performance.now()]);if(held.hist.length>6)held.hist.shift();
       if(now-lastMove>.09){lastMove=now;ripple(L.x,L.y,.18)}if(!running)render();return}
+    if(press&&isHome()){press.tx=p.x;press.ty=p.y;return}
     if(e.target.closest("button,a,.pond-intro")){section.classList.remove("can-grab");return}
     section.classList.toggle("can-grab",!!leafAt(p.x,p.y));
     if(!running||now-lastMove<.14||edgeGap(p.x,p.y)<4)return;lastMove=now;ripple(p.x,p.y,.2);
   });
-  function release(){if(!held)return;var L=held.L,h=held.hist,a=h[0],b=h[h.length-1],dt=Math.max(16,b[2]-a[2])/1000;
-    L.vx=clamp((b[0]-a[0])/dt*.6,-260,260);L.vy=clamp((b[1]-a[1])/dt*.6,-260,260);L.held=false;held=null;section.classList.remove("grabbing")}
+  function release(){if(press&&press.n>4)ripple(press.x,press.y,.3);press=null;if(!held)return;var L=held.L,h=held.hist,a=h[0],b=h[h.length-1],dt=Math.max(16,b[2]-a[2])/1000;
+    L.vx=clamp((b[0]-a[0])/dt*.6,-260,260);L.vy=clamp((b[1]-a[1])/dt*.6,-260,260);L.held=false;held=null;section.classList.remove("grabbing");
+    var sp=Math.hypot(L.vx,L.vy);if(sp>90)splash(L.x+L.vx/sp*L.r*.9,L.y+L.vy/sp*L.r*.9,clamp(sp/420,.25,.6),Math.atan2(L.vy,L.vx))}   // a flung leaf throws up a bow wave
   section.addEventListener("pointerup",release);section.addEventListener("pointercancel",release);
   // the pond changes size and text between pages (full screen <-> banner)
   document.addEventListener("pond:page",function(){requestAnimationFrame(function(){calm=calmLevel();if(!W)return resize();bg=isBg();if(calm){Z={x0:0,y0:0,x1:0,y1:0};buildCalmKoi();render();return}setGeom();setZone();if(PAIR){var pc=pisces();koi.forEach(function(k){if(k.pair){k.pair.cx=pc.cx;k.pair.cy=pc.cy;k.pair.r=pc.r;k.pair.w=pc.w}});PAIR=pc}

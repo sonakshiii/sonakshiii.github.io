@@ -59,6 +59,15 @@ body[data-kind="case-study"] .pond{display:none}      /* any <main class="view c
 @media (prefers-reduced-motion:no-preference){.pond-intro[data-for="home"] .btn:not(.ghost)::before{animation:btn-ripple 6s ease-out 2s infinite}}
 @keyframes btn-ripple{0%{inset:-2px;opacity:.6}42%,100%{inset:-20px;opacity:0}}
 
+/* Home: a small note at the bottom, until the koi have been fed once */
+.pond-hint{display:none;position:absolute;z-index:3;left:50%;bottom:26px;transform:translateX(-50%);margin:0;padding:9px 18px;border-radius:999px;background:rgba(6,34,34,.68);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--cream);font:500 var(--fs-caption)/1.4 var(--body);white-space:nowrap;pointer-events:none;transition:opacity .9s,visibility .9s}
+body[data-page="home"] .pond-hint{display:block}
+.pond.fed .pond-hint{opacity:0;visibility:hidden}
+.pond-hint .with-touch{display:none}
+@media (hover:none){.pond-hint .with-mouse{display:none}.pond-hint .with-touch{display:inline}}
+@media (prefers-reduced-motion:no-preference){.pond-hint{animation:hint-in 1.2s ease 2.2s backwards}}
+@keyframes hint-in{from{opacity:0}}
+
 @media (max-width:860px){
   .pond-intro,.pond-intro[data-for="contact"]{left:32px;right:32px;width:auto;top:auto;bottom:124px;transform:none}
   .pond-intro h1{margin:0 0 12px}
