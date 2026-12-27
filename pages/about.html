@@ -1,39 +1,32 @@
 <!-- ABOUT PAGE  ·  loaded into <main id="v-about"> in index.html
-     Portrait: add assets/portrait.jpg (4:5, at least 800px wide). Until it exists the portrait spot is hidden.
-     Styles: css/pages/about.css -->
+     Portrait: assets/portrait.jpeg. Which part of it shows is set in css/pages/about.css (.portrait img). If the file is missing the portrait spot is hidden.
+     Styles: css/pages/about.css. The list icons are in there too: drawings written straight into this file make Live Server cut the page off. -->
   <section class="band"><div class="wrap">
-    <header class="about-head">
-      <figure class="portrait"><img src="assets/portrait.jpg" alt="Portrait of Sonakshi Jamadhiar" onerror="this.closest('figure').hidden=true"></figure>
-      <div class="about-intro">
+    <div class="about-grid">
+      <header class="about-intro">
         <h1 tabindex="-1">Hi, I'm <em>Sonakshi!</em></h1>
         <p>A designer who understands what makes a product work, in every sense of the word.</p>
-      </div>
-    </header>
-
-    <div class="about-body">
+      </header>
+      <aside class="about-side">
+        <figure class="portrait"><img src="assets/portrait.jpeg" width="2363" height="2576" alt="Sonakshi smiling over her shoulder from a balcony in a grand hall with flags and chandeliers" onerror="this.closest('figure').hidden=true"></figure>
+        <section class="offduty" aria-labelledby="offduty-title">
+          <h2 id="offduty-title">When I'm not working</h2>
+          <ul>
+            <li class="moon">Late-night drives</li>
+            <li class="headphones">Indie alt and dark R&amp;B</li>
+            <li class="cupcake">Baking dessert at midnight</li>
+            <li class="cutlery">Eating most of it myself</li>
+            <li class="pisces">Being a Pisces (hence the pond)</li>
+          </ul>
+        </section>
+      </aside>
       <div class="bio">
         <p class="bio-lead">I'm a Product Designer with a background in Computer Science, currently pursuing my Master's in Human-Computer Interaction at the University of Maryland, College Park.</p>
         <p>Having worked across machine learning, product management, user research, and design, I bring a broader perspective to product development. I understand the technology behind a product, the business decisions that drive it, and the people it's being built for.</p>
         <p>What draws me to design is how much there is to figure out before we even begin designing. Are we solving the right problem? How can we make the best use of technology? What are the broader implications of what we build?</p>
         <p>I'm particularly good at connecting ideas across disciplines, identifying overlooked opportunities, and translating research into product decisions. To me, design goes beyond how something looks or functions. It shapes what gets built, why it gets built, and the impact it ultimately has.</p>
-        <p class="sign">Oh, and most people call me Sona.<br>It means gold in Hindi, so naturally, I'm a good investment. ;)</p>
+        <p class="sign">Oh, and most people call me Sona.<br>It means gold in Hindi, so naturally, I'm a good&nbsp;investment.&nbsp;;)</p>
       </div>
-
-      <aside class="glance" aria-label="At a glance">
-        <section>
-          <h2>Right now</h2>
-          <p class="now-main">Master's in Human-Computer Interaction</p>
-          <p class="now-sub">University of Maryland, College Park</p>
-          <p class="now-open">Open to work and internships</p>
-          <a class="go" href="#contact">Say hello</a>
-        </section>
-        <section>
-          <h2>What I work on</h2>
-          <ul class="tags">
-            <li>Product Design</li><li>UX Research</li><li>Product Strategy</li><li>Accessibility</li>
-          </ul>
-        </section>
-      </aside>
     </div>
   </div></section>
   <footer><div class="wrap">Designed, developed, and authored by Sonakshi Jamadhiar.</div></footer>

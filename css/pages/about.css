@@ -1,36 +1,59 @@
-/* ABOUT PAGE (pages/about.html) — portrait + intro, then the bio beside an "at a glance" column. */
+/* ABOUT PAGE (pages/about.html) — intro and bio on the left, a small arched portrait on the right.
+   On phones and small tablets: intro, portrait column, then bio. */
 
-#v-about .about-head{display:flex;align-items:center;gap:clamp(28px,5vw,64px);margin-bottom:clamp(40px,7vh,72px)}
-#v-about .portrait{margin:0;flex:none;width:clamp(180px,22vw,280px);aspect-ratio:4/5;border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -36px rgba(0,0,0,.7)}
-#v-about .portrait img{width:100%;height:100%;object-fit:cover}
-#v-about .portrait[hidden]{display:none}
+#v-about .about-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,24vw,290px);grid-template-areas:"intro side" "bio side";grid-template-rows:auto 1fr;column-gap:clamp(36px,5vw,72px);align-items:start}
+
+/* left column */
+#v-about .about-intro{grid-area:intro;min-width:0;margin-bottom:clamp(28px,4vh,40px);padding-bottom:clamp(28px,4vh,40px);border-bottom:1px solid var(--hair)}
 #v-about .about-intro h1{font-size:var(--fs-title);line-height:1;color:var(--ivory)}
-#v-about .about-intro{flex:1 1 0;min-width:0;container-type:inline-size}
-/* the tagline stays on one line, shrinking a little if the row is narrow (e.g. beside the portrait) */
-#v-about .about-intro p{margin-top:16px;font:italic 400 min(var(--fs-h3),calc(100cqi / 30))/1.3 var(--display);color:var(--ivory-2);white-space:nowrap}
-@container (max-width:580px){#v-about .about-intro p{white-space:normal;font-size:var(--fs-h4)}}   /* phones: too narrow for one line, so it wraps */
-
-#v-about .about-body{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(240px,.8fr);gap:clamp(32px,6vw,88px);align-items:start;border-top:1px solid var(--hair);padding-top:clamp(32px,5vh,52px)}
-#v-about .bio{max-width:62ch}
+#v-about .about-intro p{margin-top:16px;font:italic 400 var(--fs-h4)/1.35 var(--display);color:var(--ivory-2);text-wrap:balance}
+#v-about .bio{grid-area:bio;max-width:62ch}
 #v-about .bio p{color:var(--ivory-2);font-size:var(--fs-body);line-height:1.75}
 #v-about .bio p+p{margin-top:1.1em}
 #v-about .bio .bio-lead{font-size:var(--fs-lead);line-height:1.6;color:var(--ivory)}
-#v-about .bio .sign{font:italic 400 var(--fs-h4)/1.35 var(--display);color:var(--peach);margin-top:1.4em}
+/* "Sona means gold": gold lettering with a soft glow, and a glint of light that crosses it every few seconds */
+#v-about .bio .sign{width:fit-content;margin-top:1.4em;padding:.1em .15em .15em 0;font:italic 400 var(--fs-h4)/1.35 var(--display);color:#F3C969}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  #v-about .bio .sign{color:transparent;-webkit-text-fill-color:transparent;
+    background:linear-gradient(105deg,rgba(255,252,235,0) 42%,#FFFCEB 50%,rgba(255,252,235,0) 58%) 130% 0/260% 100% no-repeat,
+               linear-gradient(100deg,#E9B64A,#FBE08F 30%,#EDBB52 55%,#FCE7A4 80%,#E9B64A);
+    -webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 12px rgba(246,200,95,.35))}
+}
+@media (prefers-reduced-motion:no-preference){#v-about .bio .sign{animation:gold-glint 7s ease-in-out .6s infinite}}
+@keyframes gold-glint{0%{background-position:130% 0,0 0}65%,100%{background-position:-30% 0,0 0}}
 
 /* right column */
-#v-about .glance{display:grid;gap:clamp(28px,4vh,40px)}
-#v-about .glance section+section{border-top:1px solid var(--hair);padding-top:clamp(24px,3.5vh,36px)}
-#v-about .glance h2{font:600 var(--fs-label) var(--body);letter-spacing:var(--label-track);text-transform:uppercase;color:var(--label);margin-bottom:14px}
-#v-about .now-main{font:400 var(--fs-h4)/1.2 var(--display);color:var(--ivory)}
-#v-about .now-sub{margin-top:6px;color:var(--ivory-2);font-size:var(--fs-small)}
-#v-about .now-open{margin-top:14px;color:var(--peach);font-weight:600}
-#v-about .glance .go{margin-top:14px}
-#v-about .tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-#v-about .tags li{font:500 var(--fs-caption) var(--body);color:var(--ivory);padding:6px 12px;border:1px solid rgba(246,238,223,.3);border-radius:999px}
+#v-about .about-side{grid-area:side}
+/* arched like the hall in the photo, with a thin peach line around it */
+#v-about .portrait{position:relative;margin:10px;aspect-ratio:5/8;border-radius:999px 999px 22px 22px;overflow:hidden;outline:1.5px solid rgba(255,190,152,.75);outline-offset:9px;box-shadow:0 34px 60px -30px rgba(0,0,0,.75)}
+/* the crop is done here, not in the file: bigger = closer, left/top = which part shows */
+#v-about .portrait img{position:absolute;left:-25%;top:-4.5%;width:174%;max-width:none;height:auto;transform-origin:42% 52%;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+/* a little of the page's deep water over the top and bottom, so the bright flags sit back */
+#v-about .portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,49,50,.6),rgba(10,49,50,0) 42%,rgba(10,49,50,0) 78%,rgba(10,49,50,.45));pointer-events:none;transition:opacity .6s}
+#v-about .portrait[hidden]{display:none}
+@media (hover:hover){
+  #v-about .portrait:hover img{transform:scale(1.05)}
+  #v-about .portrait:hover::after{opacity:.35}
+}
+@media (prefers-reduced-motion:no-preference){
+  #v-about .portrait{animation:about-float 7s ease-in-out infinite}
+}
+@media (prefers-reduced-motion:reduce){#v-about .portrait img,#v-about .portrait::after{transition:none}}
+@keyframes about-float{50%{transform:translateY(-7px)}}
+
+/* under the portrait: a few things about me */
+#v-about .offduty{margin:40px 10px 0}
+#v-about .offduty h2{margin-bottom:18px;font:600 var(--fs-label) var(--body);letter-spacing:var(--label-track);text-transform:uppercase;color:var(--label)}
+#v-about .offduty ul{display:grid;gap:13px;margin:0;padding:0;list-style:none}
+#v-about .offduty li{display:flex;align-items:center;gap:13px;font:400 1.3rem/1.3 var(--display);color:var(--ivory)}
+#v-about .offduty li::before{content:"";flex:none;width:23px;height:23px;background:center/contain no-repeat}
+#v-about .offduty .moon::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFBE98' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14.200A8.500 8.500 0 1 1 10 4a6.800 6.800 0 0 0 10 10.200z'/%3E%3Cpath d='M17.500 3.500v3M16 5h3'/%3E%3C/svg%3E")}
+#v-about .offduty .headphones::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFBE98' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 14v-2a8 8 0 0 1 16 0v2'/%3E%3Crect x='3' y='14' width='4' height='6' rx='1.600'/%3E%3Crect x='17' y='14' width='4' height='6' rx='1.600'/%3E%3C/svg%3E")}
+#v-about .offduty .cupcake::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFBE98' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14l-1.700 8H6.700zM5 12c-1.500-3 1-5.500 3.200-5C9 4 15 4 15.800 7c2.200-.5 4.700 2 3.200 5M9.500 12l.8 8M14.500 12l-.8 8'/%3E%3C/svg%3E")}
+#v-about .offduty .cutlery::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFBE98' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3v5.500a2.500 2.500 0 0 0 5 0V3M9.500 11v10M9.500 3v5M17 21v-7h-2.500c0-6 1-9.500 2.500-11z'/%3E%3C/svg%3E")}
+#v-about .offduty .pisces::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFBE98' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 3.5c4 5 4 12 0 17M18.5 3.5c-4 5-4 12 0 17M4.500 12h15'/%3E%3C/svg%3E")}
 
 @media (max-width:860px){
-  #v-about .about-head{flex-direction:column;align-items:flex-start}
-  #v-about .about-intro{flex:none;width:100%}
-  #v-about .portrait{width:min(240px,60vw)}
-  #v-about .about-body{grid-template-columns:1fr}
+  #v-about .about-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "side" "bio";grid-template-rows:none}
+  #v-about .about-side{width:min(290px,100%);margin-bottom:clamp(32px,5vh,44px)}
 }
