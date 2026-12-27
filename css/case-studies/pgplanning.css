@@ -1,0 +1,351 @@
+/* CASE STUDY THEME: pgplanning.org resident experience (case-studies/pgplanning.html)
+   Same layout as the other case studies (css/case-studies/neuroimaging.css); keep them in step.
+   Same calm deep water and ivory type as the other case studies; the accent is the client's yellow instead of koi-peach.
+   Everything here starts with #v-pgplanning or [data-page="pgplanning"], so it can't affect any other page.
+   Sizes come from the type scale in css/base.css (--fs-*); colours and spacing from the variables below. */
+
+
+/* ==========================================================================
+   1. Page background (js/pond.js draws the water; no koi, so nothing moves beside the reading)
+   ========================================================================== */
+
+html[data-page="pgplanning"],
+body[data-page="pgplanning"]{background:#0A3132}
+
+body[data-page="pgplanning"] .pond{display:block;position:fixed;inset:0;height:100vh;height:100lvh;min-height:0;margin:0;z-index:0;cursor:default}
+
+/* light shade over the water, so even the brightest ripple keeps small text above 4.5:1 contrast (WCAG AA) */
+body[data-page="pgplanning"] .pond::after{content:"";position:absolute;inset:0;z-index:3;background:rgba(5,32,31,.28);pointer-events:none}
+
+
+/* ==========================================================================
+   2. Variables + base text
+   ========================================================================== */
+
+#v-pgplanning{
+  /* colours: ivory type as on Work + About, accent = the department's yellow */
+  --ivory:#F6EEDF; --ivory-2:#D9E4DF; --yellow:#FAD11C; --label:#CADCD5;
+  --hair:rgba(246,238,223,.16);        /* dividing lines */
+  --edge:rgba(246,238,223,.22);        /* card outline */
+  --deep:#082B2B;                      /* fill behind the step numbers */
+  /* shapes + sizes */
+  --radius:14px;
+  --img:460px;                         /* width of the finding pictures beside text */
+  --stage-img:360px;                   /* width of the seven workflow pictures */
+  --col:clamp(28px,5vw,72px);          /* gap between left and right columns */
+  /* vertical rhythm */
+  --gap-section:clamp(36px,5vw,64px);  /* above and below each section line */
+  --gap-block:clamp(32px,4vw,48px);    /* between blocks inside a section */
+  --gap-part:clamp(40px,5vw,64px);     /* before a second part of a section */
+  --text-col:calc((100% - var(--col))/2.35 + var(--col));  /* where the right-hand text column starts */
+  position:relative;z-index:1;background:none;color:var(--ivory-2);
+}
+
+#v-pgplanning .wrap{max-width:1120px}
+#v-pgplanning .gs{font-size:var(--fs-body);line-height:1.75}          /* same as the About bio */
+#v-pgplanning .gs p{margin:0;text-wrap:pretty}
+#v-pgplanning .gs p+p{margin-top:1em}
+#v-pgplanning .gs img{display:block;width:100%;height:auto;border-radius:var(--radius)}
+
+#v-pgplanning a:focus-visible,
+#v-pgplanning .gs-uat:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
+
+
+/* ==========================================================================
+   3. Headings + small labels
+   ========================================================================== */
+
+#v-pgplanning h1{font-size:var(--fs-title);line-height:1;color:var(--ivory)}
+#v-pgplanning h1 em{font-style:italic;color:var(--yellow)}
+#v-pgplanning h2{margin-top:14px;font-size:var(--fs-h2);line-height:1.06;color:var(--ivory)}
+#v-pgplanning h3{font-size:var(--fs-h4);line-height:1.15;color:var(--ivory)}
+#v-pgplanning .gs-sub{font-size:var(--fs-h3)}
+
+/* small uppercase labels: section numbers, tags, categories, "Opportunity", "Next case study" */
+#v-pgplanning .gs-label,
+#v-pgplanning .gs-tags,
+#v-pgplanning .gs-tag,
+#v-pgplanning .gs .gs-kind,
+#v-pgplanning .next small{font:600 var(--fs-label)/1.5 var(--body);letter-spacing:var(--label-track);text-transform:uppercase;color:var(--label)}
+
+
+/* ==========================================================================
+   4. Sections + layouts
+   ========================================================================== */
+
+/* sections are divided by hairlines, like the project list on Work */
+#v-pgplanning .gs-sec{padding-bottom:var(--gap-section)}
+#v-pgplanning .gs-sec>.wrap::before{content:"";display:block;margin-bottom:var(--gap-section);border-top:1px solid var(--hair)}
+#v-pgplanning .gs-hero>.wrap::before{display:none}
+#v-pgplanning .gs-sec:last-child{padding-bottom:clamp(48px,6vw,72px)}
+
+/* heading left, text right */
+#v-pgplanning .gs-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:20px var(--col);align-items:start}
+#v-pgplanning .gs-text{max-width:66ch}
+#v-pgplanning .gs-split>header+.gs-text{padding-top:32px}             /* first line of text sits level with the heading */
+#v-pgplanning .gs-second{margin-top:var(--gap-part)}
+#v-pgplanning .gs-second>header+.gs-text{padding-top:2px}
+
+/* text left, picture or card right, centred on each other */
+#v-pgplanning .gs-even{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
+#v-pgplanning .gs-even h2,
+#v-pgplanning .gs-even .gs-sub{margin-bottom:20px}
+/* text beside the priority matrix: the matrix keeps its own width and the text takes the rest */
+#v-pgplanning .gs-even.gs-second{grid-template-columns:minmax(0,1fr) minmax(0,420px)}
+
+/* a paragraph that runs the full width under a heading-left / text-right row */
+#v-pgplanning .gs-full{max-width:66ch;margin-top:1.1em;margin-left:var(--text-col)}
+
+/* three columns, each topped with a peach line */
+#v-pgplanning .gs-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(24px,3.5vw,48px);margin-top:var(--gap-block)}
+#v-pgplanning .gs-cols>div{padding-top:20px;border-top:1px solid var(--yellow)}
+#v-pgplanning .gs-cols h3{margin-bottom:12px}
+
+/* captions under pictures and cards */
+#v-pgplanning .gs p.gs-cap{margin-top:14px;font-size:var(--fs-caption);color:var(--label)}
+
+
+/* ==========================================================================
+   5. Top of the page
+   ========================================================================== */
+
+#v-pgplanning .gs-hero{padding-top:clamp(100px,9vw,128px)}
+
+/* plain text link, same style as "Read the case study" on Work */
+#v-pgplanning .back{padding:8px 0;border:0;border-radius:4px;background:none;color:var(--yellow)}
+#v-pgplanning .back:hover{background:none;text-decoration:underline;text-underline-offset:5px}
+
+#v-pgplanning .gs .gs-tags{display:flex;flex-wrap:wrap;gap:4px 0;margin:clamp(20px,3vw,32px) 0 16px}
+#v-pgplanning .gs-tags span:not(:last-child)::after{content:"·";margin:0 .7em;color:var(--yellow)}
+
+#v-pgplanning .gs-open{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:32px clamp(40px,8vw,120px);align-items:end}
+#v-pgplanning .gs .gs-lede{max-width:36em;margin-top:clamp(20px,2.2vw,28px);font-size:var(--fs-lead);line-height:1.6}
+
+#v-pgplanning .gs-facts{margin:0}
+#v-pgplanning .gs-facts>div{padding:14px 0;border-top:1px solid var(--hair)}
+#v-pgplanning .gs-facts>div:last-child{padding-bottom:4px}
+#v-pgplanning .gs-facts dt{font-size:var(--fs-caption);line-height:1.5;color:var(--yellow)}
+#v-pgplanning .gs-facts dd{margin:0;font-weight:600;line-height:1.5;color:var(--ivory)}
+
+
+/* ==========================================================================
+   6. Workflow research: interview questions + seven stages
+   ========================================================================== */
+
+/* the interview questions: the question is the big part */
+#v-pgplanning .gs-asks h3{margin-bottom:12px;font:600 var(--fs-small)/1.4 var(--body);letter-spacing:0;color:var(--yellow)}
+#v-pgplanning .gs-asks p{font:italic 400 var(--fs-h4)/1.3 var(--display);color:var(--ivory)}
+
+/* same-size pictures down one numbered line, description beside each */
+#v-pgplanning .gs-stages{list-style:none;margin:clamp(28px,3vw,40px) 0 0;padding:0}
+#v-pgplanning .gs-stages li{position:relative;display:grid;grid-template-columns:46px minmax(0,var(--stage-img)) minmax(0,1fr);gap:0 clamp(24px,3.4vw,44px);align-items:center;padding:clamp(14px,1.6vw,20px) 0}
+#v-pgplanning .gs-stages li::before{content:"";position:absolute;left:22.5px;top:0;bottom:0;width:1px;background:rgba(250,209,28,.5)}
+#v-pgplanning .gs-stages li:first-child::before{top:50%}
+#v-pgplanning .gs-stages li:last-child::before{bottom:50%}
+#v-pgplanning .gs-n{position:relative;display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--yellow);border-radius:50%;background:var(--deep);font:400 var(--fs-h4)/1 var(--display);color:var(--yellow)}
+#v-pgplanning .gs-stages h3{font-size:var(--fs-h3)}
+#v-pgplanning .gs-stages p{margin-top:12px}
+
+/* pictures beside text share one shape and shadow */
+#v-pgplanning .gs-stages img,
+#v-pgplanning .gs-find img{aspect-ratio:776/536;object-fit:cover;box-shadow:0 30px 60px -36px rgba(0,0,0,.65)}
+
+
+/* ==========================================================================
+   7. Findings: alternating sides, like the project list on Work
+   ========================================================================== */
+
+#v-pgplanning .gs-finds{display:grid;gap:var(--gap-block);margin-top:var(--gap-block)}
+#v-pgplanning .gs-find{display:grid;grid-template-columns:minmax(0,var(--img)) minmax(0,1fr);gap:var(--col);align-items:center}
+#v-pgplanning .gs-find:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,var(--img))}
+#v-pgplanning .gs-find:nth-child(even) img{order:2}
+
+/* the last finding has no picture, so it sits below a line instead */
+#v-pgplanning .gs-last{margin-top:clamp(36px,4.5vw,56px);padding-top:24px;border-top:1px solid var(--hair)}
+
+/* title, then category ("Processing · Bug"), then what happened */
+#v-pgplanning .gs-find h3,
+#v-pgplanning .gs-last h3{margin-bottom:8px;font-size:var(--fs-h3)}
+#v-pgplanning .gs .gs-kind{margin:0 0 12px}
+#v-pgplanning .gs .gs-kind+p{margin-top:0}
+
+/* "Opportunity" and the text under it */
+#v-pgplanning .gs-find .gs-tag,
+#v-pgplanning .gs-last .gs-tag{margin-top:22px;padding-top:20px;border-top:1px solid var(--hair);color:var(--yellow)}
+#v-pgplanning .gs-find .gs-tag+p,
+#v-pgplanning .gs-last .gs-tag+p{margin-top:6px;color:var(--ivory)}
+
+
+/* ==========================================================================
+   8. Product requirements: user story card
+   ========================================================================== */
+
+#v-pgplanning .gs-story{padding:clamp(24px,3vw,38px);border:1px solid var(--edge);border-radius:var(--radius);background:rgba(15,44,36,.5)}
+#v-pgplanning .gs-story .gs-tag{color:var(--yellow)}
+#v-pgplanning .gs-story .gs-story-text{margin:12px 0 26px;font:400 var(--fs-h4)/1.3 var(--display);color:var(--ivory)}
+#v-pgplanning .gs-story ul{margin:12px 0 0;padding-left:1.15em}
+#v-pgplanning .gs-story li+li{margin-top:.5em}
+#v-pgplanning .gs-story li::marker{color:var(--yellow)}
+
+
+/* ==========================================================================
+   9. Testing: these scroll sideways on small screens so the text stays readable
+   ========================================================================== */
+
+#v-pgplanning .gs-uat{overflow-x:auto;border-radius:var(--radius)}
+#v-pgplanning .gs-uat img{border-radius:0}
+#v-pgplanning .gs-u1{margin-top:var(--gap-block)}
+#v-pgplanning .gs-u1 img{min-width:1000px}
+#v-pgplanning .gs-u2{justify-self:end;width:100%;max-width:420px}
+#v-pgplanning .gs-u2 img{min-width:400px}
+
+
+/* ==========================================================================
+   10. End of the page
+   ========================================================================== */
+
+/* confidentiality note: quiet small print, lined up with the text column */
+#v-pgplanning .gs .gs-note{max-width:66ch;margin-top:var(--gap-block);margin-left:var(--text-col);font:400 var(--fs-small)/1.6 var(--body);color:var(--label)}
+
+#v-pgplanning .next{justify-content:flex-start;align-items:flex-end;gap:clamp(14px,1.6vw,22px);margin-top:var(--gap-part);padding:clamp(28px,3vw,40px) 0 0;border-top:1px solid var(--hair);border-radius:0;background:none;color:var(--ivory)}
+#v-pgplanning .next small{display:block;margin-bottom:10px}
+#v-pgplanning .next strong{line-height:1.12;transition:color .2s}
+#v-pgplanning .next span{flex:none;font:400 var(--fs-h2)/1.12 var(--display);color:var(--yellow);transition:transform .25s ease}
+#v-pgplanning .next:hover strong{color:var(--yellow)}
+#v-pgplanning .next:hover span{transform:translateX(8px)}
+
+#v-pgplanning footer{color:var(--label);border-top-color:var(--hair)}
+
+
+/* ==========================================================================
+   Extra pieces for this case study
+   ========================================================================== */
+
+/* two columns instead of three (Goal + My approach) */
+#v-pgplanning .gs-cols.gs-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* a picture under the text in a column: pictures line up along the bottom, whatever the text length */
+#v-pgplanning .gs-two>div{display:flex;flex-direction:column}
+#v-pgplanning .gs .gs-two p:last-of-type{margin-bottom:24px}
+#v-pgplanning .gs-two img{margin-top:auto}
+/* wide figures: full width, scroll sideways on small screens so labels stay readable */
+#v-pgplanning .gs-fig{overflow-x:auto;margin-top:var(--gap-block);border-radius:var(--radius)}
+#v-pgplanning .gs-fig img{min-width:760px;border-radius:var(--radius)}
+@media (max-width:860px){#v-pgplanning .gs-cols.gs-two{grid-template-columns:minmax(0,1fr)}}
+
+
+/* ==========================================================================
+   11. Smaller screens
+   ========================================================================== */
+
+/* tablets: one column */
+@media (max-width:860px){
+  #v-pgplanning{--text-col:0px;--img:270px;--stage-img:220px}
+  #v-pgplanning .gs-open{grid-template-columns:minmax(0,1fr)}
+  #v-pgplanning .gs-facts{display:grid;grid-template-columns:repeat(3,auto);gap:0 24px;border-top:1px solid var(--hair)}
+  #v-pgplanning .gs-facts>div{border-top:0}
+  #v-pgplanning .gs-split,
+  #v-pgplanning .gs-even,
+  #v-pgplanning .gs-even.gs-second,
+  #v-pgplanning .gs-cols{grid-template-columns:minmax(0,1fr)}
+  #v-pgplanning .gs-even{gap:32px}
+  #v-pgplanning .gs-split>header+.gs-text{padding-top:0}
+  #v-pgplanning .gs-u2{justify-self:start}
+}
+
+/* phones: pictures full width, text underneath */
+@media (max-width:620px){
+  #v-pgplanning .gs-facts{display:block;border-top:0}
+  #v-pgplanning .gs-facts>div{display:grid;grid-template-columns:90px minmax(0,1fr);align-items:baseline;padding:10px 0;border-top:1px solid var(--hair)}
+  #v-pgplanning .gs-find,
+  #v-pgplanning .gs-find:nth-child(even){grid-template-columns:minmax(0,1fr);gap:18px}
+  #v-pgplanning .gs-find:nth-child(even) img{order:0}
+  #v-pgplanning .gs-stages li{grid-template-columns:40px minmax(0,1fr);gap:18px 14px;align-items:start;padding:0 0 44px}
+  #v-pgplanning .gs-stages li::before{display:none}
+  #v-pgplanning .gs-stages img{grid-column:1/-1;grid-row:1}
+  #v-pgplanning .gs-n{width:40px;height:40px}
+  #v-pgplanning .gs-stages h3{padding-top:6px}
+  #v-pgplanning .gs-stages p{margin-top:8px}
+}
+
+/* ==========================================================================
+   12. Big pictures: opening image, key insight, next case study
+   ========================================================================== */
+
+#v-pgplanning .gs img.gs-cover{margin-top:clamp(36px,4.5vw,60px);aspect-ratio:21/9;object-fit:cover;border-radius:20px;box-shadow:0 40px 80px -40px rgba(0,0,0,.75)}
+
+/* the main insight, set large */
+#v-pgplanning .gs-key{max-width:880px;margin-top:clamp(56px,7vw,96px)}
+#v-pgplanning .gs-key h3{margin:16px 0 24px;font-size:var(--fs-h2);line-height:1.1;text-wrap:balance}
+#v-pgplanning .gs-key h3 em{color:var(--yellow)}
+#v-pgplanning .gs-key>p:last-child{max-width:66ch}
+
+/* numbers in Outcomes */
+#v-pgplanning .gs-stat b{display:block;margin-bottom:10px;font-weight:400;font-size:var(--fs-title);line-height:1;color:var(--yellow)}
+
+/* next case study: title left, arrow at the far right */
+#v-pgplanning .next{flex-wrap:nowrap;align-items:flex-end;justify-content:space-between}
+#v-pgplanning .next strong{text-wrap:balance}
+
+/* pictures rise gently as they scroll into view (browsers that support it; off for reduced motion) */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    @keyframes gs-rise{from{opacity:.25;transform:translateY(36px)}to{opacity:1;transform:none}}
+    #v-pgplanning .gs-stages img,#v-pgplanning .gs-find img,#v-pgplanning .gs-fig img,#v-pgplanning .gs-two img,#v-pgplanning .gs-uat img{animation:gs-rise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+  }
+}
+
+@media (max-width:620px){
+  #v-pgplanning .gs img.gs-cover{aspect-ratio:4/3;border-radius:16px}
+}
+
+
+/* ==========================================================================
+   Extra pieces for this case study
+   ========================================================================== */
+
+/* four columns (what people did, Impact numbers) */
+#v-pgplanning .gs-cols.gs-four{grid-template-columns:repeat(4,minmax(0,1fr))}
+#v-pgplanning .gs-four .gs-stat b{font-size:clamp(2.25rem,3.6vw,3.25rem);white-space:nowrap}
+#v-pgplanning .gs-second+.gs-cols{margin-top:clamp(20px,2.4vw,28px)}
+
+/* tables: hairlines only, like the rest of the page */
+#v-pgplanning .gs-table{width:100%;margin:26px 0;border-collapse:collapse;text-align:left;line-height:1.5}
+#v-pgplanning .gs-text>.gs-table:first-child{margin-top:0}
+#v-pgplanning .gs-text>.gs-table:last-child{margin-bottom:0}
+#v-pgplanning .gs-table th,
+#v-pgplanning .gs-table td{width:50%;padding:13px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+#v-pgplanning .gs-table tr>*:first-child{padding-right:24px}
+#v-pgplanning .gs-table thead th{padding-top:0;font:600 var(--fs-label)/1.5 var(--body);letter-spacing:var(--label-track);text-transform:uppercase;color:var(--yellow)}
+#v-pgplanning .gs-table tbody th{font-weight:600;color:var(--ivory)}
+#v-pgplanning .gs-why td:last-child{font-weight:600;color:var(--ivory)}
+
+/* the two rules behind the navigation */
+#v-pgplanning .gs-text strong{font-weight:600;color:var(--ivory)}
+
+/* participant quotes */
+#v-pgplanning .gs-quotes{display:grid;gap:22px;margin-bottom:26px}
+#v-pgplanning .gs-quotes blockquote{margin:0;padding-left:20px;border-left:2px solid var(--yellow)}
+#v-pgplanning .gs .gs-quotes p{font:italic 400 var(--fs-h3)/1.25 var(--display);color:var(--ivory)}
+#v-pgplanning .gs-quotes cite{display:block;margin-top:6px;font:600 var(--fs-caption)/1.5 var(--body);color:var(--label)}
+
+/* text under columns or a figure */
+#v-pgplanning .gs-cols+.gs-full,
+#v-pgplanning .gs-fig+.gs-full{margin-top:var(--gap-block)}
+/* second picture straight after a caption */
+#v-pgplanning .gs-cap+.gs-fig{margin-top:clamp(24px,3vw,36px)}
+
+@media (max-width:860px){#v-pgplanning .gs-cols.gs-four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){#v-pgplanning .gs-cols.gs-four{grid-template-columns:minmax(0,1fr)}}
+
+/* one click to see the rest of the cards */
+#v-pgplanning .gs-more{margin-top:18px}
+#v-pgplanning .gs-more summary{display:flex;align-items:center;gap:10px;width:max-content;min-height:44px;margin:0 auto;padding:8px 22px;border:1px solid var(--edge);border-radius:999px;font-weight:600;line-height:1.4;color:var(--ivory);cursor:pointer;list-style:none;transition:border-color .2s,color .2s}
+#v-pgplanning .gs-more summary::-webkit-details-marker{display:none}
+#v-pgplanning .gs-more summary::after{content:"";width:8px;height:8px;margin-top:-4px;border-right:2px solid var(--yellow);border-bottom:2px solid var(--yellow);transform:rotate(45deg)}
+#v-pgplanning .gs-more[open] summary::after{margin-top:4px;transform:rotate(225deg)}
+#v-pgplanning .gs-more summary:hover{border-color:var(--yellow);color:var(--yellow)}
+#v-pgplanning .gs-more summary:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
+#v-pgplanning .gs-more:not([open]) .gs-close-label,
+#v-pgplanning .gs-more[open] .gs-open-label{display:none}
+#v-pgplanning .gs-more .gs-fig{margin-top:18px}
+#v-pgplanning .gs-more+.gs-full{margin-top:var(--gap-block)}

@@ -1,0 +1,219 @@
+<!-- CASE STUDY: Redesigning how people navigate a government website (Prince George's County Planning Department, UMD client project)
+     Loaded into <main id="v-pgplanning"> in index.html. Images: assets/pgplanning/ (numbered in the order they appear)
+     Theme (same water background as the other case studies, yellow accent) and layout: css/case-studies/pgplanning.css
+     Layout pieces: gs-split = heading left, text right · gs-cols = three columns (gs-two = two, gs-four = four)
+     gs-fig = wide figure · gs-table = two-column table · gs-quotes = participant quotes -->
+<div class="gs">
+  <section class="gs-sec gs-hero"><div class="wrap">
+    <a class="back" href="#work">← All work</a>
+    <div class="gs-open">
+      <div>
+        <p class="gs-tags"><span>Civic tech</span> <span>UX research</span> <span>Information architecture</span></p>
+        <h1>Redesigning how people<br><em>navigate a government website</em></h1>
+        <p class="gs-lede">I turned a county planning website’s 111 nested menu items into 55 clear links, with no menus hidden inside other menus. I built the new navigation from watching people use the site and learning how they expected it to work.</p>
+      </div>
+      <dl class="gs-facts">
+        <div><dt>Role</dt><dd>Student UX Researcher</dd></div>
+        <div><dt>Duration</dt><dd>September – December 2026</dd></div>
+        <div><dt>Team</dt><dd>Observation / Resident Experience</dd></div>
+      </dl>
+    </div>
+  </div></section>
+
+  <section class="gs-sec"><div class="wrap">
+    <div class="gs-split">
+      <header><p class="gs-label">01 &nbsp;/&nbsp; The question</p><h2>Can residents find, understand and use it?</h2></header>
+      <div class="gs-text">
+        <p>pgplanning.org is the website of the Prince George’s County Planning Department. It serves two very different groups. Professionals, such as developers and land use attorneys, use it to submit and track applications. Residents use it to learn about zoning, follow projects near them and take part in public meetings.</p>
+        <p>Professionals often know the planning terms. Residents often don’t. The Planning Department wanted to know how well its site worked for them.</p>
+        <p>Our team focused on the experience itself: sitting beside people and watching what happened when they tried. We asked five people to complete eight everyday tasks, such as finding an event or applying for a zoning letter. Just under half of the tasks were completed without help, which showed us how much easier the site could become.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="gs-sec"><div class="wrap">
+    <div class="gs-split">
+      <header><p class="gs-label">02 &nbsp;/&nbsp; Mapping the site</p><h2>Finding the biggest opportunity</h2></header>
+      <div class="gs-text">
+        <p>I explored the entire site and recorded where everything was. It was full of useful content. The opportunity was in how it was arranged.</p>
+        <p>This pointed me to information architecture, so I proposed a card sort, where people group topics in the way that makes sense to them.</p>
+      </div>
+    </div>
+    <div class="gs-cols">
+      <div><h3>One topic, many places</h3><p>Zoning and permit links were spread across four menus.</p></div>
+      <div><h3>Ten tasks, one corner</h3><p>Ten resident tasks sat under About &gt; How Do I?.</p></div>
+      <div><h3>Publications, tucked away</h3><p>The department’s library of plans and studies was also under About.</p></div>
+    </div>
+  </div></section>
+
+  <section class="gs-sec"><div class="wrap">
+    <div class="gs-split">
+      <header><p class="gs-label">03 &nbsp;/&nbsp; Card sorting</p><h2>Letting people organize the website</h2></header>
+      <div class="gs-text">
+        <p>I wrote 45 cards based on what the site offers. Each had a plain-language title, a one-line description and a reason to be there.</p>
+        <table class="gs-table">
+          <thead><tr><th scope="col">Card</th><th scope="col">What I wanted to learn</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Go Prince George’s</th><td>Would people recognize a brand name as a transportation plan?</td></tr>
+            <tr><th scope="row">Watch a Planning Board meeting</th><td>Is this news, participation or something else?</td></tr>
+            <tr><th scope="row">Check permit status</th><td>Do people separate learning about a process from doing the task?</td></tr>
+          </tbody>
+        </table>
+        <p>I refined the set to 30, keeping the cards that tested duplicate links, hard-to-find tasks and planning terms.</p>
+      </div>
+    </div>
+    <div class="gs-fig" tabindex="0" role="region" aria-label="Twelve of the 30 cards, scrollable"><img loading="lazy" width="1200" height="608" src="assets/pgplanning/02-thirty-cards.svg" alt="Twelve of the 30 cards participants sorted, each with a plain title and a one-line description, such as Publications library, Apply for a zoning change and Go Prince George’s"></div>
+    <details class="gs-more">
+      <summary><span class="gs-open-label">See all 30 cards</span><span class="gs-close-label">Show fewer cards</span></summary>
+      <div class="gs-fig" tabindex="0" role="region" aria-label="The other 18 cards, scrollable"><img width="1200" height="898" src="assets/pgplanning/02-thirty-cards-more.svg" alt="The other 18 cards, including Sign up to speak at a Planning Board meeting, Register a community association and Economic growth and business development"></div>
+    </details>
+    <p class="gs-full">I ran the sort in all five sessions. Participants grouped the cards in FigJam, named their groups and explained their choices. They did this before seeing the website, so its menus couldn’t influence them.</p>
+  </div></section>
+
+  <section class="gs-sec"><div class="wrap">
+    <div class="gs-split">
+      <header><p class="gs-label">04 &nbsp;/&nbsp; Observation</p><h2>Seeing the site through people’s eyes</h2></header>
+      <div class="gs-text">
+        <p>Next, we watched the same people use the live site while they thought aloud. I helped write the tasks, each aimed at a part of the site we thought might be confusing.</p>
+        <table class="gs-table">
+          <thead><tr><th scope="col">Task</th><th scope="col">What happened</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Find the Development Review team</th><td>Two people reached the right page but doubted it</td></tr>
+            <tr><th scope="row">Find the transportation master plan</th><td>One person searched most of the menus before finding it</td></tr>
+            <tr><th scope="row">Find Publications</th><td>Three of five looked in the wrong place first</td></tr>
+            <tr><th scope="row">Find an event</th><td>All five went straight to Events</td></tr>
+            <tr><th scope="row">Find DARTS, the application tracker</th><td>Four of five found it</td></tr>
+            <tr><th scope="row">Define “easement”</th><td>Only two found the glossary</td></tr>
+            <tr><th scope="row">Find the easement application</th><td>One person found it by accident</td></tr>
+            <tr><th scope="row">Apply for a zoning certification letter</th><td>Nobody found it without help</td></tr>
+          </tbody>
+        </table>
+        <p>A plain label like “Events” worked right away. Jargon and deep menus did not.</p>
+      </div>
+    </div>
+    <div class="gs-split gs-second"><header><h3 class="gs-sub">What people did when they got stuck</h3></header><div class="gs-text"><p>Four moments from the sessions.</p></div></div>
+    <div class="gs-cols gs-four">
+      <div><h3>Guessed</h3><p>Looked for Publications in the Privacy Policy.</p></div>
+      <div><h3>Left</h3><p>Opened Instagram to find the transportation plan.</p></div>
+      <div><h3>Preferred to call</h3><p>Said they would just call the main number.</p></div>
+      <div><h3>Doubted themselves</h3><p>Asked, “[Am I] in the right place?”</p></div>
+    </div>
+    <div class="gs-split gs-second">
+      <header><h3 class="gs-sub">How it felt</h3></header>
+      <div class="gs-text">
+        <div class="gs-quotes">
+          <blockquote><p>“I think I’m so lost.”</p><cite>P01</cite></blockquote>
+          <blockquote><p>“It was a pretty good experience. I felt like it was mostly intuitive.”</p><cite>P05</cite></blockquote>
+        </div>
+        <p>The same site felt very different depending on what people already knew. That became the design challenge: make it work for newcomers too.</p>
+      </div>
+    </div>
+    <div class="gs-fig" tabindex="0" role="region" aria-label="Journey for the zoning certification letter, scrollable"><img loading="lazy" width="1200" height="600" src="assets/pgplanning/03-zoning-letter-journey.svg" alt="Six stages of finding the zoning certification letter: hopeful, confused, doubtful, frustrated, four people stopped while one found it after a hint, and mixed feelings at the end"></div>
+  </div></section>
+
+  <section class="gs-sec"><div class="wrap">
+    <div class="gs-split">
+      <header><p class="gs-label">05 &nbsp;/&nbsp; Affinity notes</p><h2>Turning recordings into evidence</h2></header>
+      <div class="gs-text">
+        <p>I reviewed the recordings and wrote most of the project’s affinity notes. Each one separates what someone said and did from what it meant, and its ID leads back to that moment in the session, so design decisions can be traced to something that really happened.</p>
+      </div>
+    </div>
+    <div class="gs-fig" tabindex="0" role="region" aria-label="Affinity note example, scrollable"><img loading="lazy" width="1200" height="600" src="assets/pgplanning/04-affinity-note.svg" alt="How one moment became a note. They said: This seems like some bulletin. They did: opened a zoning certification bulletin. It meant: they reached information about the letter, but not the form. The note, P03-42: found a bulletin about the zoning certification letter, but not the application."></div>
+    <div class="gs-key">
+      <p class="gs-label">Key insight</p>
+      <h3>The site follows the <em>department’s structure</em>, not the way people look for things.</h3>
+    </div>
+  </div></section>
+
+  <section class="gs-sec"><div class="wrap">
+    <div class="gs-split">
+      <header><p class="gs-label">06 &nbsp;/&nbsp; Card sort results</p><h2>Where people agreed, and where they didn’t</h2></header>
+      <div class="gs-text">
+        <p>I compared four of the five boards. The first participant described their groups as random, so I left that board out.</p>
+      </div>
+    </div>
+    <div class="gs-cols">
+      <div><h3>Focus Areas split up</h3><p>People spread the 11 cards from this menu across five to nine groups.</p></div>
+      <div><h3>Zoning belongs together</h3><p>All four kept the three zoning cards in one group.</p></div>
+      <div><h3>So do data and documents</h3><p>Three of four grouped Publications with population data. The site kept them in separate menus.</p></div>
+    </div>
+    <div class="gs-fig" tabindex="0" role="region" aria-label="Card sort agreement, scrollable"><img loading="lazy" width="1200" height="770" src="assets/pgplanning/06-card-sort-agreement.svg" alt="Which cards people grouped together. Zoning and Planning Board cards: 4 of 4. Data and documents, and permits: 3 of 4. Development and growth: 2 of 4."></div>
+  </div></section>
+
+  <section class="gs-sec"><div class="wrap">
+    <div class="gs-split">
+      <header><p class="gs-label">07 &nbsp;/&nbsp; From spreadsheet to navigation</p><h2>103 links, 103 decisions</h2></header>
+      <div class="gs-text">
+        <p>I listed the links in a spreadsheet, then decided where each one should go, what to call it and how to describe it.</p>
+        <table class="gs-table">
+          <thead><tr><th scope="col">Column</th><th scope="col">Example row</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Current label</th><td>Go Prince George’s</td></tr>
+            <tr><th scope="row">Current location</th><td>Focus Areas &gt; Transportation</td></tr>
+            <tr><th scope="row">New menu</th><td>Plans &amp; Projects</td></tr>
+            <tr><th scope="row">New label</th><td>Countywide Transportation Plan (Go Prince George’s)</td></tr>
+            <tr><th scope="row">Description</th><td>Walking, biking, and transit plan</td></tr>
+            <tr><th scope="row">Change</th><td>Renamed</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="gs-fig" tabindex="0" role="region" aria-label="Where 103 links moved, scrollable"><img loading="lazy" width="1200" height="745" src="assets/pgplanning/09-navigation-flow.svg" alt="How 103 links moved from the current menus to the proposed navigation. Zoning and permit links came from four menus into one, and the 37 Focus Areas links went to four more specific menus."></div>
+
+    <div class="gs-split gs-second">
+      <header><h3 class="gs-sub">How I made each decision</h3></header>
+      <div class="gs-text">
+        <p><strong>Card sorting shaped the menus.</strong> Topics people kept together stayed together.</p>
+        <p><strong>Observation shaped the labels and order.</strong> Anything people struggled to find got a clearer name or a higher spot.</p>
+      </div>
+    </div>
+
+    <div class="gs-split gs-second">
+      <header><h3 class="gs-sub">What changed, and why</h3></header>
+      <div class="gs-text">
+        <table class="gs-table gs-why">
+          <thead><tr><th scope="col">What I saw</th><th scope="col">What I decided</th></tr></thead>
+          <tbody>
+            <tr><td>Zoning and permit links sat in different menus</td><td>Brought them together in Zoning &amp; Permits</td></tr>
+            <tr><td>“Focus Areas” topics didn’t form one group</td><td>Gave its 37 links more specific homes</td></tr>
+            <tr><td>People looked for Publications under research, data or news</td><td>Moved it to the top of Data &amp; Resources</td></tr>
+            <tr><td>The zoning letter was the hardest task</td><td>Made it the first link in its menu</td></tr>
+            <tr><td>“Go Prince George’s” didn’t tell people it was the transportation plan</td><td>Led with what it is: Countywide Transportation Plan</td></tr>
+            <tr><td>Words like “easement” slowed people down</td><td>Added a plain description to every link</td></tr>
+            <tr><td>Some pages appeared in several places</td><td>Merged 12 duplicates</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="gs-sec"><div class="wrap">
+    <div class="gs-split">
+      <header><p class="gs-label">08 &nbsp;/&nbsp; The navigation</p><h2>Seven menus, one level, plain words</h2></header>
+      <div class="gs-text">
+        <p>This navigation became our main recommendation to the client. Here is the full menu, before and after.</p>
+      </div>
+    </div>
+    <div class="gs-fig" tabindex="0" role="region" aria-label="Navigation before, scrollable"><img loading="lazy" width="2400" height="1119" src="assets/pgplanning/10-navigation-before.svg" alt="The original navigation with every dropdown opened side by side, including nested menus"></div>
+    <p class="gs-cap">Before: every dropdown on the site, opened side by side.</p>
+    <div class="gs-fig" tabindex="0" role="region" aria-label="Proposed navigation, scrollable"><img loading="lazy" width="2400" height="1115" src="assets/pgplanning/11-navigation-after.svg" alt="The proposed navigation with seven menus: Data and Resources, Development, Plans and Projects, Zoning and Permits, Heritage and Environment, Your Community, and Events and News. Every link has a short description."></div>
+    <p class="gs-cap">After: the proposed navigation.</p>
+    <div class="gs-cols">
+      <div><h3>A description under every link</h3><p>People don’t need to know planning terms to choose the right page.</p></div>
+      <div><h3>No surprises</h3><p>Links that open another site are marked.</p></div>
+      <div><h3>Room for both audiences</h3><p>Everyday language helps residents, while official names like DARTS stay visible for professionals. Applications and tracking have their own menu, Development.</p></div>
+    </div>
+  </div></section>
+
+  <section class="gs-sec"><div class="wrap">
+    <div class="gs-split">
+      <header><p class="gs-label">09 &nbsp;/&nbsp; Reflection</p><h2>Watching teaches you what asking can’t</h2></header>
+      <div class="gs-text">
+        <p>Someone can call an experience good minutes after getting stuck in it. Sitting beside people taught me to notice what they don’t say: the pause, the wrong click, the second guess. Those small moments told me more than any answer to a question could.</p>
+        <p>Designing for a public service also raised the stakes for me. If a shopping site is confusing, you can go to another one. There is only one place to get answers about your own neighborhood. I came away seeing clear design as a form of access: it decides who gets to take part, and who gives up.</p>
+      </div>
+    </div>
+    <a class="next" href="#geospatial"><div><small>Next case study</small><strong>Improving a geospatial analytics platform</strong></div><span aria-hidden="true">→</span></a>
+  </div></section>
+</div>
+<footer><div class="wrap">Designed, developed, and authored by Sonakshi Jamadhiar.</div></footer>

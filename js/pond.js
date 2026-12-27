@@ -29,7 +29,7 @@
     var mx=small?14:clamp(W*.04,36,70),top=small?60:66,bot=small?40:46;
     var ext=bg?Math.max(500,H*.6):0;PC.x=W/2;PC.y=(top+H-bot+ext)/2;PC.a=W/2-mx;PC.b=(H-bot+ext-top)/2;
   }
-  function isCase(){var pg=document.body.getAttribute("data-page");return pg==="geospatial"||pg==="neuroimaging"}   // case studies: calm water, no koi
+  function isCase(){var pg=document.body.getAttribute("data-page");return pg==="geospatial"||pg==="neuroimaging"||pg==="pgplanning"}   // case studies: calm water, no koi
   function calmLevel(){var pg=document.body.getAttribute("data-page");return pg==="work"||isCase()?1:pg==="about"?2:0}
   function isBg(){var pg=document.body.getAttribute("data-page");return pg==="work"||pg==="about"||isCase()}
   function setZone(){
