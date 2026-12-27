@@ -50,7 +50,7 @@
     <div class="gs-split">
       <header><p class="gs-label">03 &nbsp;/&nbsp; Card sorting</p><h2>Letting people organize the website</h2></header>
       <div class="gs-text">
-        <p>I wrote 45 cards based on what the site offers. Each had a plain-language title, a one-line description and a reason to be there.</p>
+        <p>I wrote 45 cards based on what the site offers. Each had a simple title, a one-line description and a reason to be there.</p>
         <table class="gs-table">
           <thead><tr><th scope="col">Card</th><th scope="col">What I wanted to learn</th></tr></thead>
           <tbody>
@@ -62,11 +62,43 @@
         <p>I refined the set to 30, keeping the cards that tested duplicate links, hard-to-find tasks and planning terms.</p>
       </div>
     </div>
-    <div class="gs-fig" tabindex="0" role="region" aria-label="Twelve of the 30 cards, scrollable"><img loading="lazy" width="1200" height="608" src="assets/pgplanning/02-thirty-cards.svg" alt="Twelve of the 30 cards participants sorted, each with a plain title and a one-line description, such as Publications library, Apply for a zoning change and Go Prince George’s"></div>
-    <details class="gs-more">
-      <summary><span class="gs-open-label">See all 30 cards</span><span class="gs-close-label">Show fewer cards</span></summary>
-      <div class="gs-fig" tabindex="0" role="region" aria-label="The other 18 cards, scrollable"><img width="1200" height="898" src="assets/pgplanning/02-thirty-cards-more.svg" alt="The other 18 cards, including Sign up to speak at a Planning Board meeting, Register a community association and Economic growth and business development"></div>
-    </details>
+    <!-- the 30 cards: js/cards.js opens and closes them; the first row shows when closed -->
+    <div class="gs-cards" data-cards>
+      <p class="gs-cards-title">How would you group these?</p>
+      <ul id="pg-cards">
+        <li style="--i:0"><strong>Go Prince George’s</strong><span>Proposed county transportation plan covering walking, biking, and public transit</span></li>
+        <li style="--i:0"><strong>Watch a Planning Board meeting</strong><span>Watch live or recorded Planning Board meetings</span></li>
+        <li style="--i:0"><strong>Check M-NCPPC permit status</strong><span>Track the progress of a permit’s review by the Planning Department</span></li>
+        <li style="--i:0"><strong>Publications library</strong><span>Collection of planning reports, studies, plans, and other documents</span></li>
+        <li style="--i:0"><strong>Apply for a zoning change</strong><span>Request permission to change how land can be used</span></li>
+        <li style="--i:0"><strong>Request zoning information about a property</strong><span>Request information about a property’s zoning category and permitted uses</span></li>
+        <li style="--i:1"><strong>Track a development application (DARTS)</strong><span>Track application reviews and access development project documents</span></li>
+        <li style="--i:2"><strong>Population and demographic data</strong><span>Reports and statistics on population, housing, employment, and economic trends</span></li>
+        <li style="--i:3"><strong>Contact your community planner</strong><span>Find your area’s planner and their contact information</span></li>
+        <li style="--i:4"><strong>Placemaking projects</strong><span>Projects and resources that improve public spaces and bring communities together</span></li>
+        <li style="--i:5"><strong>Sign up to speak at a Planning Board meeting</strong><span>Register to share your views at a Planning Board meeting</span></li>
+        <li style="--i:6"><strong>Submit a public records request</strong><span>Request government records (Maryland MPIA)</span></li>
+        <li style="--i:7"><strong>Find a plan or project for your area</strong><span>Browse ongoing projects and active or completed plans by area</span></li>
+        <li style="--i:8"><strong>Register a community association</strong><span>Register your association to receive notices about new development projects</span></li>
+        <li style="--i:9"><strong>Understanding zoning and land use rules</strong><span>Information about zoning categories, land use policies, and application processes</span></li>
+        <li style="--i:10"><strong>Transit-oriented development</strong><span>Plans, maps, and information about development around transit stations</span></li>
+        <li style="--i:11"><strong>Sustainable Communities designation</strong><span>State designation helping communities qualify for neighborhood improvement funding</span></li>
+        <li style="--i:12"><strong>Economic growth and business development</strong><span>Information about business growth, economic opportunities, and county development strategies</span></li>
+        <li style="--i:13"><strong>Agriculture and urban farming</strong><span>Support for farms and food growing in the county</span></li>
+        <li style="--i:14"><strong>Public facilities planning</strong><span>Planning for schools, libraries, parks, and other public services</span></li>
+        <li style="--i:15"><strong>Woodland conservation requirements</strong><span>Rules and requirements for protecting trees and forests during development</span></li>
+        <li style="--i:16"><strong>African-American history and heritage grants</strong><span>Grants and resources for preserving African-American history and cultural heritage</span></li>
+        <li style="--i:17"><strong>Work permit for a historic property</strong><span>Application and requirements for making changes to historic properties</span></li>
+        <li style="--i:18"><strong>How development projects get reviewed and approved</strong><span>The development review process and improvements to it</span></li>
+        <li style="--i:19"><strong>Development pipeline</strong><span>Approved residential and commercial projects that have not yet been built</span></li>
+        <li style="--i:20"><strong>Pre-application neighborhood meeting</strong><span>Community meeting to discuss a proposed development before formal application</span></li>
+        <li style="--i:21"><strong>Mandatory referral review for public projects</strong><span>Review of public sector development projects by the Planning Board</span></li>
+        <li style="--i:22"><strong>M-NCPPC permit review process</strong><span>Review of building, grading, sign, and property use permits to ensure they follow zoning rules</span></li>
+        <li style="--i:23"><strong>Interactive data dashboards</strong><span>Visual dashboards for development and permits</span></li>
+        <li style="--i:24"><strong>Contact the department</strong><span>Staff directory and contact information</span></li>
+      </ul>
+      <div class="gs-cards-foot"><button type="button" aria-expanded="false" aria-controls="pg-cards" data-more="See all 30 cards" data-less="Show fewer cards"><span>See all 30 cards</span></button></div>
+    </div>
     <p class="gs-full">I ran the sort in all five sessions. Participants grouped the cards in FigJam, named their groups and explained their choices. They did this before seeing the website, so its menus couldn’t influence them.</p>
   </div></section>
 
@@ -88,10 +120,10 @@
             <tr><th scope="row">Apply for a zoning certification letter</th><td>Nobody found it without help</td></tr>
           </tbody>
         </table>
-        <p>A plain label like “Events” worked right away. Jargon and deep menus did not.</p>
+        <p>A simple label like “Events” worked right away. Jargon and deep menus did not.</p>
       </div>
     </div>
-    <div class="gs-split gs-second"><header><h3 class="gs-sub">What people did when they got stuck</h3></header><div class="gs-text"><p>Four moments from the sessions.</p></div></div>
+    <div class="gs-split gs-second"><header><h3 class="gs-sub">What people did when they got stuck</h3></header></div>
     <div class="gs-cols gs-four">
       <div><h3>Guessed</h3><p>Looked for Publications in the Privacy Policy.</p></div>
       <div><h3>Left</h3><p>Opened Instagram to find the transportation plan.</p></div>
@@ -158,7 +190,7 @@
         </table>
       </div>
     </div>
-    <div class="gs-fig" tabindex="0" role="region" aria-label="Where 103 links moved, scrollable"><img loading="lazy" width="1200" height="745" src="assets/pgplanning/09-navigation-flow.svg" alt="How 103 links moved from the current menus to the proposed navigation. Zoning and permit links came from four menus into one, and the 37 Focus Areas links went to four more specific menus."></div>
+    <div class="gs-fig" tabindex="0" role="region" aria-label="Where 103 links moved, scrollable"><img loading="lazy" width="1600" height="943" src="assets/pgplanning/09-navigation-flow.svg" alt="How 103 links moved from the current menus to the proposed navigation. Zoning and permit links came from four menus into one, and the 37 Focus Areas links went to four more specific menus."></div>
 
     <div class="gs-split gs-second">
       <header><h3 class="gs-sub">How I made each decision</h3></header>
@@ -179,7 +211,7 @@
             <tr><td>People looked for Publications under research, data or news</td><td>Moved it to the top of Data &amp; Resources</td></tr>
             <tr><td>The zoning letter was the hardest task</td><td>Made it the first link in its menu</td></tr>
             <tr><td>“Go Prince George’s” didn’t tell people it was the transportation plan</td><td>Led with what it is: Countywide Transportation Plan</td></tr>
-            <tr><td>Words like “easement” slowed people down</td><td>Added a plain description to every link</td></tr>
+            <tr><td>Words like “easement” slowed people down</td><td>Added a short description to every link</td></tr>
             <tr><td>Some pages appeared in several places</td><td>Merged 12 duplicates</td></tr>
           </tbody>
         </table>
@@ -189,14 +221,14 @@
 
   <section class="gs-sec"><div class="wrap">
     <div class="gs-split">
-      <header><p class="gs-label">08 &nbsp;/&nbsp; The navigation</p><h2>Seven menus, one level, plain words</h2></header>
+      <header><p class="gs-label">08 &nbsp;/&nbsp; The navigation</p><h2>Seven menus, one level, simple words</h2></header>
       <div class="gs-text">
         <p>This navigation became our main recommendation to the client. Here is the full menu, before and after.</p>
       </div>
     </div>
-    <div class="gs-fig" tabindex="0" role="region" aria-label="Navigation before, scrollable"><img loading="lazy" width="2400" height="1119" src="assets/pgplanning/10-navigation-before.svg" alt="The original navigation with every dropdown opened side by side, including nested menus"></div>
+    <div class="gs-fig" tabindex="0" role="region" aria-label="Navigation before, scrollable"><img loading="lazy" width="2560" height="1280" src="assets/pgplanning/10-navigation-before.svg" alt="The original navigation with every dropdown opened side by side, including nested menus"></div>
     <p class="gs-cap">Before: every dropdown on the site, opened side by side.</p>
-    <div class="gs-fig" tabindex="0" role="region" aria-label="Proposed navigation, scrollable"><img loading="lazy" width="2400" height="1115" src="assets/pgplanning/11-navigation-after.svg" alt="The proposed navigation with seven menus: Data and Resources, Development, Plans and Projects, Zoning and Permits, Heritage and Environment, Your Community, and Events and News. Every link has a short description."></div>
+    <div class="gs-fig" tabindex="0" role="region" aria-label="Proposed navigation, scrollable"><img loading="lazy" width="2576" height="1287" src="assets/pgplanning/11-navigation-after.svg" alt="The proposed navigation with seven menus: Data and Resources, Development, Plans and Projects, Zoning and Permits, Heritage and Environment, Your Community, and Events and News. Every link has a short description."></div>
     <p class="gs-cap">After: the proposed navigation.</p>
     <div class="gs-cols">
       <div><h3>A description under every link</h3><p>People don’t need to know planning terms to choose the right page.</p></div>
