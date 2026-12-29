@@ -530,7 +530,7 @@ intro=section.querySelector(".pond-intro:not([hidden])");if(!intro){Z={x0:0,y0:0
     return{cx:cx,cy:cy,r:r,len:small?70:112*U,w:(small?24:34)/r}}
   function populate(){
     koi=[];leaves=[];blooms=[];petals=[];foods=[];
-    var nK=small?4:6;for(var i=0;i<nK;i++){var p=randIn(80);koi.push(new Koi(p.x,p.y,rand(small?54:72,small?92:130),SKINS[i%SKINS.length]))}
+    var few=small||H<=500,nK=few?4:6;for(var i=0;i<nK;i++){var p=randIn(80);koi.push(new Koi(p.x,p.y,rand(few?54:72,few?(small?92:76):130),SKINS[i%SKINS.length]))}
     var pc=pisces(),A=new Koi(pc.cx+pc.r,pc.cy,pc.len,{base:"#f37a2e",fin:FIN_O,spots:["#fff4e6"],n:[1,1],long:true}),B=new Koi(pc.cx-pc.r,pc.cy,pc.len,{base:"#fffaf3",fin:FIN_W,spots:["#ec5a28"],n:[2,2],long:true});
     A.pair=B.pair=null;PAIR={cx:pc.cx,cy:pc.cy,r:pc.r,w:pc.w};A.pair={cx:pc.cx,cy:pc.cy,r:pc.r,w:pc.w,ph:0};B.pair={cx:pc.cx,cy:pc.cy,r:pc.r,w:pc.w,ph:Math.PI};koi.push(A,B);A.base=B.base=A.spd=B.spd=pc.r*pc.w;A.a=Math.PI/2;B.a=-Math.PI/2;   // swim at the circle's own speed, already facing along it
     [A,B].forEach(function(k){for(var q=0;q<k.n;q++){k.p[q].x=k.x-Math.cos(k.a)*q*k.seg;k.p[q].y=k.y-Math.sin(k.a)*q*k.seg}});
@@ -571,7 +571,8 @@ intro=section.querySelector(".pond-intro:not([hidden])");if(!intro){Z={x0:0,y0:0
   }
   function resize(){
     var r=section.getBoundingClientRect(),nw=Math.round(r.width),nh=Math.round(r.height);
-    if(!nw||!nh)return;var first=!W,sx=W?nw/W:1,sy=H?nh/H:1;W=nw;H=nh;small=W<861;U=clamp(Math.min(W/1300,H/800),.6,1.15);
+    if(!nw||!nh)return;var first=!W,sx=W?nw/W:1,sy=H?nh/H:1;W=nw;H=nh;var was=small;small=W<861&&!(W>H&&H<=500);if(!first&&was!==small&&!bg){first=true;foods=[];spray=[];rings=[];wake=[]}   // a phone turned sideways uses the wide layout
+    U=clamp(Math.min(W/1300,H/800),.6,1.15);
     DPR=Math.min(window.devicePixelRatio||1,2);GDPR=Math.min(window.devicePixelRatio||1,1.25);
     cv.width=W*DPR;cv.height=H*DPR;glc.width=Math.round(W*GDPR);glc.height=Math.round(H*GDPR);
     calm=calmLevel();bg=isBg();setGeom();setZone();if(calm){Z={x0:0,y0:0,x1:0,y1:0};}
@@ -602,7 +603,7 @@ intro=section.querySelector(".pond-intro:not([hidden])");if(!intro){Z={x0:0,y0:0
     deepShade(c); // last, so anything under the text (koi, leaves, stones, willow) is dimmed and the text keeps its contrast
   }
   function rr(c,x0,y0,x1,y1,r){c.beginPath();c.moveTo(x0+r,y0);c.arcTo(x1,y0,x1,y1,r);c.arcTo(x1,y1,x0,y1,r);c.arcTo(x0,y1,x0,y0,r);c.arcTo(x0,y0,x1,y0,r);c.closePath()}
-  function fadeLen(){return small?Math.max(200,H*.26):Math.max(280,W*.3)}
+  function fadeLen(){return small?(document.body.getAttribute("data-page")==="home"&&W<=480?Math.max(96,H*.14):Math.max(200,H*.26)):H<=500?170:Math.max(280,W*.3)}
   function deepShadeBg(c){ // full dimming over the text area, easing out over 230px around it
     var L=230,n=26,a=1-Math.pow(.15,1/n);c.save();c.fillStyle="rgba(6,42,42,"+a.toFixed(4)+")";
     for(var k=0;k<n;k++){var d=k*(L/n);rr(c,Z.x0-d,Z.y0-d,Z.x1+d,Z.y1+d,40+d*.6);c.fill()}c.restore()}

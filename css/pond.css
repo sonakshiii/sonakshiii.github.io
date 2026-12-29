@@ -14,7 +14,7 @@
 
 /* how the pond sits on each page */
 body[data-page="home"],body[data-page="contact"]{background:var(--night)}
-body[data-page="home"] .pond,body[data-page="contact"] .pond{touch-action:none}
+body[data-page="home"] .pond,body[data-page="contact"] .pond{touch-action:pinch-zoom}   /* dragging plays with the water; two fingers still zoom */
 body[data-page="work"],body[data-page="about"]{background:#0A3132}
 body[data-page="work"] .pond,body[data-page="about"] .pond{position:fixed;inset:0;height:100vh;height:100lvh;min-height:0;margin:0;z-index:0;cursor:default}
 /* still water shown when a browser can't draw the animated pond: dark, so the light text stays readable */
@@ -76,3 +76,42 @@ body[data-page="home"] .pond-hint{display:block}
   .pond-role{margin-bottom:14px}
   .btn{padding:10px 18px}
 }
+
+/* ---------- Home on phones ----------
+   The text sits lower and a little tighter, so there is open water above it for the koi. */
+.pond-tag .more{padding:11px 0}   /* easier to tap; doesn't move anything */
+@media (max-width:860px){
+  .pond-intro[data-for="home"]{bottom:88px}
+  .pond-hint{bottom:24px}
+}
+@media (max-width:480px){
+  body[data-page="home"] .pond{min-height:520px}
+  .pond-intro[data-for="home"] h1{margin-bottom:8px}
+  .pond-intro[data-for="home"] .pond-role{margin:6px 0 10px}
+  .pond-intro[data-for="home"] .pond-tag{font-size:1rem;line-height:1.5}
+  .pond-intro[data-for="home"] .cta{margin-top:18px;flex-wrap:nowrap}
+  .pond-intro[data-for="home"] .btn:not(.ghost){min-height:52px;font-size:1.0625rem}
+  .pond-intro[data-for="home"] .btn{white-space:nowrap}
+}
+@media (max-width:374px){
+  .pond-intro[data-for="home"]{left:26px;right:26px}
+  .pond-intro[data-for="home"] .btn:not(.ghost){padding:0 20px;gap:9px}
+  .pond-hint{padding:8px 13px;font-size:.78rem}
+}
+/* phone turned sideways: text on the left, pond on the right */
+@media (max-height:500px) and (orientation:landscape){
+  body[data-page="home"] .pond{min-height:330px}
+  .pond-intro[data-for="home"]{left:48px;right:auto;bottom:20px;width:min(430px,56vw)}
+  .pond-intro[data-for="home"] h1{font-size:2.5rem;line-height:1;margin-bottom:4px}
+  .pond-intro[data-for="home"] h1 em{display:inline}
+  .pond-intro[data-for="home"] .pond-role{margin:2px 0 8px}
+  .pond-intro[data-for="home"] .pond-tag{font-size:.98rem;line-height:1.45}
+  .pond-intro[data-for="home"] .cta{margin-top:14px}
+  .pond-intro[data-for="home"] .btn:not(.ghost){min-height:46px;font-size:1rem}
+  .pond-hint{left:auto;right:24px;bottom:18px;transform:none;padding:7px 14px;font-size:.78rem}
+}
+/* screen shorter than the pond: let a finger scroll the page */
+@media (max-height:519px){body[data-page="home"] .pond{touch-action:pan-y pinch-zoom}}
+@media (max-height:599px){body[data-page="contact"] .pond{touch-action:pan-y pinch-zoom}}
+@media (max-height:500px) and (min-height:330px) and (orientation:landscape){body[data-page="home"] .pond{touch-action:pinch-zoom}}
+@media (max-height:500px) and (max-width:759px) and (orientation:landscape){body[data-page="home"] .pond-hint{display:none}}   /* no room beside the buttons */

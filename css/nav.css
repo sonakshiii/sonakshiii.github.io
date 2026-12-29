@@ -19,7 +19,8 @@ body.over-pond .brand{color:#fff;text-shadow:0 1px 8px rgba(0,20,40,.7)}
 .nav nav a[aria-current]::after{transform:scaleX(1)}
 .nav a:focus-visible{outline-color:var(--coral)}
 
-@media (max-width:420px){
+.nav nav a::before{content:"";position:absolute;inset:-6px 0}   /* taller tap area for fingers, same look */
+@media (max-width:480px){
   .brand{font-size:1.3rem}
   .brand-last{display:none}
 }
