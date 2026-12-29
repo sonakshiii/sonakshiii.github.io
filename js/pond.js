@@ -21,12 +21,12 @@
 
   /* ---------- pond shape (rounded, slightly wobbly) ---------- */
   function edgeR(t){
-    var c=Math.abs(Math.cos(t))/PC.a,s=Math.abs(Math.sin(t))/PC.b,N=small?5.5:3.6;
+    var c=Math.abs(Math.cos(t))/PC.a,s=Math.abs(Math.sin(t))/PC.b,N=small||H<=500?8:4.6;
     return Math.pow(Math.pow(c,N)+Math.pow(s,N),-1/N)*(1+.03*Math.sin(3*t+1.3)+.022*Math.sin(5*t+.4)+.012*Math.sin(11*t+2));
   }
   function edgeGap(x,y){var dx=x-PC.x,dy=y-PC.y;return edgeR(Math.atan2(dy,dx))-Math.hypot(dx,dy)} // >0 inside
   function setGeom(){
-    var mx=small?14:clamp(W*.04,36,70),top=small?60:66,bot=small?40:46;
+    var low=H<=500,mx=small?4:low?14:clamp(W*.04,36,70),top=small?60:low?58:66,bot=small?14:low?8:46;   // phones: rim close to the screen edge, so the text stays on the water
     var ext=bg?Math.max(500,H*.6):0;PC.x=W/2;PC.y=(top+H-bot+ext)/2;PC.a=W/2-mx;PC.b=(H-bot+ext-top)/2;
   }
   function isCase(){var pg=document.body.getAttribute("data-page");return pg==="geospatial"||pg==="neuroimaging"||pg==="pgplanning"}   // case studies: calm water, no koi
