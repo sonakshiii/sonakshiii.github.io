@@ -32,6 +32,7 @@ body[data-kind="case-study"] .pond{display:none}      /* any <main class="view c
 .pond-intro[data-for="contact"] h1{line-height:.95;font-size:min(var(--fs-hero),calc((100vw - 64px) / 8.4))}   /* shrinks on phones so the second line fits */
 .pond-intro[data-for="contact"] h1 em{white-space:nowrap}   /* "What are you building?" always on one line */
 .pond-intro[data-for="contact"] .pond-tag{max-width:30em}
+.pond-intro[data-for="contact"] .pond-tag+.pond-tag{margin-top:.7em}
 
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
 .btn{display:inline-block;text-decoration:none;font:600 var(--fs-small) var(--body);padding:12px 22px;border-radius:999px;border:2px solid var(--cream);background:var(--cream);color:var(--deep);cursor:pointer;transition:transform .15s,background .15s}
@@ -135,3 +136,21 @@ body[data-page="home"] .pond-hint{display:block}
   .pond-intro[data-for="contact"] .cta{margin-top:14px;gap:8px;flex-wrap:nowrap}
   .pond-intro[data-for="contact"] .btn{padding:9px 15px;font-size:.92rem;white-space:nowrap}
 }
+
+/* ---------- Button sizes follow the screen ----------
+   Laptops and up: text and padding grow together. Phones: comfortable to tap, and Contact's buttons fill the row. */
+@media (min-width:601px) and (min-height:501px){
+  .pond-intro .btn{font-size:clamp(1rem,.8rem + .3vw,1.3rem);padding:.72em 1.4em}
+  .pond-intro[data-for="contact"] .cta{gap:clamp(10px,.9vw,16px);flex-wrap:nowrap}
+  .pond-intro .btn{white-space:nowrap;flex:none}
+  .pond-intro[data-for="home"] .btn:not(.ghost){font-size:clamp(1.06rem,.8rem + .4vw,1.5rem);min-height:3.1em;padding:0 1.65em}
+  .pond-intro[data-for="home"] .btn.ghost{font-size:clamp(1rem,.8rem + .28vw,1.25rem);padding:.75em 0}
+}
+@media (max-width:600px){
+  .pond-intro[data-for="contact"] .cta{display:grid;grid-template-columns:1fr 1fr;max-width:420px}
+  .pond-intro[data-for="contact"] .btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 12px;font-size:clamp(.95rem,4.1vw,1.08rem)}
+  .pond-intro[data-for="contact"] .btn:first-child{grid-column:1/-1}
+  .pond-intro[data-for="home"] .btn:not(.ghost){min-height:clamp(48px,13.4vw,56px);font-size:clamp(1rem,4.4vw,1.15rem)}
+  .pond-intro[data-for="home"] .btn.ghost{font-size:clamp(.95rem,4vw,1.05rem)}
+}
+
