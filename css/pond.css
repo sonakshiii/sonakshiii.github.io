@@ -85,7 +85,7 @@ body[data-page="home"] .pond-hint{display:block}
   .pond-hint{bottom:44px}
 }
 @media (max-width:480px){
-  body[data-page="home"] .pond{min-height:520px}
+  body[data-page="home"] .pond,body[data-page="contact"] .pond{min-height:520px}
   .pond-intro[data-for="home"] h1{margin-bottom:8px}
   .pond-intro[data-for="home"] .pond-role{margin:6px 0 10px}
   .pond-intro[data-for="home"] .pond-tag{font-size:1rem;line-height:1.5}
@@ -99,7 +99,7 @@ body[data-page="home"] .pond-hint{display:block}
 }
 /* phone turned sideways: text on the left, pond on the right */
 @media (max-height:500px) and (orientation:landscape){
-  body[data-page="home"] .pond{min-height:330px}
+  body[data-page="home"] .pond,body[data-page="contact"] .pond{min-height:330px}
   .pond-intro[data-for="home"]{left:64px;right:auto;bottom:40px;width:min(430px,56vw)}
   .pond-intro[data-for="home"] h1{font-size:2.5rem;line-height:1;margin-bottom:4px}
   .pond-intro[data-for="home"] h1 em{display:inline}
@@ -109,9 +109,29 @@ body[data-page="home"] .pond-hint{display:block}
   .pond-intro[data-for="home"] .btn:not(.ghost){min-height:46px;font-size:1rem}
 }
 /* screen shorter than the pond: let a finger scroll the page */
-@media (max-height:519px){body[data-page="home"] .pond{touch-action:pan-y pinch-zoom}}
-@media (max-height:599px){body[data-page="contact"] .pond{touch-action:pan-y pinch-zoom}}
-@media (max-height:500px) and (min-height:330px) and (orientation:landscape){body[data-page="home"] .pond{touch-action:pinch-zoom}}
+@media (max-height:599px) and (min-width:481px),(max-height:519px){body[data-page="home"] .pond,body[data-page="contact"] .pond{touch-action:pan-y pinch-zoom}}
+@media (max-height:500px) and (min-height:330px) and (orientation:landscape){body[data-page="home"] .pond,body[data-page="contact"] .pond{touch-action:pinch-zoom}}
 /* phones, upright or sideways: no koi note, and the text uses its space */
 @media (max-width:600px),(max-height:500px) and (orientation:landscape){body[data-page="home"] .pond-hint{display:none}}
 @media (max-width:600px){.pond-intro[data-for="home"]{bottom:60px}}
+
+/* ---------- Contact on phones: same idea as Home ---------- */
+@media (max-width:860px){.pond-intro[data-for="contact"]{left:40px;right:36px;bottom:102px}}
+@media (max-width:600px){
+  .pond-intro[data-for="contact"]{bottom:58px}
+  .pond-intro[data-for="contact"] h1{margin-bottom:10px}
+  .pond-intro[data-for="contact"] .pond-tag{font-size:1rem;line-height:1.5}
+  .pond-intro[data-for="contact"] .cta{margin-top:18px;gap:10px}
+}
+@media (max-width:374px){
+  .pond-intro[data-for="contact"]{left:32px;right:26px}
+  .pond-intro[data-for="contact"] .pond-tag{font-size:.95rem}
+}
+@media (max-height:500px) and (orientation:landscape){
+  .pond-intro[data-for="contact"]{left:64px;right:auto;bottom:40px;width:min(450px,60vw)}
+  .pond-intro[data-for="contact"] h1{font-size:2.1rem;line-height:1.05;margin-bottom:8px}
+  .pond-intro[data-for="contact"] h1 em{display:inline}
+  .pond-intro[data-for="contact"] .pond-tag{font-size:.95rem;line-height:1.45}
+  .pond-intro[data-for="contact"] .cta{margin-top:14px;gap:8px;flex-wrap:nowrap}
+  .pond-intro[data-for="contact"] .btn{padding:9px 15px;font-size:.92rem;white-space:nowrap}
+}
