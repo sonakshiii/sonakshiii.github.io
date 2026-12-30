@@ -92,7 +92,6 @@ body[data-page="home"] .pond-hint{display:block}
   .pond-intro[data-for="home"] .cta{margin-top:18px;flex-wrap:nowrap}
   .pond-intro[data-for="home"] .btn:not(.ghost){min-height:52px;font-size:1.0625rem}
   .pond-intro[data-for="home"] .btn{white-space:nowrap}
-  .pond-hint{padding:6px 13px;font-size:.76rem}
 }
 @media (max-width:374px){
   .pond-intro[data-for="home"]{left:32px;right:26px}
@@ -108,12 +107,11 @@ body[data-page="home"] .pond-hint{display:block}
   .pond-intro[data-for="home"] .pond-tag{font-size:.98rem;line-height:1.45}
   .pond-intro[data-for="home"] .cta{margin-top:14px}
   .pond-intro[data-for="home"] .btn:not(.ghost){min-height:46px;font-size:1rem}
-  .pond-hint{left:auto;right:64px;bottom:44px;transform:none;padding:7px 14px;font-size:.78rem}
 }
 /* screen shorter than the pond: let a finger scroll the page */
 @media (max-height:519px){body[data-page="home"] .pond{touch-action:pan-y pinch-zoom}}
 @media (max-height:599px){body[data-page="contact"] .pond{touch-action:pan-y pinch-zoom}}
 @media (max-height:500px) and (min-height:330px) and (orientation:landscape){body[data-page="home"] .pond{touch-action:pinch-zoom}}
-@media (max-height:500px) and (max-width:759px) and (orientation:landscape){body[data-page="home"] .pond-hint{display:none}}   /* no room beside the buttons */
-@media (max-width:374px){.pond-hint{padding:2px 0;font-size:.74rem;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}}   /* narrow phones: just the words, clear of the rocks */
-@media (max-width:340px){.pond-hint{font-size:.7rem}}
+/* phones, upright or sideways: no koi note, and the text uses its space */
+@media (max-width:600px),(max-height:500px) and (orientation:landscape){body[data-page="home"] .pond-hint{display:none}}
+@media (max-width:600px){.pond-intro[data-for="home"]{bottom:60px}}
