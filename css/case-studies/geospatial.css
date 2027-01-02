@@ -1,5 +1,5 @@
 /* CASE STUDY THEME: drone-mapping UX research & UAT (case-studies/geospatial.html)
-   Same calm deep water, ivory type and koi-peach accents as Work + About.
+   Same calm deep water, and ivory type as Work + About; the accent is amethyst.
    Everything here starts with #v-geospatial or [data-page="geospatial"], so it can't affect any other page.
    Sizes come from the type scale in css/base.css (--fs-*); colours and spacing from the variables below. */
 
@@ -22,21 +22,21 @@ body[data-page="geospatial"] .pond::after{content:"";position:absolute;inset:0;z
    ========================================================================== */
 
 #v-geospatial{
-  /* colours (same as Work + About) */
-  --ivory:#F6EEDF; --ivory-2:#D9E4DF; --peach:#FFC2A0; --label:#CADCD5;
+  /* colours: water and ivory match the other pages; amethyst comes from the stone in the pictures */
+  --ivory:#F6EEDF; --ivory-2:#D9E4DF; --accent:#C9ADFF; --label:#CADCD5;
   --hair:rgba(246,238,223,.16);        /* dividing lines */
   --edge:rgba(246,238,223,.22);        /* card outline */
   --deep:#082B2B;                      /* fill behind the step numbers */
   /* shapes + sizes */
   --radius:14px;
-  --img:460px;                         /* width of the finding pictures beside text */
-  --stage-img:360px;                   /* width of the seven workflow pictures */
   --col:clamp(28px,5vw,72px);          /* gap between left and right columns */
   /* vertical rhythm */
   --gap-section:clamp(36px,5vw,64px);  /* above and below each section line */
   --gap-block:clamp(32px,4vw,48px);    /* between blocks inside a section */
   --gap-part:clamp(40px,5vw,64px);     /* before a second part of a section */
-  --text-col:calc((100% - var(--col))/2.35 + var(--col));  /* where the right-hand text column starts */
+  --grid:minmax(0,1fr) minmax(0,1.35fr);  /* the one grid every section uses: narrow left, wide right */
+  --grid-flip:minmax(0,1.35fr) minmax(0,1fr);
+  --text-col:calc((100% - var(--col))/2.35 + var(--col));  /* where the right-hand column starts */
   position:relative;z-index:1;background:none;color:var(--ivory-2);
 }
 
@@ -47,7 +47,8 @@ body[data-page="geospatial"] .pond::after{content:"";position:absolute;inset:0;z
 #v-geospatial .gs img{display:block;width:100%;height:auto;border-radius:var(--radius)}
 
 #v-geospatial a:focus-visible,
-#v-geospatial .gs-uat:focus-visible{outline:3px solid var(--peach);outline-offset:4px}
+#v-geospatial .gs-pick button:focus-visible,
+#v-geospatial .gs-uat:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 
 
 /* ==========================================================================
@@ -55,7 +56,7 @@ body[data-page="geospatial"] .pond::after{content:"";position:absolute;inset:0;z
    ========================================================================== */
 
 #v-geospatial h1{font-size:var(--fs-title);line-height:1;color:var(--ivory)}
-#v-geospatial h1 em{font-style:italic;color:var(--peach)}
+#v-geospatial h1 em{font-style:italic;color:var(--accent)}
 #v-geospatial h2{margin-top:14px;font-size:var(--fs-h2);line-height:1.06;color:var(--ivory)}
 #v-geospatial h3{font-size:var(--fs-h4);line-height:1.15;color:var(--ivory)}
 #v-geospatial .gs-sub{font-size:var(--fs-h3)}
@@ -79,26 +80,29 @@ body[data-page="geospatial"] .pond::after{content:"";position:absolute;inset:0;z
 #v-geospatial .gs-sec:last-child{padding-bottom:clamp(48px,6vw,72px)}
 
 /* heading left, text right */
-#v-geospatial .gs-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:20px var(--col);align-items:start}
+#v-geospatial .gs-split{display:grid;grid-template-columns:var(--grid);gap:20px var(--col);align-items:start}
 #v-geospatial .gs-text{max-width:66ch}
 #v-geospatial .gs-split>header+.gs-text{padding-top:32px}             /* first line of text sits level with the heading */
 #v-geospatial .gs-second{margin-top:var(--gap-part)}
 #v-geospatial .gs-second>header+.gs-text{padding-top:2px}
 
-/* text left, picture or card right, centred on each other */
-#v-geospatial .gs-even{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
+/* text left, picture or card right */
 #v-geospatial .gs-even h2,
 #v-geospatial .gs-even .gs-sub{margin-bottom:20px}
-/* text beside the priority matrix: the matrix keeps its own width and the text takes the rest */
-#v-geospatial .gs-even.gs-second{grid-template-columns:minmax(0,1fr) minmax(0,420px)}
+
+/* text beside the priority matrix: the matrix takes the narrow side */
+#v-geospatial .gs-even.gs-second{grid-template-columns:var(--grid-flip)}
 
 /* a paragraph that runs the full width under a heading-left / text-right row */
 #v-geospatial .gs-full{max-width:66ch;margin-top:1.1em;margin-left:var(--text-col)}
 
-/* three columns, each topped with a peach line */
+/* three columns, each topped with an accent line */
 #v-geospatial .gs-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(24px,3.5vw,48px);margin-top:var(--gap-block)}
-#v-geospatial .gs-cols>div{padding-top:20px;border-top:1px solid var(--peach)}
+#v-geospatial .gs-cols>div{padding-top:20px;border-top:1px solid var(--accent)}
 #v-geospatial .gs-cols h3{margin-bottom:12px}
+
+/* the insight that closes Workflow research: a last row under all three columns, because it sums them up */
+#v-geospatial .gs p.gs-insight{margin-top:var(--gap-block);font:400 clamp(1.125rem,1rem + .28vw,1.25rem)/1.6 var(--body);color:var(--ivory);text-wrap:balance}
 
 /* captions under pictures and cards */
 #v-geospatial .gs p.gs-cap{margin-top:14px;font-size:var(--fs-caption);color:var(--label)}
@@ -111,19 +115,21 @@ body[data-page="geospatial"] .pond::after{content:"";position:absolute;inset:0;z
 #v-geospatial .gs-hero{padding-top:clamp(100px,9vw,128px)}
 
 /* plain text link, same style as "Read the case study" on Work */
-#v-geospatial .back{padding:8px 0;border:0;border-radius:4px;background:none;color:var(--peach)}
+#v-geospatial .back{padding:8px 0;border:0;border-radius:4px;background:none;color:var(--accent)}
 #v-geospatial .back:hover{background:none;text-decoration:underline;text-underline-offset:5px}
 
 #v-geospatial .gs .gs-tags{display:flex;flex-wrap:wrap;gap:4px 0;margin:clamp(20px,3vw,32px) 0 16px}
-#v-geospatial .gs-tags span:not(:last-child)::after{content:"·";margin:0 .7em;color:var(--peach)}
+#v-geospatial .gs-tags span:not(:last-child)::after{content:"·";margin:0 .7em;color:var(--accent)}
 
 #v-geospatial .gs-open{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:32px clamp(40px,8vw,120px);align-items:end}
 #v-geospatial .gs .gs-lede{max-width:36em;margin-top:clamp(20px,2.2vw,28px);font-size:var(--fs-lead);line-height:1.6}
 
+#v-geospatial .gs-lede strong{font-weight:500;color:var(--accent)}      /* the result, picked out in the accent colour */
+
 #v-geospatial .gs-facts{margin:0}
 #v-geospatial .gs-facts>div{padding:14px 0;border-top:1px solid var(--hair)}
 #v-geospatial .gs-facts>div:last-child{padding-bottom:4px}
-#v-geospatial .gs-facts dt{font-size:var(--fs-caption);line-height:1.5;color:var(--peach)}
+#v-geospatial .gs-facts dt{font-size:var(--fs-caption);line-height:1.5;color:var(--accent)}
 #v-geospatial .gs-facts dd{margin:0;font-weight:600;line-height:1.5;color:var(--ivory)}
 
 
@@ -132,24 +138,12 @@ body[data-page="geospatial"] .pond::after{content:"";position:absolute;inset:0;z
    ========================================================================== */
 
 /* the interview questions: the question is the big part */
-#v-geospatial .gs-asks h3{margin-bottom:12px;font:600 var(--fs-small)/1.4 var(--body);letter-spacing:0;color:var(--peach)}
-#v-geospatial .gs-asks p{font:italic 400 var(--fs-h4)/1.3 var(--display);color:var(--ivory)}
-
-/* same-size pictures down one numbered line, description beside each */
-#v-geospatial .gs-stages{list-style:none;margin:clamp(28px,3vw,40px) 0 0;padding:0}
-#v-geospatial .gs-stages li{position:relative;display:grid;grid-template-columns:46px minmax(0,var(--stage-img)) minmax(0,1fr);gap:0 clamp(24px,3.4vw,44px);align-items:center;padding:clamp(14px,1.6vw,20px) 0}
-#v-geospatial .gs-stages li::before{content:"";position:absolute;left:22.5px;top:0;bottom:0;width:1px;background:rgba(255,194,160,.5)}
-#v-geospatial .gs-stages li:first-child::before{top:50%}
-#v-geospatial .gs-stages li:last-child::before{bottom:50%}
-#v-geospatial .gs-n{position:relative;display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--peach);border-radius:50%;background:var(--deep);font:400 var(--fs-h4)/1 var(--display);color:var(--peach)}
-#v-geospatial .gs-stages h3{font-size:var(--fs-h3)}
-#v-geospatial .gs-stages p{margin-top:12px}
-/* "In the platform" / "Moved to other tools" under each step title */
-#v-geospatial .gs .gs-stages .gs-kind{margin:8px 0 10px}
-#v-geospatial .gs .gs-stages .gs-out{color:var(--peach)}
+#v-geospatial .gs-asks-title{margin-top:var(--gap-part)}
+#v-geospatial .gs-asks-title+.gs-asks{margin-top:clamp(20px,2vw,28px)}
+#v-geospatial .gs-asks h3{margin-bottom:12px;font:600 var(--fs-label)/1.5 var(--body);letter-spacing:var(--label-track);text-transform:uppercase;color:var(--accent)}
+#v-geospatial .gs-asks p{font:400 clamp(1.125rem,1rem + .28vw,1.25rem)/1.5 var(--body);color:var(--ivory);text-wrap:pretty}
 
 /* pictures beside text share one shape and shadow */
-#v-geospatial .gs-stages img,
 #v-geospatial .gs-find img{aspect-ratio:776/536;object-fit:cover;box-shadow:0 30px 60px -36px rgba(0,0,0,.65)}
 
 
@@ -158,27 +152,21 @@ body[data-page="geospatial"] .pond::after{content:"";position:absolute;inset:0;z
    ========================================================================== */
 
 #v-geospatial .gs-finds{display:grid;gap:var(--gap-block);margin-top:var(--gap-block)}
-#v-geospatial .gs-find{display:grid;grid-template-columns:minmax(0,var(--img)) minmax(0,1fr);gap:var(--col);align-items:center}
-#v-geospatial .gs-find:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,var(--img))}
+#v-geospatial .gs-find{display:grid;grid-template-columns:var(--grid);gap:var(--col);align-items:center}
+#v-geospatial .gs-find:nth-child(even){grid-template-columns:var(--grid-flip)}
 #v-geospatial .gs-find:nth-child(even) img{order:2}
 
-/* the last finding has no picture, so it sits below a line instead */
-#v-geospatial .gs-last{margin-top:clamp(36px,4.5vw,56px);padding-top:24px;border-top:1px solid var(--hair)}
-
 /* title, then category ("Processing · Bug"), then what happened */
-#v-geospatial .gs-find h3,
-#v-geospatial .gs-last h3{margin-bottom:8px;font-size:var(--fs-h3)}
+#v-geospatial .gs-find h3{margin-bottom:8px;font-size:var(--fs-h3)}
 #v-geospatial .gs .gs-kind{margin:0 0 12px}
 #v-geospatial .gs .gs-kind+p{margin-top:0}
 /* status beside the category: Shipped (filled) or Planned (outline) */
-#v-geospatial .gs-status{display:inline-block;margin-left:8px;padding:2px 10px;border:1px solid var(--peach);border-radius:999px;background:var(--peach);color:#082B2B}
-#v-geospatial .gs-status.gs-planned{background:none;color:var(--peach)}
+#v-geospatial .gs-status{display:inline-block;margin-left:8px;padding:2px 10px;border:1px solid var(--accent);border-radius:999px;background:var(--accent);color:#082B2B}
+#v-geospatial .gs-status.gs-planned{background:none;color:var(--accent)}
 
 /* "Opportunity" and the text under it */
-#v-geospatial .gs-find .gs-tag,
-#v-geospatial .gs-last .gs-tag{margin-top:22px;padding-top:20px;border-top:1px solid var(--hair);color:var(--peach)}
-#v-geospatial .gs-find .gs-tag+p,
-#v-geospatial .gs-last .gs-tag+p{margin-top:6px;color:var(--ivory)}
+#v-geospatial .gs-find .gs-tag{margin-top:22px;padding-top:20px;border-top:1px solid var(--hair);color:var(--accent)}
+#v-geospatial .gs-find .gs-tag+p{margin-top:6px;color:var(--ivory)}
 
 
 /* ==========================================================================
@@ -186,11 +174,11 @@ body[data-page="geospatial"] .pond::after{content:"";position:absolute;inset:0;z
    ========================================================================== */
 
 #v-geospatial .gs-story{padding:clamp(24px,3vw,38px);border:1px solid var(--edge);border-radius:var(--radius);background:rgba(5,32,31,.5)}
-#v-geospatial .gs-story .gs-tag{color:var(--peach)}
+#v-geospatial .gs-story .gs-tag{color:var(--accent)}
 #v-geospatial .gs-story .gs-story-text{margin:12px 0 26px;font:400 var(--fs-h4)/1.3 var(--display);color:var(--ivory)}
 #v-geospatial .gs-story ul{margin:12px 0 0;padding-left:1.15em}
 #v-geospatial .gs-story li+li{margin-top:.5em}
-#v-geospatial .gs-story li::marker{color:var(--peach)}
+#v-geospatial .gs-story li::marker{color:var(--accent)}
 
 
 /* ==========================================================================
@@ -201,8 +189,6 @@ body[data-page="geospatial"] .pond::after{content:"";position:absolute;inset:0;z
 #v-geospatial .gs-uat img{border-radius:0}
 #v-geospatial .gs-u1{margin-top:var(--gap-block)}
 #v-geospatial .gs-u1 img{min-width:1000px}
-#v-geospatial .gs-u2{justify-self:end;width:100%;max-width:420px}
-#v-geospatial .gs-u2 img{min-width:400px}
 
 
 /* ==========================================================================
@@ -215,8 +201,8 @@ body[data-page="geospatial"] .pond::after{content:"";position:absolute;inset:0;z
 #v-geospatial .next{justify-content:flex-start;align-items:flex-end;gap:clamp(14px,1.6vw,22px);margin-top:var(--gap-part);padding:clamp(28px,3vw,40px) 0 0;border-top:1px solid var(--hair);border-radius:0;background:none;color:var(--ivory)}
 #v-geospatial .next small{display:block;margin-bottom:10px}
 #v-geospatial .next strong{line-height:1.12;transition:color .2s}
-#v-geospatial .next span{flex:none;font:400 var(--fs-h2)/1.12 var(--display);color:var(--peach);transition:transform .25s ease}
-#v-geospatial .next:hover strong{color:var(--peach)}
+#v-geospatial .next span{flex:none;font:400 var(--fs-h2)/1.12 var(--display);color:var(--accent);transition:transform .25s ease}
+#v-geospatial .next:hover strong{color:var(--accent)}
 #v-geospatial .next:hover span{transform:translateX(8px)}
 
 #v-geospatial footer{color:var(--label);border-top-color:var(--hair)}
@@ -228,61 +214,81 @@ body[data-page="geospatial"] .pond::after{content:"";position:absolute;inset:0;z
 
 /* tablets: one column */
 @media (max-width:860px){
-  #v-geospatial{--text-col:0px;--img:270px;--stage-img:220px}
+  #v-geospatial{--text-col:0px;--grid:minmax(0,1fr);--grid-flip:minmax(0,1fr)}
   #v-geospatial .gs-open{grid-template-columns:minmax(0,1fr)}
   #v-geospatial .gs-facts{display:grid;grid-template-columns:repeat(3,auto);gap:0 24px;border-top:1px solid var(--hair)}
   #v-geospatial .gs-facts>div{border-top:0}
-  #v-geospatial .gs-split,
-  #v-geospatial .gs-even,
-  #v-geospatial .gs-even.gs-second,
   #v-geospatial .gs-cols{grid-template-columns:minmax(0,1fr)}
   #v-geospatial .gs-even{gap:32px}
+  #v-geospatial .gs-find{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px}
+  #v-geospatial .gs-find:nth-child(even){grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+  #v-geospatial .gs-u2{max-width:460px}
   #v-geospatial .gs-split>header+.gs-text{padding-top:0}
-  #v-geospatial .gs-u2{justify-self:start}
 }
 
-/* phones: pictures full width, text underneath */
+/* phones */
 @media (max-width:620px){
+  #v-geospatial .gs-finds{gap:56px}
+  #v-geospatial .gs-find,
+  #v-geospatial .gs-find:nth-child(even){grid-template-columns:minmax(0,1fr);gap:22px}
+  #v-geospatial .gs-find:nth-child(even) img{order:0}
   #v-geospatial .gs-facts{display:block;border-top:0}
   #v-geospatial .gs-facts>div{display:grid;grid-template-columns:90px minmax(0,1fr);align-items:baseline;padding:10px 0;border-top:1px solid var(--hair)}
-  #v-geospatial .gs-find,
-  #v-geospatial .gs-find:nth-child(even){grid-template-columns:minmax(0,1fr);gap:18px}
-  #v-geospatial .gs-find:nth-child(even) img{order:0}
-  #v-geospatial .gs-stages li{grid-template-columns:40px minmax(0,1fr);gap:18px 14px;align-items:start;padding:0 0 44px}
-  #v-geospatial .gs-stages li::before{display:none}
-  #v-geospatial .gs-stages img{grid-column:1/-1;grid-row:1}
-  #v-geospatial .gs-n{width:40px;height:40px}
-  #v-geospatial .gs-stages h3{padding-top:6px}
-  #v-geospatial .gs-stages p{margin-top:8px}
 }
 
 /* ==========================================================================
-   12. Big pictures: opening image, key insight, next case study
+   12. Next case study: title left, arrow at the far right
    ========================================================================== */
 
-#v-geospatial .gs img.gs-cover{margin-top:clamp(36px,4.5vw,60px);aspect-ratio:21/9;object-fit:cover;border-radius:20px;box-shadow:0 40px 80px -40px rgba(0,0,0,.75)}
-
-/* the main insight, set large */
-#v-geospatial .gs-key{max-width:880px;margin-top:clamp(56px,7vw,96px)}
-#v-geospatial .gs-key h3{margin:16px 0 24px;font-size:var(--fs-h2);line-height:1.1;text-wrap:balance}
-#v-geospatial .gs-key h3 em{color:var(--peach)}
-#v-geospatial .gs-key>p:last-child{max-width:66ch}
-
-/* numbers in Outcomes */
-#v-geospatial .gs-stat b{display:block;margin-bottom:10px;font-weight:400;font-size:var(--fs-title);line-height:1;color:var(--peach)}
-
-/* next case study: title left, arrow at the far right */
 #v-geospatial .next{flex-wrap:nowrap;align-items:flex-end;justify-content:space-between}
 #v-geospatial .next strong{text-wrap:balance}
 
-/* pictures rise gently as they scroll into view (browsers that support it; off for reduced motion) */
-@media (prefers-reduced-motion:no-preference){
-  @supports (animation-timeline:view()){
-    @keyframes gs-rise{from{opacity:.25;transform:translateY(36px)}to{opacity:1;transform:none}}
-    #v-geospatial .gs-stages img,#v-geospatial .gs-find img,#v-geospatial .gs-fig img,#v-geospatial .gs-two img,#v-geospatial .gs-uat img{animation:gs-rise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
-  }
+/* ==========================================================================
+   13. The seven steps: names on the left, picture and description on the right.
+       The seven rows add up to the height of the picture, so both sides line up.
+       The open step has class "on" (js/steps.js). On phones each step opens under its name.
+   ========================================================================== */
+#v-geospatial .gs-pick{position:relative;container-type:inline-size;list-style:none;margin:var(--gap-block) 0 0;padding:0 0 124px}  /* bottom: room for the longest description */
+@media (max-width:1020px){#v-geospatial .gs-pick{padding-bottom:152px}}
+#v-geospatial .gs-pick li{--right:calc((100cqw - var(--col))*.574468);--pic:calc(var(--right)*536/776)}
+
+/* the names. Open step: purple. The rest are quieter and brighten on hover */
+#v-geospatial .gs-pick h3{width:calc((100cqw - var(--col))*.425532);margin:0;font-size:var(--fs-h4);line-height:1.2}
+#v-geospatial .gs-pick h3 button{display:flex;align-items:center;gap:18px;width:100%;height:calc(var(--pic)/7);padding:0;border:0;border-top:1px solid var(--hair);background:none;color:var(--ivory-2);font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer;transition:color .2s}
+#v-geospatial .gs-pick li:last-child h3 button{border-bottom:1px solid var(--hair)}
+#v-geospatial .gs-pick .gs-n{flex:0 0 .6em;color:var(--label)}
+#v-geospatial .gs-pick .on h3 button,
+#v-geospatial .gs-pick .on .gs-n{color:var(--accent)}
+
+/* picture + description. The new picture fades in on top of the old one, so there is no flash between them */
+#v-geospatial .gs-pane{position:absolute;top:0;right:0;width:var(--right);visibility:hidden;transition:visibility 0s .3s}
+#v-geospatial .on .gs-pane{z-index:1;visibility:visible;transition:none}
+#v-geospatial .gs-pic{position:relative}
+#v-geospatial .gs-pic img{aspect-ratio:776/536;object-fit:cover;opacity:0;transition:opacity 0s .3s}
+#v-geospatial .on .gs-pic img{opacity:1;transition:opacity .3s}
+#v-geospatial .gs-pane p{max-width:66ch;margin-top:20px}
+#v-geospatial .gs-pick li:not(.on) .gs-pane p,
+#v-geospatial .gs-pick li:not(.on) .gs-arrows{visibility:hidden}
+
+/* both arrows together in the corner of the picture, always in the same place */
+#v-geospatial .gs-arrows{position:absolute;right:14px;bottom:14px;display:flex;gap:8px}
+#v-geospatial .gs-arrows button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid rgba(246,238,223,.3);border-radius:50%;background:rgba(6,30,30,.82);color:var(--ivory);font:400 1.1rem/1 var(--body);cursor:pointer;transition:background .15s,color .15s}
+#v-geospatial .gs-arrows button:active{background:var(--accent);color:#082B2B}
+@media (hover:hover){                                                  /* mouse only: on touch screens hover gets stuck */
+  #v-geospatial .gs-pick li:not(.on) h3 button:hover{color:var(--ivory)}
+  #v-geospatial .gs-pick li:not(.on) h3 button:hover .gs-n{color:var(--accent)}
+  #v-geospatial .gs-arrows button:hover{background:var(--accent);color:#082B2B}
 }
 
-@media (max-width:620px){
-  #v-geospatial .gs img.gs-cover{aspect-ratio:4/3;border-radius:16px}
+@media (max-width:860px){
+  #v-geospatial .gs-pick{container-type:normal;padding-bottom:0}
+  #v-geospatial .gs-pick h3{width:auto}
+  #v-geospatial .gs-pick h3 button{height:auto;min-height:56px;padding:14px 0}
+  #v-geospatial .gs-pick h3 button::after{content:"+";content:"+" / "";margin-left:auto;color:var(--label);font:400 1.25rem/1 var(--body)}
+  #v-geospatial .gs-pick .on h3 button::after{content:"\2212";content:"\2212" / "";color:var(--accent)}
+  #v-geospatial .gs-pane{display:none;position:static;width:auto;max-width:560px}
+  #v-geospatial .on .gs-pane{display:block;padding-bottom:28px}
+  #v-geospatial .gs-pane p{margin-top:16px}
+  #v-geospatial .gs-arrows{right:10px;bottom:10px}
 }
+@media (prefers-reduced-motion:reduce){#v-geospatial .gs-pic img,#v-geospatial .on .gs-pic img,#v-geospatial .gs-pane{transition:none}}
